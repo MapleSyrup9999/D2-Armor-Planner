@@ -1,0 +1,31 @@
+# D2 Armor Planner v1.0.3
+
+- Automatic updates: the installed app checks GitHub Releases at start-up and every 4 hours, downloads new versions in the background, and installs them when you close the app (or right away with "Restart to update"). Settings → App updates shows your version, a "Check for updates now" button and an on/off switch. The portable .exe doesn't update itself.
+- Releases now publish from GitHub (MapleSyrup9999/D2-Armor-Planner). Install this version once by hand; later versions install themselves.
+
+# D2 Armor Planner v1.0.2
+
+- Exotic class items (Stoicism, Relativism, Solipsism) are now full Armor 3.0 Exotics: archetype, tertiary, Tier 5 stats, masterwork and any-stat tuning, validated like every other Exotic.
+- DIM import reads each class item's two Spirit perks; they show on the item card and in the editor (perk fields suggest the perks you already own).
+- Build Planner: when the Exotic is a class item, pick up to two required perks — only copies with those perks are used, and "better future roll" farming targets keep them.
+- Duplicates: every copy stays its own record (DIM instance id). Inventory now marks identical rolls ("Keep" on the best copy — highest masterwork, then favorite/locked — "Extra copy" on the rest) and items you own several rolls of, with filters for "Items with several copies", "Exact duplicates" and "Extra copies only".
+- Installing this version upgrades v1.0.0/v1.0.1 in place; your armor, builds and save file are kept. Re-import your DIM CSV once to read in class item perks.
+
+# D2 Armor Planner v1.0.1
+
+- New grey hexagon "D2" icon for the app window, installer, Start menu and desktop shortcut.
+- Installing this version upgrades an existing v1.0.0 install in place; your armor, builds and save file are kept.
+- Build scripts work on Windows paths; electron-builder no longer tries to publish on its own.
+
+# D2 Armor Planner v1.0.0
+
+First release.
+
+- Windows desktop app (installer and portable) built with `npm run dist`; saves automatically to Documents\D2 Armor Planner\d2-armor-save.json and restores from it after a reinstall.
+
+- Armor inventory for Titan, Hunter and Warlock with masterwork tracking (current stats solid, full-masterwork potential faded).
+- DIM import: Organizer/Settings → Armor CSV, matched by Bungie instance id; dismantled pieces detected and removed on re-import.
+- Auto-saving save file (Edge/Chrome) plus JSON backup and CSV export.
+- Build Planner: Exotic, armor set combinations (4-piece, 2 + 2, one 2-piece, flexible), Super element with filtered aspects and fragments, stat priorities P1–P6 with targets and hard limits.
+- Four optimizer modes (Owned, Minimum Farming, Priority-First, Perfect-Roll) with exact, validated results and farming targets listing every acceptable roll.
+- Armor Set Database: all 56 sets with official 2- and 4-piece text from the Bungie manifest (Oct 13 2026).

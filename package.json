@@ -1,0 +1,93 @@
+{
+  "name": "d2-armor-planner",
+  "version": "1.0.3",
+  "description": "Destiny 2 Armor 3.0 inventory, build optimizer and farming planner",
+  "scripts": {
+    "dev": "vite",
+    "data": "node scripts/build-data.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "build": "npm run data && tsc && vite build",
+    "build:single": "npm run data && tsc && vite build --mode single",
+    "preview": "vite preview",
+    "build:artifact": "npm run build:single && node scripts/to-artifact.mjs",
+    "release": "npm test && npm run build && npm run build:single && node scripts/package-release.mjs",
+    "app": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win --publish never",
+    "dist:dir": "npm run build && electron-builder --win --dir --publish never"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0",
+    "fake-indexeddb": "^6.2.8",
+    "jsdom": "^25.0.1",
+    "papaparse": "^5.7.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^3.2.7"
+  },
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "author": "D2 Armor Planner",
+  "homepage": "./",
+  "build": {
+    "appId": "com.d2armorplanner.app",
+    "productName": "D2 Armor Planner",
+    "copyright": "D2 Armor Planner. Destiny 2 data \u00a9 Bungie, Inc.",
+    "directories": {
+      "output": "dist-electron",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "D2 Armor Planner",
+      "artifactName": "D2-Armor-Planner-Setup-${version}.${ext}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "D2-Armor-Planner-${version}-portable.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "MapleSyrup9999",
+        "repo": "D2-Armor-Planner",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MapleSyrup9999/D2-Armor-Planner.git"
+  }
+}

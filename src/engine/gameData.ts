@@ -1,0 +1,77 @@
+// Typed access to the versioned data files. All game numbers come from here, never from code.
+import rulesJson from '../data/game-rules.json';
+import setsJson from '../data/generated/armor-sets.json';
+import exoticsJson from '../data/generated/exotics.json';
+import subclassJson from '../data/generated/subclasses.json';
+import { ClassId, Element, SlotId, StatId, STAT_IDS } from './types';
+
+export const rules = rulesJson;
+
+export interface ArchetypeDef { id: string; label: string; primary: StatId; secondary: StatId; plugHash: number }
+export const ARCHETYPES: ArchetypeDef[] = rules.archetypes as ArchetypeDef[];
+export const archetypeById = new Map(ARCHETYPES.map((a) => [a.id, a]));
+export const statLabel = (s: StatId) => rules.stats.find((x) => x.id === s)!.label;
+export const slotLabel = (s: SlotId) => rules.slots.find((x) => x.id === s)!.label;
+export const classLabel = (c: ClassId) => rules.classes.find((x) => x.id === c)!.label;
+export const statIndex = (s: StatId) => STAT_IDS.indexOf(s);
+
+export const STAT_MAX = rules.statRange.max;
+export const MW_MAX = rules.masterwork.maxLevel;
+export const T5 = rules.tiers.tier5;
+export const MAJOR = rules.statMods.major;
+export const MINOR = rules.statMods.minor;
+export const TUNE = rules.tuning.transferValue;
+export const BALANCED = rules.tuning.balancedValue;
+export const energyCapacity = (tier: number) => (tier >= 5 ? rules.energy.tier5Capacity : rules.energy.otherCapacity);
+
+export interface SetBonusDef { pieces: number; perkHash: number; name: string; description: string; tags: string[] }
+export interface CommunityDetail { piece: number; field: string; value: string; scope: string; source: string; status: string }
+export interface ArmorSetDef {
+  hash: number; name: string; manifestName: string;
+  source: string; sourceStatus: string; sourceRefs: string[];
+  classes: ClassId[]; slotsByClass: Partial<Record<ClassId, SlotId[]>>;
+  itemHashes: { classType: ClassId; slot: SlotId; itemHash: number }[];
+  twoPiece: SetBonusDef; fourPiece: SetBonusDef; tags: string[];
+  community: CommunityDetail[];
+  verification: { officialText: string; numericDetails: string; lastVerified: string; manifestVersion: string };
+}
+export const ARMOR_SETS = setsJson.sets as unknown as ArmorSetDef[];
+export const SET_META = setsJson.meta;
+export const TAG_CATEGORIES = setsJson.tagCategories as { id: string; label: string; group: string }[];
+export const setByHash = new Map(ARMOR_SETS.map((s) => [s.hash, s]));
+export const setAvailable = (setHash: number, cls: ClassId, slot: SlotId) =>
+  !!setByHash.get(setHash)?.slotsByClass[cls]?.includes(slot);
+/** Look up a set by any of its member item hashes (used by Bungie imports). */
+export const setByItemHash = new Map<number, ArmorSetDef>();
+for (const s of ARMOR_SETS) for (const i of s.itemHashes) setByItemHash.set(i.itemHash, s);
+
+export interface ExoticDef { hash: number; name: string; classType: ClassId; slot: SlotId; isClassItem: boolean }
+export const EXOTICS = exoticsJson.exotics as ExoticDef[];
+export const exoticByHash = new Map(EXOTICS.map((e) => [e.hash, e]));
+
+export interface AspectDef { hash: number; classType: ClassId; element: Element; name: string; fragmentSlots: number }
+export interface FragmentDef {
+  hash: number; element: Element; name: string;
+  stats: Partial<Record<StatId, number>>;
+  classConditionalStat?: { value: number; statByClass: Record<ClassId, StatId> };
+}
+export const ASPECTS = subclassJson.aspects as AspectDef[];
+export const FRAGMENTS = subclassJson.fragments as FragmentDef[];
+export const fragmentByHash = new Map(FRAGMENTS.map((f) => [f.hash, f]));
+export const aspectByHash = new Map(ASPECTS.map((a) => [a.hash, a]));
+
+/** Net always-on stat vector of a fragment for a given class. */
+export function fragmentVec(hash: number, cls: ClassId): number[] {
+  const v = [0, 0, 0, 0, 0, 0];
+  const f = fragmentByHash.get(hash);
+  if (!f) return v;
+  for (const [s, val] of Object.entries(f.stats)) v[STAT_IDS.indexOf(s as StatId)] += val as number;
+  if (f.classConditionalStat) v[STAT_IDS.indexOf(f.classConditionalStat.statByClass[cls])] += f.classConditionalStat.value;
+  return v;
+}
+
+export function fragmentSlotCount(aspects: number[]): number {
+  return aspects.reduce((n, h) => n + (aspectByHash.get(h)?.fragmentSlots ?? 0), 0);
+}
+
+export const DATA_VERSIONS = { rules: rules.version, manifest: rules.manifestVersion };

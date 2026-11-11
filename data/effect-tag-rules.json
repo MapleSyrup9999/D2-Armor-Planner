@@ -1,0 +1,23 @@
+{
+  "_comment": "Rules-based effect tagging. Each category matches case-insensitive regexes against the OFFICIAL bonus description. Tags are labelled 'auto-tagged from official text' in the app; they describe what a bonus does, never how strong it is.",
+  "version": "1",
+  "categories": [
+    { "id": "weaponDamage", "label": "Weapon damage", "group": "damage", "patterns": ["weapons? (deal|gain) increased damage", "increased weapon damage", "weapon damage", "increased precision damage", "deal increased damage", "increased kinetic damage"] },
+    { "id": "weaponHandling", "label": "Weapon handling / reload", "group": "damage", "patterns": ["reload", "handling", "stability", "aim-down-sights", "swap and stow", "flinch resistance", "range", "target acquisition", "vent speed", "aim assist"] },
+    { "id": "abilityDamage", "label": "Ability damage", "group": "damage", "patterns": ["detonation", "explosion", "disorienting pulse", "shockwave", "micro-missiles", "burst that will scorch", "resonance burst", "jolts combatants", "strand tangles deal increased damage"] },
+    { "id": "grenadeRegen", "label": "Grenade regeneration", "group": "regeneration", "patterns": ["grenade (ability )?energy", "grenade and class energy", "grenade stat", "grenade and melee stat", "weapons and grenade stats"] },
+    { "id": "meleeRegen", "label": "Melee regeneration", "group": "regeneration", "patterns": ["melee energy", "melee stat", "grenade and melee stat"] },
+    { "id": "classRegen", "label": "Class ability regeneration", "group": "regeneration", "patterns": ["class energy", "grenade and class energy"] },
+    { "id": "superRegen", "label": "Super regeneration", "group": "regeneration", "patterns": ["super energy", "super stat", "transcendence energy"] },
+    { "id": "damageResistance", "label": "Damage resistance", "group": "survivability", "patterns": ["damage resistance", "damage reduction", "reduce incoming damage", "decrease incoming", "reducing damage taken", "resistance to incoming damage", "reduced outgoing damage"] },
+    { "id": "healing", "label": "Healing", "group": "survivability", "patterns": ["heal", "restores? health", "regenerat", "cure", "restoration", "replenishes a small amount of health", "health and shields regenerate"] },
+    { "id": "overshield", "label": "Overshields", "group": "survivability", "patterns": ["overshield", "frost armor"] },
+    { "id": "ammoGeneration", "label": "Ammo generation", "group": "utility", "patterns": ["ammo progress", "ammo generation", "ammo meter", "reloads stowed", "collects nearby ammo", "ammo bricks"] },
+    { "id": "heavyAmmo", "label": "Heavy ammo generation", "group": "utility", "patterns": ["heavy ammo", "special weapons boost heavy"] },
+    { "id": "orbGeneration", "label": "Orb generation", "group": "utility", "patterns": ["creates? an orb of power", "spawn an orb of power", "fountain of orbs", "generates? an elemental pickup", "collect all nearby orbs"] },
+    { "id": "elemental", "label": "Elemental interactions", "group": "utility", "patterns": ["solar", "void", "arc", "strand", "stasis", "jolt", "unravel", "suspend", "sever", "radiant", "scorch", "ionic trace", "threadling", "amplified", "elemental", "subclass buff", "subclass-debuffed", "transcendence"] },
+    { "id": "crowdControl", "label": "Crowd control", "group": "utility", "patterns": ["disorient", "slowing", "exhaust", "slowed", "suspend"] },
+    { "id": "mobility", "label": "Mobility", "group": "utility", "patterns": ["speed booster", "sprint", "slid", "mobility", "in motion", "invisible", "radar"] },
+    { "id": "statBonus", "label": "Stat bonuses (conditional)", "group": "utility", "patterns": ["bonus to (health|weapon|grenade|melee|super|class) stat", "(health|weapons?|grenade|melee|super|class) stats?\\b", "weapon stat"] }
+  ]
+}

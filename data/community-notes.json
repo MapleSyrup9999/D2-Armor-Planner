@@ -1,0 +1,27 @@
+{
+  "_comment": "Community-researched details layered on top of official manifest text. Every entry carries its own source and verification status. Anything not listed here is shown as 'Not verified' in the app. Edit freely; the build script merges this into src/data/generated/armor-sets.json.",
+  "version": "2026-11-09",
+  "sourceOverrides": {
+    "3120219904": { "source": "Nessus (destination set)", "refs": ["timesaver.gg Tier 5 armor farm guide (Oct 2026)", "senseos.gg armor set bonuses"] },
+    "2481896422": { "source": "Savathûn's Throne World (destination set)", "refs": ["timesaver.gg Tier 5 armor farm guide (Oct 2026)", "senseos.gg armor set bonuses"] },
+    "2554324129": { "source": "European Dead Zone (destination set)", "refs": ["timesaver.gg Tier 5 armor farm guide (Oct 2026)", "senseos.gg armor set bonuses"] },
+    "428813981": { "source": "Dreaming City (destination set)", "refs": ["timesaver.gg Tier 5 armor farm guide (Oct 2026)", "senseos.gg armor set bonuses"] },
+    "2250480800": { "source": "Moon (destination set)", "refs": ["timesaver.gg Tier 5 armor farm guide (Oct 2026)", "senseos.gg armor set bonuses"] },
+    "3090557911": { "source": "Europa (destination set)", "refs": ["timesaver.gg Tier 5 armor farm guide (Oct 2026)", "senseos.gg armor set bonuses"] },
+    "3283637820": { "source": "Neomuna (destination set)", "refs": ["timesaver.gg Tier 5 armor farm guide (Oct 2026)", "senseos.gg armor set bonuses"] },
+    "1625535837": { "source": "Pale Heart (destination set; pieces unlocked through Micah-10 quest steps)", "refs": ["timesaver.gg Tier 5 armor farm guide (Oct 2026)", "senseos.gg armor set bonuses"] },
+    "222121557": { "source": "Cosmodrome (destination set) — sources conflict: also listed as a Season Pass reward", "refs": ["timesaver.gg lists Cosmodrome", "senseos.gg lists Season Pass Reward"], "conflict": true }
+  },
+  "dimTagLabels": {
+    "strikes": "Vanguard Ops / strikes (per DIM source tags)",
+    "crucible": "Crucible (per DIM source tags)"
+  },
+  "numericDetails": {
+    "2751989785": [
+      { "piece": 2, "field": "maxDamageResistance", "value": "40% (reduced from 50% in Monument of Triumph)", "scope": "unspecified", "source": "Bungie Monument of Triumph sandbox preview, summarized by Kyber's Corner", "status": "patch-notes (secondary source)" }
+    ],
+    "2450108908": [
+      { "piece": 4, "field": "healingWhileMoving", "value": "30 health per second outside Crucible (raised from 15); PvP unchanged", "scope": "PvE", "source": "Bungie Monument of Triumph sandbox preview, summarized by Kyber's Corner", "status": "patch-notes (secondary source)" }
+    ]
+  }
+}

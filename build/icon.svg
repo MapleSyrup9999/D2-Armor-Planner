@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <polygon points="256,20 460,138 460,374 256,492 52,374 52,138" fill="#4d545e"/>
+  <polygon points="256,52 432,154 432,358 256,460 80,358 80,154" fill="none" stroke="#c9ced5" stroke-width="8"/>
+  <text x="256" y="338" text-anchor="middle" font-family="Rajdhani" font-weight="700" font-size="250" fill="#ffffff" letter-spacing="-4">D2</text>
+</svg>

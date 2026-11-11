@@ -1,0 +1,230 @@
+# Destiny 2 manifest snapshot: DestinyEquipableItemSetDefinition + DestinySandboxPerkDefinition
+# Manifest version: 245114.26.10.13.2000-1-bnet.66137  (extracted 2026-11-09 from www.bungie.net)
+# Format:
+#   S|setHash|name|sourceStrings(;-separated, from DestinyCollectibleDefinition / displaySource; empty = none usable)
+#   P<pieces>|sandboxPerkHash|perkName|perk description (verbatim manifest text)
+#   I|<class><slot>:itemHash,...   class T/H/W, slot H=helmet G=gauntlets C=chest L=legs K=class item
+S|1223381128|AION Renewal|Exploring Kepler
+P2|2140508055|Force Converter|After a final blow with a Rocket Launcher, Grenade Launcher, or micro-missile, sprint for a short time to gain Speed Booster.
+P4|2140508054|Reactive Booster|Once per activation of Force Converter, sprinting while at critical health, being suspended, or being slowed by a Stasis effect will immediately grant Speed Booster for a short duration.
+I|HG:94775422,HK:3389206211,HC:3218422834,HH:1021364471,HL:938718424,TG:1148225208,TK:3070333453,TC:3718617552,TH:351882401,TL:3478460146,WG:3406093957,WK:1643127154,WC:2903426907,WH:4251796172,WL:3328966151
+S|894715166|AION Adapter|Exploring Kepler
+P2|2840280305|Force Absorption|Final blows with a Rocket Launcher, Grenade Launcher, or micro-missile temporarily decrease incoming area-of-effect damage.
+P4|2840280304|Reactive Shock|When Force Absorption is active, taking melee damage causes you to emit a disorienting burst once.
+I|HG:1629686472,HK:2725736573,HC:3798581184,HH:3013134961,HL:2306671522,TG:1764010530,TK:3374948591,TC:2632499718,TH:4271003923,TL:4274190428,WG:1828890675,WK:119770768,WC:2528292701,WH:2247786986,WL:1563741445
+S|239346083|Techsec|
+P2|1130213040|Wrecker|You deal significantly increased Kinetic damage to combatant shields, overshields, vehicles, and constructs. Constructs include barricades, turrets, Stasis crystals, and other objects created in the field.
+P4|1130213041|Concussive Rounds|Defeating powerful combatants or breaking a combatant shield with Kinetic damage releases a disorienting Kinetic shockwave.
+I|HG:3129990424,HK:4150538093,HC:503854896,HH:2292070913,HL:1589715538,TG:2709760314,TK:2719854935,TC:2401760398,TH:517096395,TL:95722356,WG:489126477,WK:1963424554,WC:4052965875,WH:2082858804,WL:1159925519
+S|3252452908|Last Discipline|
+P2|2433863523|Terminal Velocity|Final blows with primary ammo weapons grant your primary ammo weapons temporarily increased reload speed.
+P4|2433863522|Power Loader|Picking up an Orb of Power grants Special ammo progress.
+I|HG:1172384181,HK:1109145282,HC:2752429099,HH:4112577340,HL:2748506263,TG:4079706495,TK:2773786868,TC:1459620921,TH:2629942414,TL:3000956609,WG:2403923088,WK:420604757,WC:2025110456,WH:2932138009,WL:2762558442
+S|1007956300|Collective Psyche|"The Desert Perpetual" Raid
+P2|1901305283|Accretion|Picking up an ammo brick gives you a stacking bonus to weapon swap and stow speeds until you die.
+P4|1901305282|Doppler Effect|Suspend, unravel, and sever effects applied to targets, and radiant and restoration effects applied to you have increased duration.
+I|HG:2565439347,HK:3858892752,HC:2396904861,HH:2559878186,HL:2300393285,TG:1004271921,TK:4131269494,TC:3415771751,TH:3396725088,TL:835524739,WG:285521900,WK:3090407945,WC:1880646964,WH:1822989949,WL:931254038
+S|1083114430|Bushido|
+P2|1964062929|Iaido|Final blows with freshly drawn or reloaded weapons heal you.
+P4|1964062928|Unfaltering Focus|Bow, Shotgun, or Sword final blows temporarily reduce incoming damage. Damaging targets with those weapons extends the effect.
+I|HG:81786728,HK:464665629,HC:1154629600,HH:1465235089,HL:1183125954,TG:2195895938,TK:2517367247,TC:2199272806,TH:407922163,TL:4281618492,WG:970712027,WK:743956488,WC:2046361909,WH:545935602,WL:3715719501
+S|3259216565|Twofold Crown|Trials of Osiris Challenges
+P2|1025384966|Crook and Flail|Picking up an ammo brick heals you.
+P4|1025384967|Gift of Sight|Final blows with Primary ammo weapons grant you briefly increased radar resolution.
+I|HG:2116325413,HK:4241698066,HC:1590014587,HH:2962027628,HL:2463655079,TG:2534133191,TK:3384001164,TC:1230148081,TH:1330142838,TL:1286938889,WG:3453853118,WK:3533586691,WC:2896769138,WH:85371703,WL:3873235480
+S|3737690559|Lustrous|Solstice
+P2|4048287940|Photogalvanic|Receiving healing temporarily grants your Solar weapons increased flinch resistance, handling, and reload speed.
+P4|4048287941|Cauterize|Rapid Solar final blows heal you.
+I|HG:3446591075,HC:3643047597,HK:1756958880,HH:1209319450,HL:1072603541,TG:2739996165,TC:2901472731,TK:1641172978,TH:3585698380,TL:2662868359,WG:1806024532,WC:1809917548,WK:213708705,WH:1025347717,WL:2052186462
+S|2751989785|Smoke Jumper Set|
+P2|3078673682|Ride Together, Die Together|When you pick up an Orb of Power, gain a brief period of rapidly decaying damage reduction.
+P4|3078673683|Too Old for This|Defeating a powerful combatant with a finisher grants you Special ammo progress and replenishes a small amount of health.
+I|HG:2280816555,HK:1003997240,HC:2348082405,HH:2941172034,HL:3755454909,TG:589006711,TK:4129998876,TC:3347493825,TH:1575046822,TL:2397541401,WG:986078848,WK:1619647653,WC:3788059976,WH:3577550601,WL:63899322
+S|2947197258|Disaster Corps Set|
+P2|2513809221|Pleas Heard|Reloading an Auto Rifle, Scout Rifle, or Sidearm after a final blow slowly restores health until you reenter combat.
+P4|2513809220|Magnificent Duty|When you reach critical health or heal an ally at critical health, Auto Rifles, Scout Rifles, and Sidearms gain a period of increased range, stability, and reload speed.
+I|HG:517814638,HK:3957372883,HC:438409602,HH:2571112423,HL:2600892776,TG:250597586,TK:2757996223,TC:3428369046,TH:3408026115,TL:651836012,WG:2557300061,WK:1703017178,WC:2804194275,WH:2992986244,WL:586381823
+S|2450108908|Wayward Psyche Set|"The Desert Perpetual" Epic Raid
+P2|3376007203|Special Relativity|Picking up ammo reloads stowed Special weapons from reserves.
+P4|3376007202|Superluminal Motion|After dealing damage with your Super, health and shields regenerate over time while you are in motion. Additional Super damage refreshes this effect.
+I|HG:1575226736,HC:1550311576,HK:4240773301,HH:2061864953,HL:1892285258,TG:3110734908,TC:2919430564,TK:3663260665,TH:2458069069,TL:2496543558,WG:2578879401,WC:1182916911,WK:2896109758,WH:2115178968,WL:2404890235
+S|305966751|Iron Panoply Set|Iron Banner
+P2|3157066724|Vigilant Watch|As your health gets lower, your weapons gain increased stability and handling. Weapon final blows while your shields are depleted heal you.
+P4|3157066725|Iron Conviction|When your shields become broken, you gain increased ammo generation, flinch resistance, and damage resistance against nearby combatants for a short time. Final blows extend this effect.
+I|HG:1800556337,HC:2195844199,HK:2911341942,HH:4193009504,HL:1631809155,TG:3578811197,TC:4126332611,TK:3408036410,TH:3631616612,TL:1649469535,WG:717101494,WC:3053825914,WK:2702279243,WH:2898513455,WL:1929483792
+S|3734029045|Ferropotent|
+P2|3458982982|Rapid Repair|When your shields begin to regenerate, you gain flinch resistance and damage resistance for a short time.
+P4|3458982983|Built from Scratch|While your reserves are low, combatant final blows with weapons provide additional ammo progress based on their ammo type.  Primary ammo weapons boost Special ammo progress, and Special ammo weapons boost Heavy ammo progress.
+I|HG:4199055647,HC:2849508185,HK:293267476,HH:3173749166,HL:3120202721,TG:2370945771,TC:3554497829,TK:2676446840,TH:3031404418,TL:3462703357,WG:4037429988,WC:4066564572,WK:1057430865,WH:1066619413,WL:1248547982
+S|2258577662|Wild Anthem|
+P2|3390457361|Fanfare|Gain increased reload speed for the bottom half of your equipped weapon's magazine.
+P4|3390457360|Suros Harmony|Reloading a weapon grants it a bonus to handling and reduces incoming flinch for a short time. Weapons with the SUROS Synergy Origin Trait are granted increased range instead.
+I|HG:361848666,HC:217940910,HK:536035447,HH:2039591531,HL:1618320532,TG:225063086,TC:1644825026,TK:1334855187,TH:2278464039,TL:2732598696,WG:2394455241,WC:2134373071,WK:3805886046,WH:1930651768,WL:2686397083
+S|4222859846|Sage Protector|Equilibrium
+P2|109046537|Combat Meditation|Sword hits return grenade and class energy. Bonus energy is granted if Blade Focus is active.
+P4|109046536|Blade Focus|Briefly guard with a Sword to ready Blade Focus. While Blade Focus is readied, hitting a target with your sword increases Sword damage and lunge distance for a moderate duration.
+I|HG:2354448750,HC:1867581826,HK:1091577811,HH:112779239,HL:142559592,TG:919358834,TC:279565494,TK:3945736543,TH:4118260899,TL:1320597132,WG:2249815529,WC:640369263,WK:1887527934,WH:1786011928,WL:2541757371
+S|2391762223|Swordmaster|
+P2|3916960436|Balestra|Damaging a target with a Sword, Glaive, or any melee attack exhausts them.  Exhausted targets deal reduced outgoing damage.
+P4|3916960437|Stesso Tempo|Blocking attacks with a Sword or Glaive grants a short period of damage resistance against targets when you next drop your guard.
+I|HG:2697887125,HC:1604556427,HK:385833378,HH:1343009820,HL:445076215,TG:2347181257,TC:262826703,TK:1934339678,TH:1883377784,TL:2639123099,WG:4172973116,WC:1504698788,WK:2248528889,WH:3520307277,WL:3558781766
+S|2132906400|New Demotic|Trials of Osiris Challenges
+P2|3160370591|Paroli|Primary ammo weapons gain a bonus to flinch resistance after sliding.
+P4|3160370590|Martingale|Your weapons gain a temporary increase to handling and aim-down-sights speed when an ally is defeated or you revive an ally.
+I|HG:3676598776,HC:4096683536,HK:3023838797,HH:2838679265,HL:1711866418,TG:3990156004,TC:2195018204,TK:3480851793,TH:1019345429,TL:1201273998,WG:1971091137,WC:4154731415,WK:1988083558,WH:2214884208,WL:3041479219
+S|2839368623|Shrewd Survivor|Renegades
+P2|219133236|Reflex Action|Swapping to a Heat weapon, Submachine Gun, or Hand Cannon grants a short period of increased handling and accuracy. This effect is extended by dealing damage with that weapon.
+P4|219133237|Hotshot|Dealing final blows while Reflex Action is active grants a bonus to weapon stat and increases stability, reload, and aim assist for Heat weapons, Submachine Guns, and Hand Cannons for a moderate duration.
+I|HG:1722491869,HC:3531425635,HK:2430248538,HH:2158178052,HL:4046540927,TG:1849147777,TC:2629237079,TK:462589222,TH:2051364144,TL:3343993331,WG:938861252,WC:3475188156,WK:932088625,WH:2263018101,WL:2869507310
+S|2151917545|Thriving Survivor|Renegades
+P2|681117218|Opening Act|Final blows with grenades grant Heat weapons bonus stability and vent speed and grant Primary ammo weapons bonus stability and reload speed.
+P4|681117219|Room Clearing|Multiple final blows with Heat weapons or Primary ammo weapons grant bonuses to weapon and grenade stats and increased ammo generation for Heat weapons and Primary ammo weapons.
+I|HG:2419726011,HC:365930261,HK:3358389096,HH:1953372754,HL:828189485,TG:3917237407,TC:3093390809,TK:537150100,TH:2891930926,TL:2838384481,WG:690430270,WC:3781374706,WK:123224963,WH:1616916151,WL:1109812632
+S|499993704|Luminopotent|
+P2|2769443639|Ionic Overclock|While amplified, your Fusion Rifles, Linear Fusion Rifles, and Heat weapons gain increased handling, reload, and vent speeds.
+P4|2769443638|Shock and Clear|Final blows with Jolt or against jolted combatants create Ionic Traces.
+I|HG:2835120910,HC:2883433250,HK:2107326067,HH:593554567,HL:1047792392,TG:3654657240,TC:3307308272,TK:2192886829,TH:2816737729,TL:1689821714,WG:3737830979,WC:3345056013,WK:1924898304,WH:1966593658,WL:1829877749
+S|50540439|Triumphal Anthem|
+P2|4261390988|Scoot to Loot|Sliding collects nearby ammo and temporarily grants enhanced reload speed and handling to your weapons.
+P4|4261390989|Shoot to Scoot|Dealing damage with your weapons temporarily grants enhanced sliding. Sliding provides damage resistance.
+I|HG:3153400267,HC:4071845509,HK:2727863512,HH:3855332578,HL:374648029,TG:571839605,TC:2324823787,TK:1064523906,TH:3470352892,TL:2147961687,WG:2414602118,WC:350102826,WK:986920507,WH:2480734911,WL:1973631360
+S|3656317458|Flain|Sundered Doctrine
+P2|754620349|Sinew Stitching|Taking damage from combatants sometimes spawns a Threadling.
+P4|754620348|Knit Together|For a short time after your shields break, your next several Threadling hits restore health.
+I|HG:204173504,HC:1881459336,HK:3583556837,HH:2795645257,HL:3194080506,TG:2357217708,TC:3881761780,TK:330624457,TH:3894685757,TL:3427407318,WG:1148938453,WC:283174091,WK:2934857698,WH:4047554908,WL:2725060663
+S|3639539903|Spacewalk|Vesper's Host
+P2|627214276|Augmented Armaments|Primary ammo weapons deal increased damage to disoriented combatants.
+P4|627214277|Augmented Explosives|Your grenade abilities release an additional disorienting pulse shortly after detonating.
+I|HG:2563228825,HC:2041120767,HK:3712633614,HH:3215894536,HL:1160343947,TG:1280635717,TC:1756488475,TK:113307954,TH:2084761228,TL:1627862215,WG:2215074684,WC:1989796068,WK:3158083641,WH:1562512013,WL:1218002566
+S|1658353742|Dark Age|"Warlord's Ruin" Dungeon
+P2|3599123169|Taking Initiative|Hitting combatants with melee attacks or Sword strikes grants a stack of Initiative, giving bonus handling and reload. Stacks decay slowly over time.
+P4|3599123168|Healing Initiative|While you have Initiative, using your class ability creates a stationary healing aura. The aura gains increased healing based on the number of Initiative stacks.
+I|HG:3286183036,HC:4149732324,HK:1023052601,HH:2633620365,HL:2289110918,TG:2948225904,TC:818195096,TK:3508656821,TH:3434864121,TL:3265284426,WG:3112219725,WC:302622707,WK:2508048682,WH:410984756,WL:3783018767
+S|1624798568|Taken King|"Ghosts of the Deep" Dungeon
+P2|1836665911|The Ceremony|Finishing combatants or reviving allies initiates a Lucent Hive ritual. While the ritual is active, gain increased Super stat.
+P4|1836665910|Lucent Swarm|Collecting Orbs of Power extends the Ceremony. While it is active, ability final blows occasionally spawn allied Arc moths.
+I|HG:484598250,HC:1923008030,HH:3278707259,HL:3818777476,HK:1252635175,TG:1676164222,TC:567982130,TH:2602753271,TL:2520107224,TK:738765507,WG:3091154407,WC:2124362257,WH:1887060758,WL:1843960105,WK:24824876
+S|1523985791|TM Custom|"Spire of the Watcher" Dungeon
+P2|446332292|Old Martian Diplomacy|Stowing a weapon after defeating a powerful combatant or a Guardian heals you a small amount and disorients nearby combatants.
+P4|446332293|High Noon|Freshly drawn weapons deal increased precision damage to combatants for a short period. Weapons with the Tex Balanced Stock Origin Trait equipped or Exotics manufactured by the Tex Mechanica Foundry gain further increased benefits.
+I|HG:3540897637,HC:3388177083,HH:50055852,HL:3463666663,HK:2169453906,TG:1778905881,TC:1639070591,TH:2431571592,TL:376021003,TK:3310583438,WG:1803327524,WC:4209729564,WH:3127484245,WL:3733973454,WK:1625156497
+S|1557540933|Deep Explorer|Dungeon "Duality"
+P2|1875006806|Built Bitter|Taking damage increases the reload speed of your equipped weapon until it is stowed. Taking more damage increases the effect.
+P4|1875006807|Bittersweet|When you stow a weapon, restore health based on the number of Built Bitter stacks lost.
+I|HG:3991113631,HC:2800738009,HK:244497300,HH:2965807150,HL:2912260705,TG:625929843,TC:2458622621,TK:3920610512,TH:620368682,TL:360883781,WG:1943628306,WC:579470806,WK:4204065279,WH:1272123715,WL:2344969900
+S|1507061013|Yearning Echo|"Grasp of Avarice" Dungeon
+P2|2162040230|Untold Greed|Picking up ammo, Orbs of Power, Elemental pickups, or destroying a Strand Tangle grants stacks of Untold Greed, slightly reducing damage taken and providing reload speed to equipped weapons. When your shields are broken, some stacks are lost.
+P4|2162040231|Overflowing Coffers|While you have stacks of Untold Greed, Orbs of Power and Elemental pickups provide more of their respective energy, and Strand Tangles deal increased damage. When your shields are broken, all stacks are converted into a fountain of Orbs of Power.
+I|HG:2457568303,HC:3276657033,HK:761993028,HH:3229172222,HL:2607610961,TG:3521164091,TC:4011328661,TK:2708820200,TH:3054810834,TL:1929627565,WG:583828678,WC:167514474,WK:804332155,WH:649961471,WL:567315392
+S|1490136267|CODA|"Prophecy" Dungeon
+P2|1814176200|Between Poles|Final blows with Light weapons grants stacks of Light Polarity, which grants Grenade stat. Final blows with Darkness or Kinetic weapons grants stacks of Dark Polarity, which grants stacks of Melee stat.
+P4|1814176201|So Very Thin|Final blows with Light weapons grants additional grenade energy. Final blows with Dark or Kinetic weapons grants additional melee energy. Rapid final blows that alternate between Light and Darkness grant a short period of damage resistance.
+I|HG:1059495350,HC:3599596410,HK:3248049739,HH:3240907311,HL:2271877648,TG:487819442,TC:688405494,TK:442490015,TH:4111282147,TL:1313515212,WG:3979088145,WC:3392386759,WK:4107884502,WH:2118047552,WL:3385780451
+S|1439803506|Apostate's Blade|"Pit of Heresy" Dungeon
+P2|696050397|Regenerative Threshold|Performing a finisher stores power. The next time your shields are broken, consume stored power to immediately heal and start health regeneration.
+P4|696050396|Melee Conduction|While you have Radiant, Restoration, or Cure, your melee hits release a burst that will scorch the target.
+I|HG:306365328,HC:2817890488,HK:1213384789,HH:834580249,HL:665000682,TG:280416716,TC:3622930836,TK:496251113,TH:1393530461,TL:926252150,WG:3549765533,WC:2621477411,WK:1903284250,WH:3602570948,WL:1195966527
+S|1339137760|Techeun's Regalia|Complete the "Shattered Throne" dungeon.
+P2|2458353887|Queensfoil Rush|Gain a powerful overshield while performing your finisher. When you finish a target, release a slowing burst around you.
+P4|2458353886|Truth to Power|Gain increasing damage resistance when you deal damage or land final blows. Finishers grant accelerated progress. At max stacks, the recharge rate of your abilities is also increased.
+I|HG:1106068818,HC:2438408214,HH:4263497347,HL:1507307244,HK:1768035391,TG:2367623270,TC:950387978,TH:2009401631,TL:1926755680,TK:1587205659,WG:3466245347,WC:826300973,WH:1228973722,WL:1092257813,WK:3235179552
+S|2032049849|Circuit|Sparrow Racing League
+P2|2657416818|Revving Up|Fast movement builds up a charge that gradually increases your health regeneration speed. Once you are Fully Revved, sprinting grants Speed Booster.
+P4|2657416819|Dielectric Drift|Sliding while Speed Booster is active jolts combatants in front of you.
+I|HG:911145047,HC:3783353505,HK:270891260,HH:1897185158,HL:2719679865,TG:3514115395,TC:3381988877,TK:1961831168,TH:1742878074,TL:1606162165,WG:1580760688,WC:3780494232,WK:2175988661,WH:2067398905,WL:1897819210
+S|673904900|Great Hunt|Last Wish raid.
+P2|3657900811|Taken Barrier|Grenade final blows temporarily reduce incoming damage.
+P4|3657900810|Taken Armaments|Grenade final blows grant additional Heavy ammo progress.
+I|HG:1424596150,HC:411363450,HK:59816779,HH:3606008111,HL:2636978448,TG:798548386,TC:2245795974,TK:2988244847,TH:3305541779,TL:3308728284,WG:1669070837,WC:4274862443,WK:3014562562,WH:272616828,WL:3245192919
+S|640349758|Kentarch 3|"Garden of Salvation" Raid
+P2|4110483281|Network Admin|Being near allies creates a relay network that gives the wearer improved handling and reload speed.  Being near other allied Network Admins additionally grants the wearer a bonus to Health stat.
+P4|4110483280|Network Upload|Weapon final blows grant the wearer and nearby allies melee energy.
+I|HG:968831388,HC:1078817668,HK:1822544601,HH:316165677,HL:4266726694,TG:1009804448,TC:1743776488,TK:3445873861,TH:3218395433,TL:3999711322,WG:1563546587,WC:440521013,WK:3433082888,WH:1138770162,WL:13586765
+S|774717709|Legacy's Oath|"Deep Stone Crypt" Raid
+P2|2270091246|Augmented Servos|Powered melees release an additional disorienting pulse when used to defeat a target.
+P4|2270091247|God-like Judgment|When your shields are broken by a combatant, or upon casting your Super, release a swarm of heat seeking micro-missiles.
+I|HG:726855135,HC:1657654553,HK:3013397204,HH:3572161646,HL:3943072673,TG:3763941291,TC:3046896869,TK:1702811704,TH:129329474,TL:943612349,WG:2654264556,WC:3001197620,WK:4210958601,WH:4191732605,WL:3299996694
+S|741162535|Atheon's Memory|"Vault of Glass" Raid
+P2|17188252|Radiolaria Breach|After picking up an Orb of Power, the next time your shields are broken, gain a bonus to Health stat for a short duration and release a burst of radiolaria around you.
+P4|17188253|Collective Power|While you have a subclass buff, dealing sustained damage creates an Orb of Power.
+I|HG:4105572261,HC:2245093627,HK:601809810,HH:656307180,HL:157934631,TG:2556214161,TC:3352305223,TK:4067802966,TH:695173568,TL:1962906467,WG:1371860250,WC:3391112046,WK:4133560887,WH:3091179819,WL:3094263124
+S|305091568|Oryx's Memory|"King's Fall" Raid
+P2|846599599|Iron Sharpens Iron|Final blows on Guardians and powerful combatants generate additional ammo progress.
+P4|846599598|Ascendant Escape|After a final blow on a powerful combatant, the next time your shields are broken, you become invisible.
+I|HG:1965763230,HC:402458066,HH:2892249111,HL:2385145720,HK:1039275747,TG:2766419210,TC:804869182,TH:1265664091,TL:1805631268,TK:558850503,WG:418390881,WC:3912717495,WH:662286992,WL:1913339475,WK:1746069510
+S|2586994783|Nezarec's Nightmare|"Root of Nightmares" Raid
+P2|1567556260|Bad Dreams|Final blows versus subclass-debuffed targets have an escalating chance to spawn an Orb of Power.
+P4|1567556261|Dream-Devourer|Performing a finisher versus a powerful combatant grants Devour. While you have Devour, gain damage resistance versus combatants.
+I|HG:3552360921,HC:155603519,HH:4205026632,HL:2149579211,HK:1402762062,TG:2862524208,TC:3128778747,TH:1020854508,TL:522481959,TK:1485494930,WG:2659095794,WC:3461374774,WH:1563030563,WL:3060334092,WK:2832578527
+S|2620550053|Crota's Memory|"Crota's End" Raid
+P2|3872620150|Cursed Fist|Melee final blows trigger a Cursed Thrall explosion.
+P4|3872620151|Power of the Son|Being in combat for a duration grants progressively more flinch resistance and damage resistance versus combatants.
+I|HG:1232699955,HC:2781601117,HK:373079184,HH:1651596266,HL:967550725,TG:1091402463,TC:2541339673,TK:3897082324,TH:3936708974,TL:12652705,WG:1136719236,WC:3423597948,WK:414567409,WH:2502349621,WL:2684381358
+S|2687807560|Promised|"Salvation's Edge" Raid
+P2|705026903|Stable Resonance|Defeating a powerful combatant generates Stable Resonance, which grants damage resistance and increased weapon damage for the duration.
+P4|705026902|Resonance Redirection|While you have Stable Resonance, continued weapon damage occasionally generates a resonance burst that damages and exhausts targets.
+I|HG:668401898,HC:2981434142,HK:2311061287,HH:3462510907,HL:4002581124,TG:2330310558,TC:1286143186,TK:1922960867,TH:3256796439,TL:2749693048,WG:3365555057,WC:3543048103,WK:387932854,WH:1504514464,WL:3196704707
+S|338646742|Resonant Fury|"Vow of the Disciple" Raid
+P2|1010623577|Resonant Plating|Your health begins regenerating immediately after taking melee damage from a powerful combatant.
+P4|1010623576|Siphoning Touch|Gain stacks of Siphoning Touch for weapon or Glaive melee hits. Switching weapons heals you and consumes all stacks.
+I|HG:2771790736,HC:4246884536,HK:2642378837,HH:3300005657,HL:3130426090,TG:1333378716,TC:1962502788,TK:2706229721,TH:680713005,TL:336306726,WG:2971305787,WC:1461764245,WK:159255784,WH:2504952530,WL:1379769261
+S|2461275960|Eutechnology|
+P2|4083289735|Gift of the Ley Lines|Rapidly defeating combatants with Void energy spawns a Void breach.
+P4|4083289734|Techeun's Foresight|After collecting a Void breach, your next final blow with a Void weapon triggers a detonation. The detonation is more powerful if it is triggered quickly after collecting a Void breach.
+I|HG:2270938588,HC:726639044,HK:1936503321,HH:1152238701,HL:1232186726,TG:591555944,TC:433193440,TK:4038196765,TH:1975004305,TL:1692895170,WG:1851922001,WC:2897411591,WK:4078840342,WH:4285848704,WL:1683071779
+S|742845781|Cruel Electrum|Trials of Osiris Challenges
+P2|2562518502|Primary Survivor|When an ally is defeated, Primary ammo weapons gain increased handling, reload speed, target acquisition, and reduced flinch. Bonus increases when multiple allies are dead at the same time or when you are running solo.
+P4|2562518503|Primary Phantom|Final blows with Primary ammo weapons remove you from radar for a short time. Drawing a weapon that does not use Primary ammo will immediately end this effect.
+I|HG:4134167063,HC:2719275361,HK:3926341052,HH:442462278,HL:1223380281,TG:2196855059,TC:381670717,TK:1885235312,TH:2149717194,TL:1931809125,WG:164616118,WC:3740518778,WK:3388972107,WH:2346028079,WL:1376998416
+S|1777208707|Iron Battalion Set|Iron Banner
+P2|3575602896|Primary Honing|Increases handling and reload speed for Primary ammo weapons. Primary ammo weapons gain increased damage against non-boss combatants based on your Weapons stat.
+P4|3575602897|Supercyclical|Final blows while your Super is active refund Super energy when it ends.
+I|HG:1115024653,HC:832474547,HK:3037900522,HH:2242619636,HL:1785823695,TG:3350720177,TC:1994130151,TK:2709627894,TH:1448206048,TL:3181972995,WG:3672778310,WC:1621183978,WK:2258001659,WH:3738911103,WL:3656265024
+S|2618364783|Per Audacia|Glory Matches in Crucible
+P2|3091068916|Primary Chain|Primary ammo weapon final blows grant a stacking bonus to mobility and Primary weapon range and handling until you are defeated.
+P4|3091068917|Sublime Transit|Increases mobility and grants enhanced sprint speed and slide distance.
+I|HG:43450237,HC:3913444611,HK:2812267642,HH:479136420,HL:2367602335,TG:2837409129,TC:3364872431,TK:317063806,TH:2373605528,TL:3129350971,WG:1001635962,WC:107146958,WK:849595799,WH:2679378699,WL:2682565300
+S|1790308978|Cyberserpent Null|Complete Gambit matches and earn rank-up packages from the Drifter.
+P2|3432283357|Adrenal Rush|Sprinting for a short time grants a period of improved reload speed and handling. Final blows extend this period.
+P4|3432283356|Bountiful Munitions|While Adrenal Rush is active, final blows grant Special Ammo progress. Final Blows against powerful combatants, Guardians, and Taken grants additional progress.
+I|HG:672962726,HC:3805392714,HK:3976176219,HH:697518687,HL:190415264,TG:1388789482,TC:1239854366,TK:569481511,TH:4182898491,TL:428001412,WG:1955241651,WC:4055612125,WK:1647090192,WH:2374137962,WL:1690092421
+S|222121557|Seventh Seraph|
+P2|4287944422|Rasputin's Wrath|Final blows with area-of-effect damage, Solar abilities, Seventh Seraph weapons, or IKELOS weapons grant Warmind Charges. Each stack of Warmind Charge increases your Weapons and Grenade stats.
+P4|4287944423|Rasputin's Reprisal|While you have Warmind Charges, defeating powerful combatants, destroying a construct, or destroying a Tangle releases a Solar detonation that damages combatants and heals allies. Constructs include barricades, turrets, Stasis crystals, and other objects created in the field.
+I|HG:2251396699,HC:618725557,HK:3611287432,HH:1826620274,HL:701436877,WG:3640316102,WC:3571299690,WK:4208117371,WH:3706448895,WL:3623802816,TG:1296681495,TC:1673892193,TK:2880957884,TH:1899944006,TL:2680862009
+S|2386215115|Pantheos Resplendent|Pantheon
+P2|2318783944|Well Prepared|Picking up ammo grants Armor Charge. Grants a bonus to Health stat per Armor Charge you have.
+P4|2318783945|Down the Line|Sustained damage on minibosses, Champions, and bosses increases weapon damage versus base and powerful combatants. Weapon final blows consume one stack each.
+I|HG:2429332885,HC:751380107,HK:3827624354,HH:1074455580,HL:176521975,TG:2609656681,TC:1774949103,TK:3022107774,TH:2145853080,TL:2901598523,WG:2235536812,WC:2089000948,WK:2832830921,WH:3773004861,WL:3305726422
+S|2554324129|Wildwood|
+P2|4160419914|Watchtower|Precision final blows while aiming down sights grant damage resistance until you stop aiming down sights.
+P4|4160419915|Field Expertise|Precision final blows with any weapon grant a stacking bonus to reload speed, target acquisition, and weapon damage against non-boss combatants for a short duration. Weapon final blows with non-precision direct hits end this effect early.
+I|TG:1552647844,TC:4117549980,TK:1532976913,TH:2876804565,TL:3483293774,WG:3306445147,WC:601487797,WK:3594049672,WH:2881668722,WL:1756485325,HG:2374991792,HC:276510936,HK:3391430133,HH:2478852409,HL:2733627018
+S|3120219904|Exodus Down|
+P2|1076851135|Emergency Electromagnet|When your shields become broken, collect all nearby Orbs of Power and ammo bricks.
+P4|1076851134|Repurposed Charge|Whenever you gain, lose, or spend an Armor Charge, heal and gain damage reduction for a short time. This effect scales with the amount of Armor Charge gained, lost, or spent.
+I|HG:3043860795,HC:636661397,HK:3629120232,HH:2577507538,HL:1452324269,TG:1303083975,TC:3333520369,TK:1192406156,TH:99093622,TL:55889673,WG:3574967478,WC:3722582138,WK:3371035467,WH:1461412143,WL:492382480
+S|428813981|Reverie Dawn|
+P2|1246205950|A Wish for Protection|Taking significant damage in a short time generates a Protective Wish that makes it harder for combatants to hit you, and grants increased reload speed and flinch resistance.
+P4|1246205951|A Wish Fulfilled|When the Protective Wish expires, it cures you.  Rapid final blows prematurely end the Protective Wish.
+I|HG:257978235,HC:966839765,HK:88788776,HH:4086489106,HL:3002985709,TG:1924293735,TC:2178430353,TK:78892972,TH:720200086,TL:677099433,WG:1402155924,WC:1144358828,WK:3843014113,WH:663055813,WL:1265437086
+S|2250480800|Dreambane|
+P2|3449901215|Nightmarish Power|Final blows to a challenging combatant or higher-ranked target grant Unstable Essence. When you have Unstable Essence, you receive grenade and melee stat bonuses.
+P4|3449901214|Nightmarish Resilience|When you have Unstable Essence, rapid weapon damage or final blows heal you and begin health regeneration.
+I|HG:3418320358,HC:1327035786,HK:1963853467,HH:3060098719,HL:2977452768,TG:2296158778,TC:3224065934,TK:3542160471,TH:103494859,TL:3977088116,WG:1892366441,WC:469791215,WK:1716949886,WH:1428562840,WL:2184308283
+S|3090557911|Crystocrene|
+P2|793561548|Resupply|After being out of combat for a moderate duration, your next final blow grants additional ammo progress and creates an Orb of Power.
+P4|793561549|From the Storm|After being out of combat for a moderate duration, slowly gain Frost Armor until you reenter combat.
+I|HG:4134659289,HC:2893611839,HK:4140770382,HH:492357704,HL:2731877579,TG:1356732989,TC:1982012355,TK:1263716154,TH:1409538404,TL:3722358623,WG:2382720962,WC:4143953830,WK:591435279,WH:128816179,WL:131899516
+S|2481896422|Veritas|
+P2|1302582377|Lucent Transmutation|Performing a finisher on a combatant, or landing successive powered melee final blows, generates an Elemental pickup based on your Light subclass.
+P4|1302582376|Lucent Tithes|Performing a finisher on powerful combatants heals you and generates loyal Void moths.
+I|HG:1193572528,HC:905917400,HK:4020836597,HH:1297433145,HL:1552207754,TG:293997844,TC:3380735020,TK:1784423009,TH:3849865029,TL:157279006,WG:437403069,WC:3006725699,WK:2288429498,WH:490208484,WL:2803028703
+S|3283637820|Thunderhead|
+P2|4275454259|License to Thrill|Activating your grenade or the Nanotech Tracer Missiles Origin Trait provides stacking resistance to incoming damage at point-blank range.
+P4|4275454258|Lethal Weave|Defeating an unraveled combatant grants grenade ability energy. If you have max grenade energy, you are granted Special ammo meter progress instead.
+I|HG:2362752274,HC:1982705366,HH:1691247683,HL:2764093868,HK:1312332543,TG:2534916982,TC:3434538298,TH:4250191599,TL:3747196112,TK:2658534155,WG:4284293055,WC:1271409273,WH:3259089614,WL:3205543169,WK:3010135860
+S|1625535837|First Ascent|
+P2|3004427454|Stack 'Em Up|Defeating targets with unique elemental damage grants a stacking bonus to Transcendence energy gains while Transcendence is inactive.
+P4|3004427455|Burn 'Em Down|While Transcendence is active, using your grenade ability consumes all stacks of Stack 'Em Up to grant an escalating amount of grenade energy.
+I|HG:1738534735,HC:3211013545,HK:696349540,HH:2468561950,HL:2313034993,TG:1974157643,TC:3430954245,TK:2086972248,TH:2676089954,TL:3490372701,WG:1608373876,WC:3555622028,WK:1493379009,WH:869273765,WL:1896112510

@@ -1,0 +1,178 @@
+# Destiny 2 manifest snapshot: subclass aspects and fragments (DestinyInventoryItemDefinition plugs)
+# Manifest version: 245114.26.10.13.2000-1-bnet.66137  (extracted 2026-11-09)
+# A|hash|class.element|name|fragmentSlots   (plug.energyCapacity.capacityValue = fragment slots granted)
+# F|hash|shared.element|name|armor stat investments (c = isConditionallyActive in manifest)
+A|83039192|warlock.solar|Hellion|2
+A|83039193|warlock.solar|Touch of Flame|2
+A|83039194|warlock.solar|Heat Rises|2
+A|83039195|warlock.solar|Icarus Dash|3
+A|187655372|hunter.void|Trapper's Ambush|2
+A|187655373|hunter.void|Vanishing Step|2
+A|187655374|hunter.void|Stylish Executioner|2
+A|187655375|hunter.void|On the Prowl|3
+A|262821312|warlock.strand|Weavewalk|3
+A|262821317|warlock.strand|Weaver's Call|2
+A|262821318|warlock.strand|Mindspun Invocation|2
+A|262821319|warlock.strand|The Wanderer|2
+A|790664810|warlock.prism|Weaver's Call|3
+A|790664812|warlock.prism|Lightning Surge|3
+A|790664813|warlock.prism|Bleak Watcher|2
+A|790664814|warlock.prism|Hellion|2
+A|790664815|warlock.prism|Feed the Void|2
+A|988980152|titan.strand|Drengr's Lash|3
+A|988980153|titan.strand|Into the Fray|2
+A|988980154|titan.strand|Banner of War|2
+A|988980155|titan.strand|Flechette Storm|2
+A|1262901520|titan.prism|Consecration|2
+A|1262901521|titan.prism|Unbreakable|3
+A|1262901522|titan.prism|Diamond Lance|3
+A|1262901523|titan.prism|Knockout|2
+A|1262901525|titan.prism|Drengr's Lash|3
+A|1293395728|warlock.arc|Ionic Sentry|2
+A|1293395729|warlock.arc|Electrostatic Mind|2
+A|1293395730|warlock.arc|Lightning Surge|3
+A|1293395731|warlock.arc|Arc Soul|2
+A|1602994568|titan.void|Controlled Demolition|2
+A|1602994569|titan.void|Bastion|3
+A|1602994570|titan.void|Offensive Bulwark|2
+A|1602994571|titan.void|Unbreakable|3
+A|1656549672|titan.arc|Touch of Thunder|2
+A|1656549673|titan.arc|Juggernaut|2
+A|1656549674|titan.arc|Knockout|2
+A|1656549675|titan.arc|Storm's Keep|2
+A|2321824284|warlock.void|Feed the Void|2
+A|2321824285|warlock.void|Chaos Accelerant|2
+A|2321824286|warlock.void|Soul Siphon|3
+A|2321824287|warlock.void|Child of the Old Gods|3
+A|2835214897|hunter.prism|Threaded Specter|3
+A|2835214900|hunter.prism|Stylish Executioner|2
+A|2835214901|hunter.prism|Ascension|2
+A|2835214902|hunter.prism|Winter's Shroud|2
+A|2835214903|hunter.prism|Gunpowder Gamble|3
+A|2984351204|titan.solar|Roaring Flames|2
+A|2984351205|titan.solar|Sol Invictus|2
+A|2984351206|titan.solar|Consecration|3
+A|2984351207|titan.solar|Shieldburst|3
+A|3066103996|hunter.solar|Gunpowder Gamble|2
+A|3066103997|hunter.solar|Crackshot|2
+A|3066103998|hunter.solar|Knock 'Em Down|2
+A|3066103999|hunter.solar|On Your Mark|3
+A|4194622036|hunter.arc|Flow State|2
+A|4194622037|hunter.arc|Tempest Strike|2
+A|4194622038|hunter.arc|Lethal Current|2
+A|4194622039|hunter.arc|Ascension|3
+A|4249729124|hunter.strand|Whirling Maelstrom|2
+A|4249729125|hunter.strand|Threaded Specter|3
+A|4249729126|hunter.strand|Ensnaring Slam|2
+A|4249729127|hunter.strand|Widow's Silk|3
+A|668903196|warlock.stasis|Iceflare Bolts|2
+A|668903197|warlock.stasis|Frostpulse|3
+A|1563930741|titan.stasis|Howl of the Storm|2
+A|1920417385|hunter.stasis|Grim Harvest|2
+A|2031919264|titan.stasis|Tectonic Harvest|2
+A|2031919265|titan.stasis|Cryoclasm|3
+A|2642597904|warlock.stasis|Bleak Watcher|2
+A|2651551055|warlock.stasis|Glacial Harvest|2
+A|2934767476|hunter.stasis|Shatterdive|3
+A|2934767477|hunter.stasis|Winter's Shroud|3
+A|3866705246|titan.stasis|Diamond Lance|3
+A|4184589900|hunter.stasis|Touch of Winter|2
+F|74393640|shared.prism|Facet of Defiance|class:10
+F|124726496|shared.prism|Facet of Blessing|
+F|124726497|shared.prism|Facet of Command|
+F|124726498|shared.prism|Facet of Purpose|class:-10
+F|124726499|shared.prism|Facet of Ruin|weapons:10
+F|124726500|shared.prism|Facet of Mending|
+F|124726501|shared.prism|Facet of Honor|melee:10
+F|124726502|shared.prism|Facet of Sacrifice|grenade:10
+F|124726503|shared.prism|Facet of Bravery|
+F|124726504|shared.prism|Facet of Dominance|grenade:-10
+F|124726505|shared.prism|Facet of Awakening|health:10
+F|362132288|shared.solar|Ember of Torches|grenade:-10c
+F|362132289|shared.solar|Ember of Combustion|melee:10c
+F|362132290|shared.solar|Ember of Tempering|class:-10c
+F|362132291|shared.solar|Ember of Char|grenade:10c
+F|362132292|shared.solar|Ember of Benevolence|grenade:-10c
+F|362132293|shared.solar|Ember of Singeing|
+F|362132294|shared.solar|Ember of Empyrean|health:-10c
+F|362132295|shared.solar|Ember of Beams|super:10c
+F|362132300|shared.solar|Ember of Solace|
+F|362132301|shared.solar|Ember of Blistering|
+F|1051276348|shared.solar|Ember of Eruption|melee:10c
+F|1051276349|shared.solar|Ember of Ashes|
+F|1051276350|shared.solar|Ember of Wonder|health:10c
+F|1051276351|shared.solar|Ember of Searing|class:10c
+F|1727069360|shared.arc|Spark of Focus|class:-10c,weapons:-10c,health:-10c
+F|1727069361|shared.arc|Spark of Frequency|
+F|1727069362|shared.arc|Spark of Discharge|melee:-10c
+F|1727069363|shared.arc|Spark of Ions|
+F|1727069364|shared.arc|Spark of Shock|grenade:-10c
+F|1727069365|shared.arc|Spark of Momentum|
+F|1727069366|shared.arc|Spark of Resistance|melee:10c
+F|1727069367|shared.arc|Spark of Beacons|
+F|1727069374|shared.arc|Spark of Magnitude|
+F|1727069375|shared.arc|Spark of Recharge|
+F|2272984656|shared.void|Echo of Dilation|weapons:10c,super:10c
+F|2272984657|shared.void|Echo of Domineering|grenade:10c
+F|2272984664|shared.void|Echo of Provision|grenade:10c
+F|2272984665|shared.void|Echo of Expulsion|super:10c
+F|2272984666|shared.void|Echo of Remnants|
+F|2272984667|shared.void|Echo of Exchange|melee:10
+F|2272984668|shared.void|Echo of Undermining|grenade:-10c
+F|2272984669|shared.void|Echo of Reprisal|
+F|2272984670|shared.void|Echo of Leeching|health:10c
+F|2272984671|shared.void|Echo of Persistence|class:-10c,weapons:-10c,health:-10c
+F|2626922114|shared.prism|Facet of Balance|
+F|2626922115|shared.prism|Facet of Justice|super:10
+F|2626922120|shared.prism|Facet of Protection|melee:10
+F|2626922121|shared.prism|Facet of Grace|health:-10
+F|2626922122|shared.prism|Facet of Hope|
+F|2626922123|shared.prism|Facet of Solitude|
+F|2626922124|shared.prism|Facet of Courage|grenade:10
+F|2626922125|shared.prism|Facet of Devotion|melee:10
+F|2626922126|shared.prism|Facet of Dawn|melee:-10
+F|2626922127|shared.prism|Facet of Generosity|
+F|2661180600|shared.void|Echo of Instability|melee:10c
+F|2661180601|shared.void|Echo of Harvest|
+F|2661180602|shared.void|Echo of Obscurity|class:10c
+F|2661180603|shared.void|Echo of Starvation|class:-10c
+F|3192552688|shared.strand|Thread of Binding|health:10
+F|3192552689|shared.strand|Thread of Isolation|
+F|3192552690|shared.strand|Thread of Continuity|
+F|3192552691|shared.strand|Thread of Generation|grenade:-10
+F|3277705904|shared.arc|Spark of Volts|class:10c
+F|3277705905|shared.arc|Spark of Brilliance|super:10c
+F|3277705906|shared.arc|Spark of Amplitude|
+F|3277705907|shared.arc|Spark of Feedback|health:10c
+F|3478354816|shared.arc|Spark of Instinct|
+F|3478354817|shared.arc|Spark of Haste|
+F|3854948620|shared.void|Echo of Cessation|
+F|3854948621|shared.void|Echo of Vigilance|
+F|4180586736|shared.solar|Ember of Resolve|
+F|4180586737|shared.solar|Ember of Mercy|health:10c
+F|4208512210|shared.strand|Thread of Propagation|melee:10
+F|4208512211|shared.strand|Thread of Evolution|super:10
+F|4208512216|shared.strand|Thread of Ascent|weapons:10
+F|4208512217|shared.strand|Thread of Finality|class:10
+F|4208512218|shared.strand|Thread of Mind|
+F|4208512219|shared.strand|Thread of Fury|melee:-10
+F|4208512220|shared.strand|Thread of Rebirth|
+F|4208512221|shared.strand|Thread of Transmutation|melee:10
+F|4208512222|shared.strand|Thread of Warding|health:-10
+F|4208512223|shared.strand|Thread of Wisdom|
+F|537774540|shared.stasis|Whisper of Chains|class:10
+F|537774541|shared.stasis|Whisper of Torment|grenade:-10
+F|537774542|shared.stasis|Whisper of Fractures|
+F|537774543|shared.stasis|Whisper of Impetus|health:10
+F|2368990400|shared.stasis|Whisper of Reversal|
+F|2368990401|shared.stasis|Whisper of Chill|
+F|2483898428|shared.stasis|Whisper of Rending|
+F|2483898429|shared.stasis|Whisper of Conduction|super:10,health:10
+F|2483898430|shared.stasis|Whisper of Rime|
+F|2483898431|shared.stasis|Whisper of Hunger|melee:-20
+F|3469412968|shared.stasis|Whisper of Refraction|
+F|3469412969|shared.stasis|Whisper of Durance|melee:10c
+F|3469412970|shared.stasis|Whisper of Hedrons|
+F|3469412971|shared.stasis|Whisper of Fissures|
+F|3469412974|shared.stasis|Whisper of Bonds|super:-10c
+F|3469412975|shared.stasis|Whisper of Shards|

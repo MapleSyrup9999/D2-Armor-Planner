@@ -1,0 +1,144 @@
+# Destiny 2 manifest snapshot: Armor 3.0 Exotic armor (Exotic tier, armor, has the Armor 3.0 tuning socket 2121121504)
+# Manifest version: 245114.26.10.13.2000-1-bnet.66137  (extracted 2026-11-09)
+# <class><slot>|name|itemHash    class T/H/W, slot H G C L K(class item)
+TL|Abeyant Leap|3849355625
+TG|ACD/0 Feedback Fence|3649264718
+TC|Actium War Rig|3768376419
+TG|Aeon Safe|796577360
+TH|An Insurmountable Skullfort|1407595207
+TL|Antaeus Wards|81398002
+TC|Arbor Warden|523456396
+TC|Armamentarium|2999866952
+TG|Ashen Wake|1203306857
+TL|Blastwave Striders|1849901681
+TH|Cadmus Ridge Lancecap|2851385306
+TG|Citan's Ramparts|2551549824
+TC|Crest of Alpha Lupi|3768376418
+TC|Cuirass of the Falling Star|4057875770
+TG|Doom Fang Pauldron|2002759682
+TL|Dunemarchers|1437375562
+TH|Eternal Warrior|3692827145
+TC|Hallowfire Heart|2094927311
+TC|Hazardous Propulsion|3050442980
+TC|Heart of Inmost Light|502173648
+TH|Helm of Saint-14|943320520
+TC|Hoarfrost-Z|4165710258
+TG|Icefall Mantle|1734674241
+TH|Khepri's Horn|858758105
+TL|Lion Rampant|53126581
+TH|Loreley Splendor Helm|4258262391
+TH|Mask of the Quiet One|4060352315
+TG|Melas Panoplia|2867399974
+TL|Mk. 44 Stand Asides|3182840395
+TG|No Backup Plans|730200061
+TH|One-Eyed Mask|1249787553
+TL|Peacekeepers|53126580
+TL|Peregrine Greaves|3450721096
+TL|Phoenix Cradle|2439379860
+TG|Point-Contact Cannon Brace|308767728
+TC|Praxic Vestment|4184605701
+TH|Precious Scars|1978467312
+TG|Pyrogale Gauntlets|864224653
+TG|Second Chance|4268030601
+TC|Severance Enclosure|1429817243
+TK|Stoicism|266021826
+TG|Stronghold|512777670
+TG|Synthoceps|2002759681
+TL|The Path of Burning Steps|4119704973
+TG|Ursa Furiosa|2046130360
+TG|Wishful Ignorance|4157369212
+TG|Wormgod Caress|1203306856
+HG|Aeon Swift|2615220262
+HH|Assassin's Cowl|3400283633
+HG|Athrys's Embrace|89619507
+HL|Balance of Power|2340803152
+HH|Blight Ranger|863908533
+HG|Caliban's Hand|327385975
+HH|Celestial Nighthawk|3960926756
+HH|Cyrtarachne's Facade|1008364980
+HH|Foetracer|671504994
+HL|Fortune's Favor|4010324161
+HL|Fr0st-EE5|1737050140
+HL|Gemini Jester|2132672800
+HC|Gifted Conviction|1446374842
+HH|Graviton Forfeit|407148246
+HC|Gwisin Vest|1168370783
+HC|Gyrfalcon's Hauberk|2447096246
+HG|Khepri's Sting|4002939008
+HH|Knucklehead Radar|3960926757
+HG|Liar's Handshake|2749457084
+HL|Lucky Pants|2405271939
+HC|Lucky Raspberry|1803778317
+HH|Mask of Bakris|508515818
+HH|Mask of Fealty|2915174768
+HG|Mechaneer's Tricksleeves|2574019120
+HC|Moirai|2647299044
+HG|Mothkeeper's Wraps|3688534631
+HG|Oathkeeper|3883286571
+HC|Omnioculus|4255001288
+HC|Ophidia Spathe|3642110725
+HL|Orpheus Rig|2405271938
+HL|Radiant Dance Machines|1709794165
+HC|Raiden Flux|368733543
+HC|Raiju's Harness|2767482390
+HK|Relativism|2809120022
+HG|Renewal Grasps|3793245444
+HG|Sealed Ahamkara Grasps|3987871714
+HG|Shards of Galanor|3883286570
+HG|Shinobu's Vow|1611241895
+HL|Speedloader Slacks|1793346751
+HL|St0mp-EE5|2405271937
+HL|Star-Eater Scales|1006498763
+HL|The Bombardiers|2177224557
+HC|The Dragon's Shadow|368733541
+HC|The Sixth Coyote|1168370782
+HG|Triton Vice|1304266146
+HH|Wormhusk Crown|3721047650
+HG|Young Ahamkara's Spine|405059572
+WG|Aeon Soul|859709617
+WH|Apotheosis Veil|132452792
+WH|Astrocyte Verse|4035625646
+WG|Ballidorse Wrathweavers|2109877638
+WL|Boots of the Assembler|597039524
+WG|Briarbinds|768145972
+WH|Cenotaph Mask|3589022772
+WC|Chromatic Fire|3545094011
+WG|Claws of Ahamkara|171695625
+WG|Contraverse Hold|3261527845
+WH|Crown of Tempests|925466718
+WH|Dawn Chorus|3767088557
+WH|Deimosuffusion|1479082657
+WG|Eunoia|3481695565
+WH|Eye of Another World|925466717
+WH|Fallen Sunstar|3781549120
+WH|Felwinter's Helm|728668916
+WL|Geomag Stabilizers|3608857511
+WG|Getaway Artist|4177778015
+WG|Karnstein Armlets|900910759
+WL|Lunafaction Boots|418363297
+WC|Mantle of Battle Harmony|2732820041
+WC|Mataiodoxía|1003391927
+WG|Necrotic Grip|124786972
+WH|Nezarec's Sin|925466716
+WG|Nothing Manacles|3982932616
+WG|Ophidian Aspect|507400048
+WG|Osmiomancy Gloves|2555349547
+WC|Phoenix Protocol|3545094010
+WL|Promethium Spur|3864952146
+WL|Rain of Fire|511709874
+WC|Rime-coat Raiment|888791258
+WC|Sanguine Alchemy|2966741808
+WL|Secant Filaments|4029987901
+WH|Skull of Dire Ahamkara|3050017626
+WK|Solipsism|2273643087
+WH|Speaker's Sight|3617849232
+WC|Starfire Protocol|599049453
+WC|Stormdancer's Brace|1747063685
+WG|Sunbracers|950745251
+WL|Swarmers|2100136540
+WH|The Stag|994038265
+WL|Transversive Steps|3337759189
+WH|Verity's Brow|2553961985
+WC|Vesper of Radius|3139221735
+WC|Wings of Sacred Dawn|1179169099
+WG|Winter's Guile|900910756

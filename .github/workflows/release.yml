@@ -1,0 +1,44 @@
+# Push a tag like v1.0.0 to test, build and publish a GitHub Release with:
+#   - D2-Armor-Planner-Setup-X.Y.Z.exe      Windows installer (Start menu + desktop shortcut)
+#   - D2-Armor-Planner-X.Y.Z-portable.exe   Windows portable app (no install)
+#   - D2 Armor Planner.html                 standalone browser version
+#   - d2-armor-planner-web-vX.Y.Z.zip       static build for hosting
+#   - latest.yml + .blockmap                what installed apps read to update themselves
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run release
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          body_path: CHANGELOG.md
+  windows:
+    needs: web   # the web job creates the release; this one adds the Windows files to it
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist-electron/*.exe
+            dist-electron/*.blockmap
+            dist-electron/latest.yml

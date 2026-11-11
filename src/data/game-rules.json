@@ -1,0 +1,117 @@
+{
+  "version": "2026.11.09-1",
+  "manifestVersion": "245114.26.10.13.2000-1-bnet.66137",
+  "notes": "Destiny 2 content updates ended with Monument of Triumph (June 9, 2026); the game remains live, so these rules are expected to be stable but are still versioned.",
+  "stats": [
+    { "id": "weapons", "label": "Weapons", "hash": 2996146975 },
+    { "id": "health", "label": "Health", "hash": 392767087 },
+    { "id": "class", "label": "Class", "hash": 1943323491 },
+    { "id": "grenade", "label": "Grenade", "hash": 1735777505 },
+    { "id": "super", "label": "Super", "hash": 144602215 },
+    { "id": "melee", "label": "Melee", "hash": 4244567218 }
+  ],
+  "statRange": { "min": 0, "max": 200, "source": "Armor 3.0 stat scale 0-200 (DIM loadout-builder types: minStat/maxStat 0 to 200)" },
+  "slots": [
+    { "id": "helmet", "label": "Helmet", "bucketHash": 3448274439 },
+    { "id": "gauntlets", "label": "Gauntlets", "bucketHash": 3551918588 },
+    { "id": "chest", "label": "Chest", "bucketHash": 14239492 },
+    { "id": "legs", "label": "Legs", "bucketHash": 20886954 },
+    { "id": "classItem", "label": "Class item", "bucketHash": 1585787867 }
+  ],
+  "classes": [
+    { "id": "titan", "label": "Titan", "classType": 0 },
+    { "id": "hunter", "label": "Hunter", "classType": 1 },
+    { "id": "warlock", "label": "Warlock", "classType": 2 }
+  ],
+  "archetypes": [
+    { "id": "grenadier", "label": "Grenadier", "primary": "grenade", "secondary": "super", "plugHash": 2937665788 },
+    { "id": "demolitionist", "label": "Demolitionist", "primary": "grenade", "secondary": "class", "plugHash": 2222960133 },
+    { "id": "gunner", "label": "Gunner", "primary": "weapons", "secondary": "grenade", "plugHash": 1807652646 },
+    { "id": "powerhouse", "label": "Powerhouse", "primary": "weapons", "secondary": "super", "plugHash": 544009373 },
+    { "id": "bulwark", "label": "Bulwark", "primary": "health", "secondary": "class", "plugHash": 549468645 },
+    { "id": "siegebreaker", "label": "Siegebreaker", "primary": "health", "secondary": "grenade", "plugHash": 2503381935 },
+    { "id": "brawler", "label": "Brawler", "primary": "melee", "secondary": "health", "plugHash": 3349393475 },
+    { "id": "skirmisher", "label": "Skirmisher", "primary": "melee", "secondary": "weapons", "plugHash": 1687144140 },
+    { "id": "paragon", "label": "Paragon", "primary": "super", "secondary": "melee", "plugHash": 4227065942 },
+    { "id": "colossus", "label": "Colossus", "primary": "super", "secondary": "health", "plugHash": 1418248448 },
+    { "id": "specialist", "label": "Specialist", "primary": "class", "secondary": "weapons", "plugHash": 2230428468 },
+    { "id": "reaver", "label": "Reaver", "primary": "class", "secondary": "melee", "plugHash": 351770835 }
+  ],
+  "archetypeSource": "Manifest plugs in category 'armor_archetypes' (12 plugs). Tertiary stat is random among the remaining four (community-documented; matches DIM getArmor3StatFocus).",
+  "tiers": {
+    "tier5": {
+      "primary": 30, "secondary": 25, "tertiary": 20, "total": 75,
+      "status": "verified",
+      "source": "Spec + community guides; consistent with masterworked total 90 = 75 + 3×5"
+    },
+    "lowerTierTotals": {
+      "status": "community-reported, Not verified",
+      "source": "shatteredvault.com Armor 3.0 buildcrafting KB",
+      "ranges": { "1": [52, 57], "2": [58, 63], "3": [64, 69], "4": [70, 75] },
+      "note": "Lower-tier stat values are random within the tier budget; the app records the actual numbers you enter rather than inventing them."
+    }
+  },
+  "masterwork": {
+    "maxLevel": 5,
+    "perLevelBonus": 1,
+    "appliesTo": "zeroBaseStats",
+    "status": "verified",
+    "source": "Manifest 'Upgrade Armor' plugs (v460.plugs.armor.masterworks): levels grant +1..+5 to all six stats, isConditionallyActive; DIM stats-conditional.ts rule 'archetypeArmorMasterwork' applies them only to stats whose base is 0."
+  },
+  "energy": {
+    "tier5Capacity": 11,
+    "otherCapacity": 10,
+    "status": "verified",
+    "source": "Manifest masterwork plugs carry energyCapacity 10 or 11; DIM maxEnergyCapacity = tier 5 ? 11 : 10. Since Edge of Fate armor drops at max energy (DIM armor-upgrade-utils.ts)."
+  },
+  "statMods": {
+    "status": "verified",
+    "source": "Manifest General Armor Mods (enhancements.v2_general)",
+    "slotsPerPiece": 1,
+    "major": { "value": 10, "cost": 3 },
+    "minor": { "value": 5, "cost": 1 },
+    "hashes": {
+      "weapons": { "major": 4183296050, "minor": 1703647492 },
+      "health": { "major": 1180408010, "minor": 2532323436 },
+      "class": { "major": 4204488676, "minor": 1237786518 },
+      "grenade": { "major": 1435557120, "minor": 4021790309 },
+      "super": { "major": 2724608735, "minor": 350061697 },
+      "melee": { "major": 4287799666, "minor": 2639422088 }
+    }
+  },
+  "tuning": {
+    "status": "verified",
+    "source": "Manifest plug category core.gear_systems.armor_tiering.plugs.tuning.mods: 30 directional mods (+5 one stat / -5 another, every ordered pair) and Balanced Tuning (+1 conditional). Energy cost: none. DIM: tuningStatBoost 5, balancedTuningStatBoost 1.",
+    "transferValue": 5,
+    "balancedValue": 1,
+    "balancedAppliesTo": "zeroBaseStats",
+    "energyCost": 0,
+    "legendaryTier5": "Fixed tuned stat rolled per item; may use '+tuned / -any other stat' (5 options) or Balanced Tuning.",
+    "exoticTier5": "Any of the 30 directional mods or Balanced Tuning (Monument of Triumph, June 2026; Collections rolls excluded).",
+    "lowerTiers": "No tuning socket.",
+    "negativeClampNote": "A piece's stat can go below 0 (DIM reports e.g. -3 Health for +Grenade/-Health on a zero-base stat at MW 2); the engine matches this. Whether the character total floors at 0 is not verified.",
+    "flexibleLegendaries": "Some Tier 5 Legendaries (seen on Triumphal Anthem) accept tuners for every stat; DIM exports their Tuning Stat as blank. Recorded as tuneAnyStat.",
+    "balancedHash": 3122197216,
+    "emptyHash": 2121121504
+  },
+  "exotics": {
+    "status": "verified (official announcement)",
+    "source": "Bungie Monument of Triumph (June 2026): all Armor 3.0 Exotics except Collections rolls have Tier 5 stats and access to all tuning mods; applies retroactively. Exotic class items keep their existing stat behavior.",
+    "collectionsRolls": "Not Tier 5, no tuning. Record their actual stats manually.",
+    "classItems": "Same stat rules as other Armor 3.0 Exotics: Tier 5, 30/25/20, random archetype and tertiary, any-stat tuning (verified on 30 copies of Relativism, Solipsism and Stoicism in a DIM export, 2026-11-09). Their two Spirit perks define the item but do not change stats; builds can require specific perks."
+  },
+  "setBonuses": {
+    "twoPiece": 2,
+    "fourPiece": 4,
+    "exoticCounts": false,
+    "source": "Manifest DestinyEquipableItemSetDefinition setPerks requiredSetCount 2 and 4; Exotics are not members of any set's setItems."
+  },
+  "fragments": {
+    "classConditional": {
+      "1727069360": { "name": "Spark of Focus", "stat": { "hunter": "weapons", "titan": "health", "warlock": "class" } },
+      "2272984671": { "name": "Echo of Persistence", "stat": { "hunter": "weapons", "titan": "health", "warlock": "class" } }
+    },
+    "source": "Manifest fragment investmentStats; DIM stats-conditional.ts: other conditionally-flagged fragment stats are always active; these two apply −10 only to the stat matching the class.",
+    "slotsFromAspects": "Fragment slots = sum of the two equipped aspects' energyCapacity (manifest)."
+  }
+}
