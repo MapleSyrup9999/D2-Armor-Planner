@@ -1,6 +1,6 @@
 {
   "name": "d2-armor-planner",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Destiny 2 Armor 3.0 inventory, build optimizer and farming planner",
   "scripts": {
     "dev": "vite",
@@ -41,7 +41,7 @@
   "build": {
     "appId": "com.d2armorplanner.app",
     "productName": "D2 Armor Planner",
-    "copyright": "D2 Armor Planner. Destiny 2 data \u00a9 Bungie, Inc.",
+    "copyright": "D2 Armor Planner. Destiny 2 data © Bungie, Inc.",
     "directories": {
       "output": "dist-electron",
       "buildResources": "build"
