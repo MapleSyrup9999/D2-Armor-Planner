@@ -17,6 +17,11 @@ const SLOT = { H: 'helmet', G: 'gauntlets', C: 'chest', L: 'legs', K: 'classItem
 const notes = readJson('data/community-notes.json');
 const tagRules = readJson('data/effect-tag-rules.json');
 const dimTags = readJson('data/manifest-snapshot/dim-source-tags.json');
+const values = readJson('data/set-bonus-values.json');
+const normName = (n) => n.toLowerCase().replace(/ set$/, '').replace(/[^a-z0-9]/g, '');
+const valuesByName = new Map();
+for (const v of values.sets) for (const n of [v.name, ...(v.aliases || [])]) valuesByName.set(normName(n), v);
+const usedValues = new Set();
 const compiled = tagRules.categories.map((c) => ({ ...c, re: c.patterns.map((p) => new RegExp(p, 'i')) }));
 const tagText = (text) => compiled.filter((c) => c.re.some((r) => r.test(text))).map((c) => c.id);
 
@@ -52,6 +57,14 @@ const out = sets.map((s) => {
   else { source = 'Not verified'; sourceStatus = 'unknown'; sourceRefs = []; problems.push(`${s.name}: no source found`); }
   const classes = [...new Set(s.items.map((i) => i.classType))].sort();
   const slotsByClass = Object.fromEntries(classes.map((c) => [c, s.items.filter((i) => i.classType === c).map((i) => i.slot)]));
+  const vset = valuesByName.get(normName(s.name));
+  if (vset) usedValues.add(vset); else problems.push(`${s.name}: no entry in data/set-bonus-values.json`);
+  const details = (b) => {
+    const v = vset?.bonuses.find((x) => x.pieces === b?.pieces);
+    if (!v) return null;
+    if (normName(v.name) !== normName(b.name)) problems.push(`${s.name} ${b.pieces}-piece: values file says "${v.name}", manifest says "${b.name}"`);
+    return { compendiumText: v.compendiumText, aegis: v.aegis };
+  };
   const twoTags = tagText(two?.description || '');
   const fourTags = tagText(four?.description || '');
   return {
@@ -61,18 +74,20 @@ const out = sets.map((s) => {
     source, sourceStatus, sourceRefs,
     classes, slotsByClass,
     itemHashes: s.items,
-    twoPiece: { ...two, tags: twoTags },
-    fourPiece: { ...four, tags: fourTags },
+    twoPiece: { ...two, tags: twoTags, details: details(two) },
+    fourPiece: { ...four, tags: fourTags, details: details(four) },
     tags: [...new Set([...twoTags, ...fourTags])],
     community: notes.numericDetails[String(s.hash)] || [],
     verification: {
       officialText: 'verified (manifest)',
-      numericDetails: (notes.numericDetails[String(s.hash)] || []).length ? 'partial (see community entries)' : 'Not verified',
+      numericDetails: vset ? `Destiny Data Compendium + Aegis Endgame Analysis (${values.version})` : 'Not verified',
       lastVerified: '2026-11-09',
       manifestVersion,
     },
   };
 }).sort((a, b) => a.name.localeCompare(b.name));
+
+for (const v of values.sets) if (!usedValues.has(v)) problems.push(`set-bonus-values.json: "${v.name}" matches no manifest set`);
 
 // ---------- exotics ----------
 const exotics = rows(snap('exotic-armor.txt')).map((l) => {
@@ -108,7 +123,7 @@ if (sets.length !== new Set(sets.map((s) => s.hash)).size) problems.push('duplic
 if (exotics.length === 0) problems.push('no exotics');
 for (const s of out) if (!s.classes.length) problems.push(`${s.name}: no items`);
 
-const meta = { manifestVersion, generatedAt: new Date().toISOString().slice(0, 10), setCount: out.length, exoticCount: exotics.length, aspectCount: aspects.length, fragmentCount: fragments.length, problems };
+const meta = { manifestVersion, valuesVersion: values.version, valuesSources: values.sources, generatedAt: new Date().toISOString().slice(0, 10), setCount: out.length, exoticCount: exotics.length, aspectCount: aspects.length, fragmentCount: fragments.length, problems };
 const dir = path.join(root, 'src/data/generated');
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'armor-sets.json'), JSON.stringify({ meta, tagCategories: tagRules.categories.map(({ id, label, group }) => ({ id, label, group })), sets: out }));

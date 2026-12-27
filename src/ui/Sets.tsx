@@ -1,11 +1,18 @@
 import { useMemo, useState } from 'react';
-import { ARMOR_SETS, ArmorSetDef, classLabel, SET_META, slotLabel, TAG_CATEGORIES } from '../engine/gameData';
+import { ARMOR_SETS, ArmorSetDef, bestRank, classLabel, SET_META, SetBonusDef, slotLabel, TAG_CATEGORIES, TIER_ORDER, tierValue } from '../engine/gameData';
 import { CLASS_IDS, SLOT_IDS } from '../engine/types';
 import { useStore } from '../store/store';
 import { useActiveBuild } from './Planner';
 
 const GROUPS: { id: string; label: string }[] = [{ id: 'damage', label: 'Damage' }, { id: 'survivability', label: 'Survivability' }, { id: 'regeneration', label: 'Regeneration' }, { id: 'utility', label: 'Utility' }];
 const tagLabel = new Map(TAG_CATEGORIES.map((t) => [t.id, t.label]));
+const TIER_CLASS: Record<string, string> = { S: 'new', A: 'good', B: 'accent', C: '', D: 'warn', E: 'warn', F: 'bad' };
+const TIER_MEANING: Record<string, string> = { S: 'game-warping or best-in-class', A: 'common pick, or best under some restrictions', B: 'strict downgrade or fairly niche', C: 'very niche', D: 'next to no endgame use', E: 'never picked for endgame', F: 'unnoticeable in PvE or PvP-only' };
+export function TierChip({ p }: { p: SetBonusDef }) {
+  const t = p.details?.aegis.tier;
+  if (!t) return null;
+  return <span className={`chip ${TIER_CLASS[t] ?? ''}`} title={`Aegis endgame tier ${t}: ${TIER_MEANING[t] ?? ''}${p.details?.aegis.rank ? ` (rank ${p.details.aegis.rank} of 112)` : ''}`}>{t}</span>;
+}
 const sourceKind = (s: ArmorSetDef) => /raid/i.test(s.source) ? 'Raid' : /dungeon/i.test(s.source) ? 'Dungeon' : /destination/i.test(s.source) || /Exploring/i.test(s.source) ? 'Destination' : /Trials|Iron Banner|Crucible|Glory/i.test(s.source) ? 'PvP' : /Gambit/i.test(s.source) ? 'Gambit' : /strike|Vanguard/i.test(s.source) ? 'Vanguard Ops' : 'Other';
 
 export function SetsDb() {
@@ -17,7 +24,8 @@ export function SetsDb() {
   const [tags, setTags] = useState<string[]>([]);
   const [piece, setPiece] = useState<'' | '2' | '4'>('');
   const [group, setGroup] = useState('');
-  const [sort, setSort] = useState<'name' | 'source' | 'favorite'>('favorite');
+  const [sort, setSort] = useState<'name' | 'source' | 'favorite' | 'tier'>('favorite');
+  const [minTier, setMinTier] = useState('');
   const [sel, setSel] = useState<number | null>(null);
   const fav = new Set(S.settings.favoriteSets);
   const kinds = [...new Set(ARMOR_SETS.map(sourceKind))].sort();
@@ -30,9 +38,10 @@ export function SetsDb() {
       return (!ql || s.name.toLowerCase().includes(ql) || s.twoPiece.name.toLowerCase().includes(ql) || s.fourPiece.name.toLowerCase().includes(ql) || s.twoPiece.description.toLowerCase().includes(ql) || s.fourPiece.description.toLowerCase().includes(ql))
         && (!cls || s.classes.includes(cls as never)) && (!src || sourceKind(s) === src)
         && tags.every((t) => ptags.has(t))
-        && (!group || TAG_CATEGORIES.some((t) => t.group === group && ptags.has(t.id)));
-    }).sort((a, b) => sort === 'favorite' ? Number(fav.has(b.hash)) - Number(fav.has(a.hash)) || a.name.localeCompare(b.name) : sort === 'source' ? a.source.localeCompare(b.source) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
-  }, [q, cls, src, tags, piece, group, sort, S.settings.favoriteSets]);
+        && (!group || TAG_CATEGORIES.some((t) => t.group === group && ptags.has(t.id)))
+        && (!minTier || pieces.some((p) => tierValue(p.details?.aegis.tier) <= tierValue(minTier)));
+    }).sort((a, b) => sort === 'tier' ? bestRank(a) - bestRank(b) || a.name.localeCompare(b.name) : sort === 'favorite' ? Number(fav.has(b.hash)) - Number(fav.has(a.hash)) || a.name.localeCompare(b.name) : sort === 'source' ? a.source.localeCompare(b.source) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
+  }, [q, cls, src, tags, piece, group, sort, minTier, S.settings.favoriteSets]);
 
   const selected = ARMOR_SETS.find((s) => s.hash === sel) ?? null;
   const toggleFav = (h: number) => S.setSettings({ favoriteSets: fav.has(h) ? [...fav].filter((x) => x !== h) : [...fav, h] });
@@ -41,7 +50,7 @@ export function SetsDb() {
     <div className="page">
       <div className="page-head">
         <div><span className="eyebrow">Armor Set Database</span><h1>{SET_META.setCount} Armor 3.0 sets</h1>
-          <span className="small muted">Official bonus text from the Bungie manifest {SET_META.manifestVersion.split('-')[0]} · verified {SET_META.generatedAt}. Community numbers are labelled separately and shown as Not verified when unknown.</span></div>
+          <span className="small muted">Official bonus text from the Bungie manifest {SET_META.manifestVersion.split('-')[0]} · verified {SET_META.generatedAt}. Exact values from the Destiny Data Compendium and endgame tiers (S–F) from Aegis's Endgame Analysis, {SET_META.valuesVersion}.</span></div>
       </div>
       <div className="panel">
         <div className="form-grid">
@@ -50,7 +59,8 @@ export function SetsDb() {
           <label className="field">Source<select id="set-src" value={src} onChange={(e) => setSrc(e.target.value)}><option value="">Any</option>{kinds.map((k) => <option key={k}>{k}</option>)}</select></label>
           <label className="field">Bonus<select id="set-piece" value={piece} onChange={(e) => setPiece(e.target.value as '' | '2' | '4')}><option value="">2- or 4-piece</option><option value="2">2-piece only</option><option value="4">4-piece only</option></select></label>
           <label className="field">Category<select id="set-group" value={group} onChange={(e) => setGroup(e.target.value)}><option value="">Any</option>{GROUPS.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}</select></label>
-          <label className="field">Sort<select id="set-sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}><option value="favorite">Favorites first</option><option value="name">Name</option><option value="source">Source</option></select></label>
+          <label className="field">Sort<select id="set-sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}><option value="favorite">Favorites first</option><option value="tier">Aegis tier (best first)</option><option value="name">Name</option><option value="source">Source</option></select></label>
+          <label className="field">Aegis tier<select id="set-tier" value={minTier} onChange={(e) => setMinTier(e.target.value)}><option value="">Any</option>{TIER_ORDER.slice(0, 4).map((t) => <option key={t} value={t}>{t === 'S' ? 'S only' : `${t} or better`}</option>)}</select></label>
         </div>
         <div className="row">{TAG_CATEGORIES.map((t) => <button key={t.id} className="chip" aria-pressed={tags.includes(t.id)} onClick={() => setTags(tags.includes(t.id) ? tags.filter((x) => x !== t.id) : [...tags, t.id])}>{t.label}</button>)}</div>
         <span className="small muted">{list.length} shown</span>
@@ -76,18 +86,19 @@ export function SetsDb() {
                 <h3>{p.name}</h3>
                 <p style={{ margin: 0, maxWidth: '65ch' }}>{p.description}</p>
                 <div className="row">{p.tags.map((t) => <span key={t} className="chip">{tagLabel.get(t)}</span>)}</div>
-                <table>
-                  <tbody>
-                    {(() => {
-                      const rows = selected.community.filter((c) => c.piece === p.pieces);
-                      const fields = ['Numerical values', 'Duration', 'Stack limit', 'Internal cooldown', 'Activation', 'PvE behaviour', 'PvP behaviour'];
-                      return fields.map((f) => {
-                        const hit = f === 'Numerical values' ? rows[0] : undefined;
-                        return <tr key={f}><td className="muted small">{f}</td><td className="small">{f === 'Numerical values' && hit ? <>{hit.value} <span className="chip warn">{hit.status}</span></> : <span className="faint">Not verified</span>}</td></tr>;
-                      });
-                    })()}
-                  </tbody>
-                </table>
+                {p.details ? <>
+                  <table>
+                    <tbody>
+                      <tr><td className="muted small">Aegis tier</td><td className="small"><TierChip p={p} /> {TIER_MEANING[p.details.aegis.tier ?? ''] ?? ''}{p.details.aegis.rank ? <span className="faint"> · rank {p.details.aegis.rank} of 112</span> : null}</td></tr>
+                      <tr><td className="muted small">Trigger</td><td className="small">{p.details.aegis.trigger || '—'}</td></tr>
+                      <tr><td className="muted small">Effect</td><td className="small">{p.details.aegis.effect || '—'}</td></tr>
+                      {p.details.aegis.notes && <tr><td className="muted small">Aegis's take</td><td className="small">{p.details.aegis.notes}</td></tr>}
+                    </tbody>
+                  </table>
+                  <span className="eyebrow">Exact values · Destiny Data Compendium</span>
+                  <p className="small" style={{ margin: 0, maxWidth: '65ch', whiteSpace: 'pre-line' }}>{p.details.compendiumText}</p>
+                  <span className="small faint">Numbers in [brackets] are PvP values. A ? in Aegis's text marks a value he hasn't confirmed.</span>
+                </> : <span className="small faint">Numeric values: Not verified</span>}
               </div>
             ))}
           </div>
@@ -100,6 +111,7 @@ export function SetsDb() {
               <li>Bonus names and descriptions: Bungie manifest (DestinyEquipableItemSetDefinition / DestinySandboxPerkDefinition), {selected.verification.manifestVersion}.</li>
               <li>Source: {selected.source} — {selected.sourceStatus === 'official' ? 'official collectible source' : selected.sourceStatus === 'community-conflict' ? 'community sources disagree' : 'community-reported'}{selected.sourceRefs.length ? ` (${selected.sourceRefs.join('; ')})` : ''}.</li>
               {selected.community.map((c, i) => <li key={i}>{c.piece}-piece: {c.value} — {c.source} ({c.status}).</li>)}
+              {(selected.twoPiece.details || selected.fourPiece.details) && <li>Exact values: {SET_META.valuesSources.compendium.label}. Tiers, triggers and effects: {SET_META.valuesSources.aegis.label}. Both read {SET_META.valuesVersion}; tiers rate how often an optimized endgame PvE loadout picks the bonus.</li>}
               <li>Set hash {selected.hash} · last verified {selected.verification.lastVerified} · numeric details: {selected.verification.numericDetails}.</li>
               <li>Effect tags are derived automatically from the official text by keyword rules; they describe what a bonus does, not how strong it is.</li>
             </ul>
@@ -116,8 +128,8 @@ export function SetsDb() {
             </div>
             <span className="small muted">{s.source}{s.sourceStatus !== 'official' ? <span className="faint"> · {s.sourceStatus === 'community-conflict' ? 'sources disagree' : 'community'}</span> : null}</span>
             <div className="bonus">
-              <span className="pc">2pc</span><span><b>{s.twoPiece.name}.</b> {s.twoPiece.description}</span>
-              <span className="pc">4pc</span><span><b>{s.fourPiece.name}.</b> {s.fourPiece.description}</span>
+              <span className="pc">2pc</span><span><b>{s.twoPiece.name}.</b> <TierChip p={s.twoPiece} /> {s.twoPiece.description}</span>
+              <span className="pc">4pc</span><span><b>{s.fourPiece.name}.</b> <TierChip p={s.fourPiece} /> {s.fourPiece.description}</span>
             </div>
             <div className="row">{s.tags.slice(0, 6).map((t) => <span key={t} className="chip">{tagLabel.get(t)}</span>)}</div>
           </div>

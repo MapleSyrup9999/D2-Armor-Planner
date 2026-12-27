@@ -1,0 +1,2218 @@
+{
+ "_comment": "Set bonus numbers and endgame ratings layered on top of the official manifest text. compendiumText is the Destiny Data Compendium's description (exact values; numbers in [brackets] are PvP values). aegis holds Aegis's Endgame Analysis rating: tier S-F is how often an optimized endgame PvE loadout picks the bonus, rank is his order across all 112 bonuses, and a ? marks a value he has not confirmed. Matched to manifest sets by name (or alias). Refresh by re-exporting both sheets; the build fails if a set or bonus no longer matches.",
+ "version": "2026-12-27",
+ "sources": {
+  "compendium": {
+   "label": "Destiny Data Compendium (Armor Perks tab)",
+   "url": "https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit"
+  },
+  "aegis": {
+   "label": "Aegis, Destiny 2: Endgame Analysis (Set Bonuses tab)",
+   "url": "https://docs.google.com/spreadsheets/d/1JM-0SlxVDAi-C6rGVlLxa-J1WGewEeL8Qvq4htWZHhY/edit"
+  }
+ },
+ "sets": [
+  {
+   "name": "AION Adapter",
+   "aliases": [],
+   "compendiumSource": "Kepler Destination",
+   "aegisSource": "Kepler - Mythic",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Force Absorption",
+     "compendiumText": "Upon scoring a Missile, Rocket Launcher or Grenade Launcher Kill:\n20% [5%] Area-of-Effect Damage Resist and 60% Explosive Self-Damage Resist for 16 seconds.\n\nMissiles:\nQuicksilver Storm's Rocket Tracer, Nanotech Tracer Round, Exhaustive Research Rockets, Rocket Frames, Grand Overture Missiles, and Hazardous Propulsion's Exodus Rockets.",
+     "aegis": {
+      "tier": "A",
+      "rank": 13,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "micro-missile, rocket, or GL kill",
+      "effect": "20% splash DR and 60% self explosive DR for 15s",
+      "notes": "splash is a fair amount of incoming damage, but overshadowed by other more universal DR options"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Reactive Shock",
+     "compendiumText": "While Force Absorption is active:\nBeing hit by a Melee Attack triggers a Disorienting Burst, disorienting enemies within 7.2 meters for 4 seconds.\nCan only trigger once per Reactive Shock activation.",
+     "aegis": {
+      "tier": "C",
+      "rank": 38,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "being hit by melee after Force Absorption",
+      "effect": "disorienting burst within ?m for 4.5s",
+      "notes": "being hit by melee is already a very poor circumstance in endgame content, disorient effect is available for less"
+     }
+    }
+   ]
+  },
+  {
+   "name": "AION Renewal",
+   "aliases": [],
+   "compendiumSource": "Kepler Destination",
+   "aegisSource": "Kepler",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Force Converter",
+     "compendiumText": "Upon scoring a Micro-Missile, Rocket Launcher or Grenade Launcher Kill:\nGrants Force Converter.\n\nUpon sprinting for 1.2 seconds while Force Converter is active:\nGrants Speed Booster.\n\nMissiles:\nQuicksilver Storm's Rocket Tracer, Nanotech Tracer Rounds, Exhaustive Research Rockets, Rocket Frames, Grand Overture Missiles, and Hazardous Propulsion's Exodus Rockets.",
+     "aegis": {
+      "tier": "C",
+      "rank": 51,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "sprinting after micro-missile, rocket, or GL kill",
+      "effect": "Speed Booster after sprinting for 2.5s",
+      "notes": "in theory a good escape tool, but activation period makes it much less reactive in practice, compare to constant DR"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Reactive Booster",
+     "compendiumText": "Sprinting while at Critical Health, being Suspended, or being affected by a Stasis Debuff will grant Speed Booster.\nCan only trigger once per Force Converter activation.",
+     "aegis": {
+      "tier": "C",
+      "rank": 40,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "sprinting while critical, suspended, slowed, or frozen after Force Converter",
+      "effect": "Speed Booster",
+      "notes": "only source of instant Speed Booster in the game, actually a decent escape tool but doesn't grant Amplified"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Apostate's Blade",
+   "aliases": [],
+   "compendiumSource": "Pit of Heresy Dungeon",
+   "aegisSource": "Pit of Heresy",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Regenerative Threshold",
+     "compendiumText": "On Finisher:\nGrants Regenerative Threshold.\n\nUpon reaching Critical Health:\nConsumes Regenerative Threshold.\nRestores 10 HP and begins Health Regeneration.",
+     "aegis": {
+      "tier": "C",
+      "rank": 49,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "finisher, then critical health",
+      "effect": "20 HP and starts health regen",
+      "notes": "would be a lot better if it wasn't just 20 HP, finisher requirement not really worth given weak effect"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Melee Conduction",
+     "compendiumText": "While Cure, Radiant, or Restoration are active:\n+30 Health Stat.\nMelee and Glaive Hits trigger a Solar Burst on the target, dealing 28 [17] Damage and inflicting x20+10 Scorch over 6.5 meters.\nIncurs a 1 second cooldown per trigger.\nWill NOT trigger if the Melee Hit granted a Solar Buff, such as Ember of Torches, unless the Melee Ability intrinsically inflicts Scorch. (Exotics do NOT count)",
+     "aegis": {
+      "tier": "C",
+      "rank": 53,
+      "tags": [
+       "damage"
+      ],
+      "trigger": "melee hits with Radiant, Restoration, or Cure",
+      "effect": "28 damage 7m 30-40 scorch explosion on hit, 1s ICD",
+      "notes": "cool for buildcrafting, unfortunately splash isn't insane enough to outdo having constant DR"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Atheon's Memory",
+   "aliases": [],
+   "compendiumSource": "Vault of Glass Raid",
+   "aegisSource": "Vault of Glass",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Radiolaria Breach",
+     "compendiumText": "On Orb of Power Pickup or upon taking Shock-labelled damage (Radiolaria):\nGrants Radiolaria Breach.\nGrants 50% Damage Resist against Vex Exploder Combatants while Radiolaria Breach is active.\nCan only trigger once per Full Heal.\n\nUpon reaching Critical Health:\nConsumes Radiolaria Breach to trigger an explosion that deals up to 360 [11] Damage over 7 meters.\n+50 Health Stat and +50 Mobility for 7.5 seconds and releases 4 Radiolaria Pools 5 meters away from the user.\nRadiolaria Pools deal 14 Arc Damage every 0.5 seconds.",
+     "aegis": {
+      "tier": "D",
+      "rank": 81,
+      "tags": [
+       "stats",
+       "splash"
+      ],
+      "trigger": "orb pickup, then critical health, once per full heal",
+      "effect": "50 Health for 7.5s, drops 4 radiolaria pools around player in a clover pattern, ~5m radius",
+      "notes": "survivability effect is very weak, pools barely stagger enemies, not very effective overall"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Collective Power",
+     "compendiumText": "Upon scoring 5 damage instances while any Elemental Buff is active:\nSpawns an Orb of Power on the user that grants 0.5% Super Energy.\nIncurs a 1 second cooldown upon spawning an Orb where additional damage instances will not count.\nOnly counts a hit up to once every 0.8s, meaning the perk takes AT LEAST 4 seconds to trigger. \nConsecutive triggers take a minimum of 5 seconds to reproc.\n\nDamage Instances dealt to Immune Enemies count towards spawning Orbs.\n\nElemental Buffs:\nAmplified, Bolt Charge | Cure, Radiant, Restoration | Devour, Invisibility, Overshield\nFrost Armor | Woven Mail\nAnd also standing in a Healing Rift for no reason",
+     "aegis": {
+      "tier": "S",
+      "rank": 1,
+      "tags": [
+       "damage"
+      ],
+      "trigger": "5 damage instances with subclass buff active",
+      "effect": "Orb of Power at feet (effective 5s ICD)",
+      "notes": "exclusive effect, great for extra super, Still Hunt, Argent mod facilitation, essentially Attrition Orbs without any setup"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bushido",
+   "aliases": [],
+   "compendiumSource": "Xûr Vendor",
+   "aegisSource": "Pinnacle Ops",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Iaido",
+     "compendiumText": "Upon scoring a Weapon Kill within 5 seconds of reloading or readying a weapon:\nRestores 40 HP.\nIncurs a 3 second cooldown upon triggering. Must reload or swap weapons after the cooldown is over for the effect to trigger on kill.",
+     "aegis": {
+      "tier": "B",
+      "rank": 34,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "weapon kill within 5s of reload or ready, 3s ICD, must reload/swap after ICD over",
+      "effect": "35 HP",
+      "notes": "pretty small HP benefit, but easy to activate without any planning, reload/swap requirement a little annoying"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Unfaltering Focus",
+     "compendiumText": "On Bow, Shotgun, or Sword Kill:\nResist x1 (10% | 2.5%) for 7 seconds.\nDealing additional Weapon Damage extends the buff duration by +2 seconds, up to 10 seconds.",
+     "aegis": {
+      "tier": "C",
+      "rank": 39,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "bow, shotgun, or sword kill",
+      "effect": "10% non-stackable DR for 7s, 2s extensions on trigger-matching damage up to 10s",
+      "notes": "despite being refreshable on-damage DR, 10% non-stackable is very low"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Circuit",
+   "aliases": [],
+   "compendiumSource": "Sparrow Racing League",
+   "aegisSource": "Sparrow Racing League",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Revving Up",
+     "compendiumText": "While Movement Speed is at least 2m/s:\nContinuous movement slowly progresses the Revving Up 10-point counter, up to a maximum of 10 stacks.\nTransforms into Fully Revved at 10 stacks.\nFailing to meet the Movement Speed criteria rapidly removes 3 stacks per second after a 0.5 second delay. Sliding and Finishers halt the decay.\n\nEach Revving Up stack grants increased Critical Health Regeneration Speed. \nGrants up to 0.65x Health Regeneration Delay Multiplier and 0.75x Health Refill Time Multiplier. Does not affect Shields in any way.\nBase = 1.75s Regen Delay at 30.3%HP/s | x5 stacks = 1.45s Regen Delay at 38% HP/s | x10 stacks = 1.2s Regen Delay at 40.4% HP/s\n\nMovement Speed > 7.5m/s (Sprinting) | 5 seconds per stack (+0.02 points every 0.1s). Requires 50 seconds of sprinting to reach 10 stacks.\nMovement Speed > 15m/s | ~1.25 seconds per stack (+0.08 points every 0.1s)\nMovement Speed > 30m/s | 0.5 seconds per stack (+0.2 points every 0.1s)\n\nWhile Fully Revved is ready:\nSprinting for 2.5 seconds grants Speed Booster.\nTriggering Speed Booster and sliding at least once grants Extended Slide Distance until death.",
+     "aegis": {
+      "tier": "D",
+      "rank": 73,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "fast movement (10 stacks) / sprinting for 2.5s at max stacks",
+      "effect": "+5% critical regen speed per stack (~1.63x speed, starts 0.5s faster) / Speed Booster",
+      "notes": "takes way too long to stack through normal gameplay pattern, loses stacks very quickly, regen effect is decent but uptime not great"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Dielectric Drift",
+     "compendiumText": "While Speed Booster is active:\nSliding inflicts Jolt to Combatants within 10 meters in a frontal cone.",
+     "aegis": {
+      "tier": "D",
+      "rank": 86,
+      "tags": [
+       "splash"
+      ],
+      "trigger": "sliding with Speed Booster",
+      "effect": "jolts enemies in front",
+      "notes": "jolt is a pretty easy effect to apply without this specific requirement, also has pretty mediocre 2pc. attached"
+     }
+    }
+   ]
+  },
+  {
+   "name": "CODA",
+   "aliases": [],
+   "compendiumSource": "Prophecy Dungeon",
+   "aegisSource": "Prophecy",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Between Poles",
+     "compendiumText": "Light Weapon Kills grant a stack of Light Polarity for 10 seconds, up to a maximum of 5 stacks.\nLight Polarity grants +8 | +16 | +24 | +32 | +40 Grenade Stat.\n\nKinetic/Dark Weapon Kills grant a stack of Dark Polarity for 10 seconds, up to a maximum of 5 stacks.\nDark Polarity grants +8 | +16 | +24 | +32 | +40 Melee Stat.\n\nScoring a Non-Alignment Matching Weapon Kill removes all stacks.\nANY Light Polarity --> Dark Alignment Weapon Kill --> x1 Dark Polarity and x0 Light Polarity.",
+     "aegis": {
+      "tier": "D",
+      "rank": 75,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "Light weapon kills (5 stacks) / Dark or kinetic weapon kills (5 stacks) / Polarity change removes stacks",
+      "effect": "8 Grenade per stack for 10s / 8 Melee per stack for 10s",
+      "notes": "most grenade/melee builds already invest into high stat, not really worth spending set bonus to do so"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "So Very Thin",
+     "compendiumText": "Light Weapon Kills grant 20% Grenade Energy.\nKinetic/Dark Weapon Kills grant 20% Melee Energy.\nEnergy Gains are decreased to 15% if an opposite alignment weapon kill was scored within the last 10 seconds.\n\nUpon scoring a Light Weapon Kill within 10 seconds of scoring a Dark Weapon Kill, or vice versa:\nResist x3 (40% [7.5%] DR) for 5 seconds.\nRefreshable by retriggering the effect.\n\nBoth effects can be triggered by destroying \"destroyable entities\" as well as Constructs.",
+     "aegis": {
+      "tier": "S",
+      "rank": 7,
+      "tags": [
+       "ability",
+       "survivability"
+      ],
+      "trigger": "Light weapon kills / Dark or kinetic weapon kills / alternating weapon kills within ?s",
+      "effect": "22?% grenade energy / 22?% melee energy / 40% DR for 5s, refreshable on kill",
+      "notes": "easily the most consistent source of high DR if able to play around swapping polarities, excellent chunk gains too"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Collective Psyche",
+   "aliases": [],
+   "compendiumSource": "Desert Perpetual Raid",
+   "aegisSource": "Desert Perpetual",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Accretion",
+     "compendiumText": "On Ammo Brick Pickup:\nGrants stacks of Accretion, up to a maximum of 20 stacks. Stacks persist until death.\nSpecial Ammo Bricks grant 1 stack of Accretion. Heavy Ammo Bricks grant 3 stacks of Accretion.\n\nAccretion:\nGrants a Ready/Stow Animation Duration Multiplier per stack, up to a maximum of 0.75x Ready/Stow Animation Duration at 20 stacks.",
+     "aegis": {
+      "tier": "E",
+      "rank": 99,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "ammo brick pickup (20 stacks: special 1, heavy 3)",
+      "effect": "0.0125?x ready/stow duration per stack, up to 0.75x",
+      "notes": "very high swap animation multiplier, but purely QoL and no strong PvE benefit"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Doppler Effect",
+     "compendiumText": "Solar Buffs applied to the user and Strand Debuffs inflicted to enemies last 50% longer.\nEquipping Ember of Solace or Thread of Continuity results in the effects lasting 70% longer.",
+     "aegis": {
+      "tier": "C",
+      "rank": 36,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "passive",
+      "effect": "solar buffs and strand debuffs last 50% longer, 70% with Solace/Continuity",
+      "notes": "poor 2pc., can be good for extending sever and increasing Restoration duration on Prismatic or through Physic"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Crota's Memory",
+   "aliases": [],
+   "compendiumSource": "Crota's End Raid",
+   "aegisSource": "Crota's End",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Cursed Fist",
+     "compendiumText": "Passively grants 50% Damage Resist against Cursed Thrall.\n\nOn Melee Kill:\nCauses the enemy to explode, dealing up to ? [?] Arc? Damage over a 6 meter radius.\nGlaive Melees also trigger it.",
+     "aegis": {
+      "tier": "C",
+      "rank": 43,
+      "tags": [
+       "splash"
+      ],
+      "trigger": "melee kill",
+      "effect": "same radius as origin trait Cursed Thrall explosion, less damage (257 at +0)",
+      "notes": "extra explosions are nice, but damage is quite low and DSC 2pc. is definitely favored in endgame"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Power of the Son",
+     "compendiumText": "Passively grants 15% Flinch Resist.\n\nWhile maintaining a state of dealing or receiving damage every 5 seconds:\nGrants a stack of Power of the Son after 12 seconds, up to 2 stacks after 24 seconds.\nCombat Timer is extended to 7 seconds once triggered.\n\nPower of the Son x1 | 15% Damage Resist against Combatants.\nPower of the Son x2 | 25% Damage Resist against Combatants.",
+     "aegis": {
+      "tier": "A",
+      "rank": 18,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "being in combat for 12s, ends when out of combat for 7s",
+      "effect": "?% flinch resist and 15% DR (increases to 25% at 24s like Chaos Reshaped)",
+      "notes": "high uptime DR with little thinking required, not best-in-class and 2pc. isn't universally useful"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Cruel Electrum",
+   "aliases": [],
+   "compendiumSource": "Trials",
+   "aegisSource": "Trials of Osiris",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Primary Survivor",
+     "compendiumText": "On Ally Death:\nGrants a stack of Primary Survivor for 7 seconds.\nSwapping to a Non-Primary Weapon removes all stacks.\n\nPrimary Survivor x2 is always active while solo.\n\nPrimary Survivor x1 | Primary Weapons are granted +25 Handling, +10 Reload Speed, +20 Aim Assist, 20% Flinch Resist, and -5% Spreadshot HC Pellet Spread.\nPrimary Survivor x2 | Primary Weapons are granted +100 Handling, +40 Reload Speed, +80 Aim Assist, 80% Flinch Resist, and -20% Spreadshot HC Pellet Spread.",
+     "aegis": {
+      "tier": "F",
+      "rank": 108,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "ally death or solo",
+      "effect": "? handling, ? reload, ? aim assist, ?% reduced flinch",
+      "notes": "technically helpful stats but requirements aren't really skill-sourced"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Primary Phantom",
+     "compendiumText": "On Primary Kill:\nPrevents passively pinging enemy radar for 7 seconds.\nReadying a Special or Power Weapon will remove the buff.",
+     "aegis": {
+      "tier": "F",
+      "rank": 111,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "primary kill",
+      "effect": "removed from radar for ?s, ends upon readying non-primary",
+      "notes": "does literally nothing in PvE"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Crystocrene",
+   "aliases": [],
+   "compendiumSource": "Europa Destination",
+   "aegisSource": "Europa",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Resupply",
+     "compendiumText": "Scoring a kill spawns an Orb of Power on the Enemy that grants 0.875% Super Energy, as well as +20% Special Ammo Progress and +20% Heavy Ammo Progress.\nIncurs a 12 second cooldown before it can retrigger.",
+     "aegis": {
+      "tier": "S",
+      "rank": 2,
+      "tags": [
+       "ammo",
+       "ability"
+      ],
+      "trigger": "kill (12s ICD)",
+      "effect": "additive 20% ammo progress for both types (effectively ~7x at 0, ~3-3.5x at 100) and Orb Of Power",
+      "notes": "probably currently bugged and works in combat; actually pretty decent and about doubles ammo gen if 5 kills/12s"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "From the Storm",
+     "compendiumText": ">>DISABLED IN CRUCIBLE<<\n\nAfter having maintained a state of not dealing or receiving damage for at least 9 seconds:\nGrants a stack of Frost Armor every 3 seconds.\nStacks up to x5 Frost Armor, refreshing its duration every 3 seconds.",
+     "aegis": {
+      "tier": "D",
+      "rank": 87,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "being out of combat for 12s",
+      "effect": "Frost Armor buildup every 4?s until reentering combat",
+      "notes": "passive time requirement is extremely long and unlikely to activate in endgame content"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Cyberserpent Null",
+   "aliases": [],
+   "compendiumSource": "Gambit",
+   "aegisSource": "Gambit",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Adrenal Rush",
+     "compendiumText": "Upon sprinting for 0.75 seconds:\nGrants Adrenal Rush for 5 seconds.\nScoring a kill or retriggering the perk refreshes the buff duration.\n\nAdrenal Rush | +40 Handling, +30 Reload Speed, and 0.95x Reload Duration Multiplier.",
+     "aegis": {
+      "tier": "E",
+      "rank": 90,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "sprinting for 0.5s",
+      "effect": "30 reload, 0.95x reload duration, and 40 handling for ?s, ?s extension on kill",
+      "notes": "free stats, very easy to activate, but no strongly tangible PvE impact"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Bountiful Munitions",
+     "compendiumText": ">>DISABLED IN CRUCIBLE<<\n\nWhile Adrenal Rush is active:\nRank-and-File Combatant Kills grant +6% Special Ammo Progress.\nElite+ Combatants Kills grant +16% Special Ammo Progress.\nElite+ Taken Combatant Kills grant +24% Special Ammo Progress.\nGuardian Kills grant +24% Special Ammo Progress.\n\nBuff can be triggered by destroying \"destroyable entities\" as well as Constructs, granting +16% Special Ammo Progress.",
+     "aegis": {
+      "tier": "C",
+      "rank": 62,
+      "tags": [
+       "ammo"
+      ],
+      "trigger": "kills with Adrenal Rush active",
+      "effect": "?% special ammo progress, increased to ?% against elite+ and Taken",
+      "notes": "maybe the most universal special ammo generation set bonus, but not extremely significant and 2pc. sucks"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Dark Age",
+   "aliases": [],
+   "compendiumSource": "Warlord's Ruin Dungeon",
+   "aegisSource": "Warlord's Ruin",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Taking Initiative",
+     "compendiumText": "Upon scoring a Melee, Glaive Melee, or Sword Damage Instance:\nGrants a stack of Initiative for 8 seconds, up to a maximum of 5 stacks. Stacks decay one at a time.\nCan stack on Immune Enemies and with DoT as well, such as Sword Storm Combo, Smoke Bomb, and Scorch Ticks.\n\nInitiative grants up to +30 Handling, 0.85x Handling Duration Multiplier, +30 Reload Speed, and 0.85x Reload Duration Multiplier at 5 stacks.\n\nInitiative\n+6 | +12 | +18 | +24 | +30 Handling and Reload Speed\n0.97x | 0.94x | 0.91x | 0.88x | 0.85x Handling and Reload Duration Multipliers",
+     "aegis": {
+      "tier": "E",
+      "rank": 97,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "melee or sword hit (5 stacks, 8s each, decay one by one)",
+      "effect": "? handling and ? reload for 8s",
+      "notes": "like Adrenal Rush but more niche activation requirement"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Healing Initiative",
+     "compendiumText": "On Class Ability Usage while Initiative is active:\nCreates a stationary Healing Drone that restores HP every 2 seconds in a 7 meter radius. Instantly releases the first pulse on usage.\nHealing Drone restores 10 HP per Initiative stack per pulse up to 5 times per Class Ability Usage.\nHealing Drone has no collision but can block projectiles.",
+     "aegis": {
+      "tier": "C",
+      "rank": 46,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "class ability with Initiative stacks",
+      "effect": "creates stackable 8s healing drone that deploys 10-50 HP pulses every 2s (5 total)",
+      "notes": "very cool concept, unfortunately healing doesn't last long and requires Initiative stacking, can't use Sage Protector"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Deep Explorer",
+   "aliases": [],
+   "compendiumSource": "Duality Dungeon",
+   "aegisSource": "Duality",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Built Bitter",
+     "compendiumText": "Grants a (visual-only) stack of Built Bitter for every 50 damage taken from Enemies, up to 10 stacks after receiving 500 damage.\nSelf damage does not count. Stacks are lost when stowing.\n\nBuilt Bitter grants +0.12 Reload Speed and 0.9982x Reload Duration Multiplier for every Damage point received.\n+6 Reload Speed and 0.95x per stack, up to +60 Reload Speed and 0.9x Reload Duration Multiplier at 10 stacks.",
+     "aegis": {
+      "tier": "E",
+      "rank": 88,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "damage taken (? HP per stack)",
+      "effect": "? reload per stack until stowed (up to 50? reload and 0.85x? reload duration)",
+      "notes": "essentially Bitterspite in set bonus form, not bad but just QoL stats"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Bittersweet",
+     "compendiumText": ">>DISABLED IN CRUCIBLE<< \n\nOn Weapon Stow, while Built Bitter stacks are active.\nBegins Critical Health Regeneration.\nRestores Health based on the amount of damage taken, with a minimum of 24 HP restored after taking 50 damage.\n\nHeals for 50% of damage taken, up to 240 HP at 500 damage taken.\nFrost Armor and Woven Mail each increase the damage-to-healing ratio by +50% each, up to 100% (150%!!! if combined) damage ratio.",
+     "aegis": {
+      "tier": "A",
+      "rank": 12,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "weapon stow",
+      "effect": "35 / 65 / 87.5 / 105 / 130 / 170 / 195 / full HP per stack",
+      "notes": "in practice, a very large amount of healing uptime as long as you play around swapping weapons, have to forgo DR"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Disaster Corps",
+   "aliases": [],
+   "compendiumSource": "Legacy Crucible Vendor",
+   "aegisSource": "Crucible",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Pleas Heard",
+     "compendiumText": "Upon finishing an Auto Rifle, Scout Rifle, or Sidearm reload within 3.5 seconds of a kill:\nRestores 2HP/s until firing any weapon, casting Grenade, Melee, Class, or Super Ability, or upon taking damage from an enemy. \n\nCan be triggered multiple times from a single kill if another reload is performed within the time window.\nReceiving Environmental Damage, or dealing damage through other means does not stop the health regen.",
+     "aegis": {
+      "tier": "B",
+      "rank": 33,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "auto rifle, scout rifle, or sidearm kill-reload within 3s",
+      "effect": "20 HP/s until interrupted by damage, firing, or casting ability, can be reactivated within time window",
+      "notes": "currently bugged and heals 5 HP/s; in practice decent sustain, like a pseudo-Heal Clip effect but worse"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Magnificent Duty",
+     "compendiumText": "Upon reaching Critical Health or healing an ally at Critical Health:\n\nFor Auto Rifles, Scout Rifles, and Sidearms:\n+20 Range, +20 Stability, +30 Reload Speed, and 0.9x Reload Duration Multiplier for 11 seconds.\n\nUsing a Support Frame Auto to heal a Critical Health Ally after triggering the Pleas Heard effect removes the healing effect as it requires firing to heal... Bungie?",
+     "aegis": {
+      "tier": "E",
+      "rank": 103,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "critical health or healing critical ally",
+      "effect": "20 range, 20 stability, 30 reload, 0.9x reload duration for auto rifles, scout rifles, and sidearms for 11s",
+      "notes": "trigger is definitely not that easy to come by, and reload is helpful but restricted"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Dreambane",
+   "aliases": [],
+   "compendiumSource": "Moon",
+   "aegisSource": "Moon",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Nightmarish Power",
+     "compendiumText": "Upon scoring an Elite+ Kill:\nGrants Unstable Essence for 15 seconds.\nScoring additional Elite+ Kills refresh the buff duration.\n\nUnstable Essence | +30 Melee Stat and +30 Grenade Stat.",
+     "aegis": {
+      "tier": "E",
+      "rank": 96,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "elite+ kill",
+      "effect": "30 Grenade and 30 Melee for 15s, refreshable",
+      "notes": "stats are of the less noticeable variety"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Nightmarish Resilience",
+     "compendiumText": "While Unstable Essence is active:\nUpon scoring a total of 8 weapon damage instances within 5 seconds of each, counted up to once every 0.45 seconds: \nBegins Critical Health Regeneration and restores 20 HP.\nIncurs a 2 second cooldown upon triggering before hits count again. \nPerk takes AT LEAST 3.6 seconds to initially trigger, then 5.6 seconds for the next reactivation assuming nonstop damage.",
+     "aegis": {
+      "tier": "C",
+      "rank": 55,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "8 weapon damage instances (0.45s ICD) within 3s of each or kill with Unstable Essence",
+      "effect": "20 HP and begins health regen, 2s ICD",
+      "notes": "similar to PoH 2pc., except healing effect cannot be stowed and is mostly passive off of sprees"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Eutechnology",
+   "aliases": [],
+   "compendiumSource": "Arena/Pinnacle Ops",
+   "aegisSource": "Arena/Pinnacle Ops",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Gift of the Ley Lines",
+     "compendiumText": "Upon scoring 3 Void Kills within 4.5 seconds of each:\nSpawns a Void Breach.",
+     "aegis": {
+      "tier": "C",
+      "rank": 64,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "3 void kills within 5?s of each",
+      "effect": "Void Breach (?s ICD)",
+      "notes": "not the most universally valuable elemental pickup type, spree requirement is a little hefty"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Techeun's Foresight",
+     "compendiumText": "On Void Breach Pickup:\nGrants Techeun's Clairvoyance for 7 seconds.\nThe next Void Weapon Kill consumes Techeun's Clairvoyance to trigger a Potent Void Detonation.\nPotent Void Detonation deals up to 173 [?] Damage over 6 meters.\n\nOn Techeun's Clairvoyance timer expiry:\nDowngrades to Techeun's Foresight.\nThe next Void Weapon Kill consumes Techeun's Foresight to trigger a Void Detonation.\nVoid Detonation deals 87 [?] Damage over 3 meters.",
+     "aegis": {
+      "tier": "D",
+      "rank": 80,
+      "tags": [
+       "splash"
+      ],
+      "trigger": "kill after Void Breach pickup",
+      "effect": "~3m / 87 damage (+0) void explosion (increased to ~5m / 173 damage if within 7s of pickup)",
+      "notes": "splash damage and radius are both underwhelming, also long effective cooldown between each explosion"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Exodus Down",
+   "aliases": [],
+   "compendiumSource": "Nessus Destination",
+   "aegisSource": "Nessus",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Emergency Electromagnet",
+     "compendiumText": "Upon reaching Critical Health:\nPicks up Ammo Bricks and Orbs of Power within 15 meters.\nPicking up multiple Orbs of Power will count as simultaneous gains for the Repurposed Charges.",
+     "aegis": {
+      "tier": "C",
+      "rank": 42,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "critical health",
+      "effect": "collects nearby orbs and ammo within 10?m, multiple orbs count as simultaneous for 4pc.",
+      "notes": "not particularly useful unless paired with 4pc. or mod setup"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Repurposed Charge",
+     "compendiumText": "Gaining, losing, or consuming Armor Charges grants stacks of Repurposed Charge.\n\nRepurposed Charge stacks are based on the amount of simultaneously(!) gained/lost/consumed Armor charges + 1.\nMaxes out at x7 with 6 Armor Charges simultaneously lost/spent through Kickstart or Finisher Mods.\n\nInitial Buff duration as well as Buff Extensions are equal to (3 seconds X Repurposed Charge Stacks gained/lost/consumed)\n Buff can be extended to a maximum of 30 seconds, maintaining the highest stack.\nExamples: Orb Pickups grant x2 (13% DR) for +6 seconds.\n Special Finisher will grant x4 (29.5% DR) for +12 seconds. Picking up an Orb afterwards will maintain x4 stacks and add +6 seconds.\n\nRepurposed Charge:\nGrant Damage Resist per Repurposed Charge stack, up to 35% [?%] DR at 7 stacks.\nx1 = 0% [0%] | x2 = 13.1% [?%] | x3 = 21.5% [?%] | x4 = 29.8% [?%] | x5 = 31.5% [?%] | x6 = 33.25% [?%] | x7 = 35% [3%]",
+     "aegis": {
+      "tier": "S",
+      "rank": 6,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "gaining, losing, or spending Armor Charge",
+      "effect": "13% / 21% / 30% (up to 35%) DR, start/extensions are 3s per stack, 5? HP heal and starts crit health regen",
+      "notes": "probably most consistent build-agnostic survivability set bonus in the game"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ferropotent",
+   "aliases": [],
+   "compendiumSource": "Solo/Fireteam Ops",
+   "aegisSource": "Solo/Fireteam Ops",
+   "season": 28,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Rapid Repair",
+     "compendiumText": "Upon healing Shield HP:\n 10% [2.5%] Damage Resist (Resist x1) and 10% Flinch Resist for 7 seconds.\nCan only trigger once per Full Heal.",
+     "aegis": {
+      "tier": "B",
+      "rank": 26,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "shield healing (except orb pickup), once per full heal",
+      "effect": "10% DR and ?% flinch resist for 7s",
+      "notes": "non-stackable low DR, sort of universal but full healing requirement limits uptime"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Built from Scratch",
+     "compendiumText": "Combatant Kills grant additional Ammo Progress based on their Ammo Type if Ammo Reserves are low.\n\nPrimary Ammo Weapons grant +3% Special Ammo Progress while Special Ammo Reserves <20%.\nSpecial Ammo Weapons receive +2% Heavy Ammo Progress while Heavy Ammo Reserves <20%.",
+     "aegis": {
+      "tier": "C",
+      "rank": 61,
+      "tags": [
+       "ammo"
+      ],
+      "trigger": "ammo below ?%",
+      "effect": "primary kills give +3% special progress, special kills give +2% heavy progress",
+      "notes": "very small ammo difference, also cannot generate surplus ammo if high reserves"
+     }
+    }
+   ]
+  },
+  {
+   "name": "First Ascent",
+   "aliases": [],
+   "compendiumSource": "Pale Heart Destination",
+   "aegisSource": "Pale Heart",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Stack 'Em Up",
+     "compendiumText": "Scoring a kill with each unique element grants a stack of Stack 'Em Up for 23 seconds.\nStacks up to a maximum of 5 stacks by scoring an Arc, Solar, Void, Stasis, and Strand Kill.\nBuff duration is refreshed upon gaining a stack, and cannot be refreshed once 5 stacks have been reached.\n\nStack 'Em Up grants x1 = 1.2% | x2 = 2.4% | x3 = 3.6% | x4 = 4.8% | x5 = 6% Light+Dark Transcendence Energy.\nGrants 18% Light+Dark Transcendence Energy after having scored kills with every element over the 5 stacks.\nBuff duration serves as a \"cooldown\", during which additional kills will not grant extra Transcendence energy nor additional stacks with the elements already used.",
+     "aegis": {
+      "tier": "D",
+      "rank": 78,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "kills of different elements (5 stacks)",
+      "effect": "1.2% Transcendence gains per stack for 24s, cannot refresh at 5 stacks",
+      "notes": "results in 15-20% Transcendence progress if requirements are fulfilled, gains do not progress further at 5 stacks"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Burn 'Em Down",
+     "compendiumText": "On Prismatic Grenade Ability Usage while Transcendent:\nConsumes all stacks of Stack 'Em Up to grant ~6% Prismatic Grenade Energy per stack\n6% | 12% | 18% | 24% | 30% Prismatic Grenade Energy.",
+     "aegis": {
+      "tier": "E",
+      "rank": 95,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "using grenade during Transcendence",
+      "effect": "~6% grenade energy per Stack 'Em Up stack",
+      "notes": "effect is pretty weak, and requirement is awful for one-time use"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Flain",
+   "aliases": [],
+   "compendiumSource": "Sundered Doctrine Dungeon",
+   "aegisSource": "Sundered Doctrine",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Sinew Stitching",
+     "compendiumText": "Upon reaching Critical Health, or with a 20% chance every time Combatant Damage is taken:\nSpawns a Threadling.\nIncurs a 5 second cooldown between Threadling spawns from damage and a 5 second cooldown between Threadlings spawns from reaching Critical Health.",
+     "aegis": {
+      "tier": "C",
+      "rank": 68,
+      "tags": [
+       "splash"
+      ],
+      "trigger": "any damage taken (25?% chance) or reaching critical HP",
+      "effect": "Threadling spawn (5s ICD, separate for both triggers)",
+      "notes": "not the worst Threadling spawn source, has artifact synergy, but much better neutral set bonuses exist"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Knit Together",
+     "compendiumText": "Upon reaching Critical Health:\nThe next 3 Threadling hits within 10 seconds of reaching Critical Health restore 50? HP.\nIncurs a 5 second cooldown afterwards.",
+     "aegis": {
+      "tier": "C",
+      "rank": 56,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "Threadling hit within ?s of reaching critical health",
+      "effect": "~50? HP per hit",
+      "notes": "sustain with Weaver's Call, 2pc., Euphony, and Horde Shuttle, but forgoing DR for travel-based critical healing"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Great Hunt",
+   "aliases": [],
+   "compendiumSource": "Last Wish Raid",
+   "aegisSource": "Last Wish",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Taken Barrier",
+     "compendiumText": "On Grenade Kill:\nResist x1 (10% [2.5%] DR) for 7 seconds.",
+     "aegis": {
+      "tier": "B",
+      "rank": 21,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "grenade kill",
+      "effect": "10% DR for 7s (refreshable)",
+      "notes": "like Ferro but better uptime for specifically Getaway warlock, but there are better DR uptime set bonuses"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Taken Armaments",
+     "compendiumText": "On Grenade Kill:\n+10% Heavy Ammo Progress.",
+     "aegis": {
+      "tier": "A",
+      "rank": 15,
+      "tags": [
+       "ammo"
+      ],
+      "trigger": "grenade kills",
+      "effect": "additive 10% heavy ammo progress",
+      "notes": "makes Getaway warlock an ammo printer with mod support"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Iron Battalion",
+   "aliases": [],
+   "compendiumSource": "Iron Banner",
+   "aegisSource": "Iron Banner",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Primary Honing",
+     "compendiumText": "0.9x Handling Duration Multiplier and 0.9x Reload Duration Multiplier for Primary Weapons.\n\nIncreased Primary Weapon Damage against Non-Boss Combatants based on the Weapons stat.\n\nCompared to the damage dealt at the equivalent Weapons Stat:\n20 Stat = 0.6% | 40 = 1.2% | 60 = 1.8% | 80 = 2.4% | 100 = 3%\n120 = 4.75% | 140 = 6.6% | 160 = 8.35% | 180 = 10.2% | 200 = 12%",
+     "aegis": {
+      "tier": "C",
+      "rank": 47,
+      "tags": [
+       "stats",
+       "damage"
+      ],
+      "trigger": "passive",
+      "effect": "? handling, ? reload, and up to 12% additional non-boss damage at 200 Weapons for primaries",
+      "notes": "probably the best non-boss damage booster out there, completely passive, also free stat boost for primary QoL, great 2pc. efficiency"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Supercyclical",
+     "compendiumText": "Upon scoring kills while in a Super Ability:\n5.5% Super Energy per Kill, up to 33% Super Ability Energy once Super Ability ends.\n\nUpon scoring kills with Super Damage while NOT in a Super Ability:\n5.5% Super Energy per Kill, up to 33% Super Ability Energy.\n\nSuper Ability Refund Cap is reset on Super Ability Cast or upon swaping off of Supercyclical and then reacquiring the 4 Piece Perk by changing gear.",
+     "aegis": {
+      "tier": "B",
+      "rank": 20,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "kills in super",
+      "effect": "5% super refund per kill, up to 6",
+      "notes": "insane Well uptime with Phoenix Protocol, potentially roam supers as well in non-boss encounters"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Iron Panoply",
+   "aliases": [],
+   "compendiumSource": "Iron Banner",
+   "aegisSource": "Iron Banner",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Vigilant Watch",
+     "compendiumText": "Grants up to +40 Stability and +40 Handling as Shields and Health are lowered.\n50% Shields = +10 Stability and Handling | 0% Shields (Critical) = +20 | 50% Health = +30 | 1 HP = +40\n\nWhile at <10% Shields:\nWeapon Kills restore 30HP.\nIncurs a 5 second cooldown between triggers.",
+     "aegis": {
+      "tier": "B",
+      "rank": 35,
+      "tags": [
+       "survivability",
+       "stats"
+      ],
+      "trigger": "shield health below ? HP up to ? HP / weapon kill at critical health, 5s ICD",
+      "effect": "up to ? stability and ? handling / 30 HP",
+      "notes": "slightly better than Bushido due to timing of healing, but HP amount is still very small"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Iron Conviction",
+     "compendiumText": "Upon reaching Critical Health:\n\n+35 Ammo Generation Stat, 20% Flinch Resist, and 15% Damage Resist against Combatants within 10 meters for 7 seconds.\nAdditional kills while the buff is active refreshes the buff duration.\n\nBuff cannot retrigger until any Shield HP is recovered.",
+     "aegis": {
+      "tier": "B",
+      "rank": 19,
+      "tags": [
+       "survivability",
+       "ammo"
+      ],
+      "trigger": "critical health",
+      "effect": "35 ammo gen, ?% flinch resist, 15?% DR within 15?m for 7s, refreshable",
+      "notes": "pretty decently high uptime DR and ammo gen as long as kill cycle is kept up, also 2pc. is not bad"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Kentarch 3",
+   "aliases": [],
+   "compendiumSource": "Garden of Salvation Reprises Raid",
+   "aegisSource": "Garden of Salvation",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Network Admin",
+     "compendiumText": "While an ally is within 15 meters:\n+30 Handling and +40 Reload Speed.\n\n+30 Health Stat while an allied Network Admin is within 15m.",
+     "aegis": {
+      "tier": "E",
+      "rank": 89,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "being within 15m of ally / being within 15m of Network Admin",
+      "effect": "? handling and ? reload / ? Health",
+      "notes": "generally unnoticeable / QoL stats, even if pretty easy to activate"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Network Upload",
+     "compendiumText": "On Weapon Kill:\n10.2% Melee Energy for the user and their allies within 15 meters.",
+     "aegis": {
+      "tier": "D",
+      "rank": 76,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "weapon kills",
+      "effect": "?% melee energy to allies within ?m",
+      "notes": "basically just gives you Pugilist as a 4pc. set bonus"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Last Discipline",
+   "aliases": [],
+   "compendiumSource": "Crucible",
+   "aegisSource": "Crucible",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Terminal Velocity",
+     "compendiumText": "Upon scoring a Primary Weapon Kill:\n+20 Reload Speed and 0.95x Reload Duration Multiplier for Primary Weapons for 6 seconds.\nBuff can be triggered by destroying \"destroyable entities\" as well as Constructs.",
+     "aegis": {
+      "tier": "E",
+      "rank": 91,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "primary kill",
+      "effect": "20 reload and 0.95x reload duration for primaries for 6s",
+      "notes": "free reload QoL for primary weapons, nothing beyond that"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Power Loader",
+     "compendiumText": "Upon picking up an Orb of Power:\n+6% Special Ammo Progress.",
+     "aegis": {
+      "tier": "B",
+      "rank": 31,
+      "tags": [
+       "ammo"
+      ],
+      "trigger": "orb pickup",
+      "effect": "6% special progress",
+      "notes": "strongly dependent on team environment, if built into can be used with strong non-Kinetic Synthesis options like Still Hunt"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Legacy's Oath",
+   "aliases": [],
+   "compendiumSource": "Deep Stone Crypt Raid",
+   "aegisSource": "Deep Stone Crypt",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Augmented Servos",
+     "compendiumText": "On Powered Melee Kill:\nTarget releases a Disorienting Pulse over 9 meters after 0.67 seconds of dying.\nDisorienting Pulse inflicts Disorient for 2.5 [4?] seconds.",
+     "aegis": {
+      "tier": "A",
+      "rank": 9,
+      "tags": [
+       "splash"
+      ],
+      "trigger": "powered melee kill",
+      "effect": "9m disorienting pulse",
+      "notes": "probably best melee-focused set bonus in the game, effective DR from blind, constantly reprocable"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "God-Like Judgment",
+     "compendiumText": "Upon reaching Critical Health through Combatant Damage, or on Super Cast:\nFires multiple Seeking Micro-Missiles, each dealing Class-based [31] Kinetic Damage.\nCritical Health = 2 Missiles | Super Cast = 4 Missiles\n\nHunters = 217 Damage | Titan = 680 Damage | Warlocks = 217 Damage",
+     "aegis": {
+      "tier": "C",
+      "rank": 66,
+      "tags": [
+       "damage"
+      ],
+      "trigger": "critical health or super cast",
+      "effect": "570 damage (+0) heat-seeking missile array, no ICD",
+      "notes": "entire missile array does the same damage as a single adaptive sniper shot"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Luminopotent",
+   "aliases": [],
+   "compendiumSource": "Solo/Fireteam Ops",
+   "aegisSource": "Solo/Fireteam Ops",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Ionic Overclock",
+     "compendiumText": "While Amplified:\n(Linear) Fusion Rifles and Heat Weapons are granted 0.93x Handling Duration Multiplier and 0.93x Reload Duration Multiplier.",
+     "aegis": {
+      "tier": "E",
+      "rank": 98,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "Amplified",
+      "effect": "? handling, ? reload, and ? vent speed for fusions, LFRs, and heat weapons",
+      "notes": "Eddy Current-esque effect, QoL stats but no major PvE impact"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Shock and Clear",
+     "compendiumText": "Upon scoring a Jolt Kill or a Jolted Enemy Kill within 30 meters:\nCreates an Ionic Trace.",
+     "aegis": {
+      "tier": "C",
+      "rank": 58,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "jolt or jolted kills",
+      "effect": "makes Ionic Trace (no ICD?)",
+      "notes": "good for Ionic Trace spam builds, seems to have essentially no cooldown, no DR or sustain from 2pc. though"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lustrous",
+   "aliases": [],
+   "compendiumSource": "Solstice",
+   "aegisSource": "Solstice",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Photogalvanic",
+     "compendiumText": "Upon receiving ANY healing while not at Full HP:\n+15 Handling, +10 Reload Speed, 0.85x Reload Duration Multiplier, and 25% Flinch Resist for Solar Weapons for 4 seconds.\nWorks with ANY source of healing, such as Orb Pickups. Restoration constantly refreshes it",
+     "aegis": {
+      "tier": "E",
+      "rank": 92,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "receiving healing without full HP",
+      "effect": "20? handling, 10 reload, 0.85x reload duration, ?% flinch resist for solar weapons for 4s",
+      "notes": "QoL stats, pretty easy activation but solar-specific"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Cauterize",
+     "compendiumText": "Upon scoring 3 Solar Kills within 2 seconds of each:\nRestores 30 HP.\nIncurs a 1 second cooldown between heals.",
+     "aegis": {
+      "tier": "C",
+      "rank": 57,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "3 solar kills with 3?s between",
+      "effect": "35 HP (?s ICD)",
+      "notes": "same HP as Bushido, just tied to kill counter CD rather than actual timer, also 4pc. instead"
+     }
+    }
+   ]
+  },
+  {
+   "name": "New Demotic",
+   "aliases": [],
+   "compendiumSource": "Trials",
+   "aegisSource": "Trials of Osiris",
+   "season": 28,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Paroli",
+     "compendiumText": "Upon sliding:\n15% Flinch Resist for 1.5 seconds.",
+     "aegis": {
+      "tier": "F",
+      "rank": 110,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "sliding",
+      "effect": "?% flinch resist for ?s",
+      "notes": "does literally nothing in PvE"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Martingale",
+     "compendiumText": "On Ally Death or Ally Revival:\n+15 Handling and 0.85x Handling Duration Multiplier for 10 seconds.",
+     "aegis": {
+      "tier": "F",
+      "rank": 109,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "ally death or revive",
+      "effect": "? handling and ?x ADS duration for ?s",
+      "notes": "technically helpful stats but requirements aren't really skill-sourced"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Nezarec's Nightmare",
+   "aliases": [],
+   "compendiumSource": "Root of Nightmare Raid",
+   "aegisSource": "Root of Nightmares",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Bad Dreams",
+     "compendiumText": "Upon scoring 3 Elementally-Debuffed Enemy Kills:\nSpawns an Orb of Power that grants 0.875% Super Energy.",
+     "aegis": {
+      "tier": "C",
+      "rank": 37,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "3 subclass-debuffed kills, no ICD or rank requirement",
+      "effect": "Orb of Power",
+      "notes": "free passive orb gen for most builds, but not amazing or particularly noticeable"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Dream-Devourer",
+     "compendiumText": "On Elite+ Finisher:\nDevour for 6+3 seconds.\n\nWhile Devour is active:\n20% Damage Resist against Combatants.",
+     "aegis": {
+      "tier": "A",
+      "rank": 10,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "elite+ finisher / Devour",
+      "effect": "Devour / 20% DR",
+      "notes": "good for controllable environments for getting Devour on non-Devour subclasses, DR isn't that high though"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Oryx's Memory",
+   "aliases": [],
+   "compendiumSource": "King's Fall Raid",
+   "aegisSource": "King's Fall",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Iron Sharpens Iron",
+     "compendiumText": "On Elite+/Guardian Kill:\n+12% Special and +7.5% Heavy Ammo Progress.",
+     "aegis": {
+      "tier": "S",
+      "rank": 3,
+      "tags": [
+       "ammo"
+      ],
+      "trigger": "elite+ kill",
+      "effect": "additive 12% special ammo progress, 7.5% heavy ammo progress",
+      "notes": "still pretty solid post-nerf in elite-heavy encounters, just not overpowered, worse than Europa 2pc. with lower elite presence"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Ascendant Escape",
+     "compendiumText": "On Elite+ Kill:\nGrants Ascendant Escape.\n\nAscendant Escape: Upon reaching Critical Health or being damaged while at Critical Health:\nInvisibility for 5.5+2.75 seconds.",
+     "aegis": {
+      "tier": "A",
+      "rank": 11,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "critical health after elite+ kill",
+      "effect": "invisibility for 6-8s, no ICD",
+      "notes": "instant tracking break and invis when needed is very helpful"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pantheos Resplendent",
+   "aliases": [],
+   "compendiumSource": "Pantheon Raids",
+   "aegisSource": "Pantheon",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Well Prepared",
+     "compendiumText": "On Ammo Brick Pickup: \nGrants a stack of Armor Charge.\n\nEach Armor Charge stack grants +10 Health Stat.\nGrants up to +30 Health Stat with x3 Armor Charge.\nMaxes out at +60 Health Stat with x6 Armor Charges.",
+     "aegis": {
+      "tier": "A",
+      "rank": 11,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "ammo pickup / Armor Charge (6 stacks)",
+      "effect": "Armor Charge / 10 Health per stack",
+      "notes": "enables infinite special finishers with Curative Orbs, works with Stacks on Stacks"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Down the Line",
+     "compendiumText": "Upon scoring a hit against Miniboss+ Combatants:\nGrants a stack of Down the Line, up to a maximum of 10 stacks. \nIncurs a 1 second cooldown between gaining stacks.\n\nDown the Line:\n15% increased Weapon Damage against Rank-and-File and Elite Combatants.\nConsumes a stack upon killing Rank-and-File and Elite Combatants.",
+     "aegis": {
+      "tier": "D",
+      "rank": 77,
+      "tags": [
+       "damage"
+      ],
+      "trigger": "damaging miniboss+ enemies (10 stacks, 1s ICD, any damage)",
+      "effect": "15% damage to minor/elites, 1-2 stacks (minor/elite) removed on kill (1s window?)",
+      "notes": "reverse Redirection, 15% not that much and definitely an odd choice for a 4pc."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Per Audacia",
+   "aliases": [],
+   "compendiumSource": "Competitive Crucible",
+   "aegisSource": "Crucible",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Primary Chain",
+     "compendiumText": "On Primary Ammo Weapon Kill:\nGrants a stack of Primary Chain, up to a maximum of 3 stacks.\nStacks are only lost on death.\n\nPrimary Chain | +5 Mobility, +5 Range, and +15 Handling for Primary Ammo Weapons per stack.\nMaxes out at +15 Mobility, +15 Range, and +45 Handling after scoring 3 Primary Ammo Weapon Kills.",
+     "aegis": {
+      "tier": "E",
+      "rank": 101,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "primary kill (? stacks)",
+      "effect": "? mobility, ? range, ? handling for primaries until death",
+      "notes": "handling is marginally helpful but benefit is very limited in PvE"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Sublime Transit",
+     "compendiumText": "Passively grants +15 Mobility, increases Sprint Speed from 8 m/s to 8.5m/s, and increases Slide Distance from 6.5 meters to 8.5 meters.",
+     "aegis": {
+      "tier": "E",
+      "rank": 104,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "passive",
+      "effect": "? mobility, 6.25% sprint speed, 33% slide distance",
+      "notes": "gives Transversive Steps effect passively, should stack with one other movement boost (lightweight/exotic)?"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Promised",
+   "aliases": [],
+   "compendiumSource": "Salvation's Edge Raid",
+   "aegisSource": "Salvation's Edge",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Stable Resonance",
+     "compendiumText": ">>DISABLED IN CRUCIBLE<<\n\nOn Elite+ Kill:\n7% Increased Weapon Damage and Resist x2 (25% DR) for 12.5 seconds.",
+     "aegis": {
+      "tier": "S",
+      "rank": 4,
+      "tags": [
+       "survivability",
+       "damage"
+      ],
+      "trigger": "elite+ kill",
+      "effect": "25% DR and 7% damage for 12s, refreshable",
+      "notes": "excellent global DR for a 2pc., a little reliant on elite+ presence but very strong if applicable"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Resonance Redirection",
+     "compendiumText": ">>DISABLED IN CRUCIBLE<<\n\nWhile Stable Resonance is active:\nDealing ~565 Weapon Damage within 10 seconds of each triggers an Exhausting Blast, centered on the enemy.\nIncurs a 3 second cooldown upon triggering. Damage dealt during the cooldown does not count for the next blast.\nDamage requirement IGNORES Power-Delta, but considers ACTUAL DAMAGE DEALT. It requires the same \"base damage\" regardless of reduced damage from PL deltas.\n\nExhausting Blast deals 47 Damage and inflicts Exhaust for 5 seconds over 8 meters, reducing Combatant Damage Output by 25%.",
+     "aegis": {
+      "tier": "B",
+      "rank": 30,
+      "tags": [
+       "survivability",
+       "damage"
+      ],
+      "trigger": "~600 weapon damage (+0) with Stable Resonance",
+      "effect": "8m exhausting explosion (2?s ICD)",
+      "notes": "exhaust blast has fairly small radius, uptime is about once every other kill"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Resonant Fury",
+   "aliases": [],
+   "compendiumSource": "Vow of the Disciple Raid",
+   "aegisSource": "Vow of the Disciple",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Resonant Plating",
+     "compendiumText": "Upon receiving a Melee Attack from a Miniboss+ Combatant within 7 meters:\nBegins Health Regeneration.",
+     "aegis": {
+      "tier": "D",
+      "rank": 82,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "taking miniboss+ melee damage",
+      "effect": "starts health regen",
+      "notes": "regen can be immediately interrupted, combatant class + melee requirement is very strict"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Siphoning Touch",
+     "compendiumText": "Upon scoring weapon damage instances or a Glaive Melee Attack:\nGrants a stack of Siphoning Touch, up to a maximum of 5 stacks.\nx1 = ~26.7% of Mag | x2 = ~53.4% | x3 = ~80% | x4 = ~106% | x5 = ~133%\nScorch does not count for damage instances. Always rounds down.\n\nOn Weapon Stow:\nConsumes all Siphoning Touch to restores HP, based on the stack amount.\n30 | 60 | 90 | 105 | 120 HP restored.",
+     "aegis": {
+      "tier": "C",
+      "rank": 63,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "weapon hits or glaive melee hits (5 stacks, mag-based), then switching weapons",
+      "effect": "30 / 60 / 90 / 105 / 120 HP (based on stacks consumed)",
+      "notes": "mag-based means bow, rocket, or BGL-based damage can trigger very quickly on swap, however Duality 4pc. is better"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Reverie Dawn",
+   "aliases": [],
+   "compendiumSource": "Dreaming City Destination",
+   "aegisSource": "Dreaming City",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "A Wish for Protection",
+     "compendiumText": "Upon receiving 50 [120] damage within 2 seconds of each damage instance:\nGrants Protective Wish for 7 seconds.\nIncurs a 5 second cooldown once the buff expires before it can be triggered again.\n\nProtective Wish:\n+30 Reload Speed, 0.95x Reload Duration Multiplier, and 10% Flinch Resist.\nCombatants are less accurate at targeting the wearer.",
+     "aegis": {
+      "tier": "B",
+      "rank": 22,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "taking ~55 HP within ~4s?",
+      "effect": "Amplified effect, ? reload and ?% flinch resistance for 7s (5s ICD after expiry)",
+      "notes": "enemy accuracy drop effect is good but can be obtained through other means, easy to activate, ICD sucks, maybe for solo DPS?"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "A Wish Fulfilled",
+     "compendiumText": "On Protective Wish expiry:\nGrants Cure x1.\n\nProtective Wish expires prematurely upon scoring a kill.",
+     "aegis": {
+      "tier": "C",
+      "rank": 70,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "deaggro effect ending (any kill ends early)",
+      "effect": "Cure x1",
+      "notes": "held back immensely by 5s reproc ICD, also Cure x1 is not much healing given activation rate"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sage Protector",
+   "aliases": [],
+   "compendiumSource": "Equilibrium Dungeon",
+   "aegisSource": "Equilibrium",
+   "season": 28,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Combat Meditation",
+     "compendiumText": "On Sword Hit:\n3% Grenade and 7% Class Ability Energy.",
+     "aegis": {
+      "tier": "A",
+      "rank": 17,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "sword damage",
+      "effect": "5% grenade and class / 10% if Blade Focus active",
+      "notes": "enables ability spam strategies using high hit count swords like casters and Ergo, also decent for neutral depending on build"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Blade Focus",
+     "compendiumText": "Upon guarding for 1.25 seconds:\nGrants Blade Focus Ready for 1 second.\n Swinging while it is active AND scoring a hit consumes Blade Focus Ready to grant Blade Focus for 7 seconds.\n\nBlade Focus:\n10% Increased Sword Damage and 120% Increased Sword Lunge Distance\nCombat Meditation Energy Gains are increased to 5% Grenade and 10% Class Ability Energy.\nBlade Focus is removed upon guarding or stowing the sword.",
+     "aegis": {
+      "tier": "C",
+      "rank": 45,
+      "tags": [
+       "damage"
+      ],
+      "trigger": "guarding for 1.35s, then hitting within 1s",
+      "effect": "10% sword damage, 2x lunge for 7s",
+      "notes": "damage loss to activate effect, not really worth pairing with 2pc. effect either, basically just used for movement tech"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Seventh Seraph",
+   "aliases": [],
+   "compendiumSource": "Cosmodrome Destination",
+   "aegisSource": "Cosmodrome",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Rasputin's Wrath",
+     "compendiumText": "Upon scoring a kill with any of the following methods: \nExplosive Damage | Solar Ability Damage | Seventh Seraph Weapons | IKELOS Weapons | Sleeper Simulant | Outbreak Perfected:\n\nGrants a Warmind Charge for 10 seconds, up to a maximum of 10 charges.\nAll stacks disappear upon expiry.\n\nWarmind Charges each grant +3 Grenade Stat and +3 Weapons Stat, up to +30 Grenade Stat and +30 Weapons Stat at 10 charges.",
+     "aegis": {
+      "tier": "D",
+      "rank": 72,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "AoE, solar ability, Seventh Seraph, IKELOS, Outbreak, Sleeper kills (10 stacks)",
+      "effect": "3 Weapons and 3 Grenade per stack for 10s",
+      "notes": "arguably the two best stats to have as a passive benefit, but still not that noticeable"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Rasputin's Reprisal",
+     "compendiumText": "Upon killing an Elite+ Combatant or destroying a Construct/Tangle while having Warmind Charges:\n\nTriggers a Warmind Detonation, centered on the Combatant/Construct.\nDetonation (from Elite+ Kill) deals 405 [35?] Solar Damage and restores 50 HP to the user and their allies over 10 meters without falloff.\nDetonation (from destroying a Stasis Crystal) deals half the damage and restores 25 HP.\nDetonation Kills can grant Warmind Charges, but will not chain into additional Warmind Detonations.\nIncurs a 0.3 second internal cooldown between explosions.",
+     "aegis": {
+      "tier": "C",
+      "rank": 44,
+      "tags": [
+       "splash",
+       "survivability"
+      ],
+      "trigger": "elite+/construct kills or Tangle destruction with Warmind Charges",
+      "effect": "216/405 damage 10m solar explosion that heals allies for 25?/50 HP (construct/elite+), <1s ICD",
+      "notes": "probably best splash-focused set bonus, especially high uptime on crystal spam builds"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Shrewd Survivor",
+   "aliases": [],
+   "compendiumSource": "Lawless Frontier",
+   "aegisSource": "Lawless Frontier",
+   "season": 28,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Reflex Action",
+     "compendiumText": "Upon readying a Heat Weapon, Submachine Gun, or Hand Cannon:\nGrants Reflex Action for 1.5 seconds.\n Dealing Additional Weapon Damage refreshes the buff duration.\n\nReflex Action | 0.6x Ready/Stow Duration Multiplier, -10% Accuracy Cone Size, -10% Accuracy Cone Growth for 1.5 seconds.",
+     "aegis": {
+      "tier": "E",
+      "rank": 107,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "readying heat weapon, SMG, or hand cannon",
+      "effect": "50 handling, 0.6x ready, -2.5% accuracy cone for 1.5s, extends on damage",
+      "notes": "generally unnoticeable / QoL stats, even if pretty easy to activate"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Hotshot",
+     "compendiumText": "While Reflex Action is active:\nScoring a kill grants Hotshot for 10 seconds.\nBuff can be refreshed by retriggering Hotshot.\n\nHotshot | +20 Stability, +20 Reload Speed, and +20 Aim Assist for Heat Weapons, Submachine Guns, and Hand Cannons. Additionally, it grants +30 Weapons stat.",
+     "aegis": {
+      "tier": "E",
+      "rank": 100,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "kill with Reflex Action active",
+      "effect": "15? stability, 20 reload, ? aim assist for Reflex Action weapons, 30 Weapons for 10s",
+      "notes": "only one helpful cooldown stat, limited to small weapon subset, and tied to a 4pc. at that"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Smoke Jumper",
+   "aliases": [],
+   "compendiumSource": "Lost Sectors",
+   "aegisSource": "Solo/Fireteam Ops",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Ride Together, Die Together",
+     "compendiumText": "On Orb of Power Pickup:\nGrants Ride Together, Die Together for 3 seconds.\nRide Together, Die Together initially grants 40% [5%] Damage Resist.\nDamage Resist rapidly scales down over time, being most effective within the first 1.5 seconds.",
+     "aegis": {
+      "tier": "A",
+      "rank": 8,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "orb pickup",
+      "effect": "40% DR decaying for 3s",
+      "notes": "excellent pairing with Attrition Orbs / triple arm orb gen mod setups, a little build-dependent but solid regardless"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Too Old for This",
+     "compendiumText": "On Elite+ Finisher:\nRestores 30 HP and +16% Special Ammo Progress.",
+     "aegis": {
+      "tier": "C",
+      "rank": 52,
+      "tags": [
+       "survivability",
+       "ammo"
+      ],
+      "trigger": "elite+ finisher",
+      "effect": "16% additional special progress and 35 HP",
+      "notes": "for finisher requirement, ammo increase is very disappointing compared to modern ammo-boosting set bonuses, HP isn't much"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Spacewalk",
+   "aliases": [],
+   "compendiumSource": "Vesper's Host Dungeon",
+   "aegisSource": "Vesper's Host",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Augmented Armaments",
+     "compendiumText": "Primary Ammo Weapons deal 15% increased damage against Disoriented Combatants.\nDisorient Duration is shorter than the animation, generally lasting for ~2.7 seconds.\nDoes NOT work with Arc Blind.",
+     "aegis": {
+      "tier": "D",
+      "rank": 85,
+      "tags": [
+       "damage"
+      ],
+      "trigger": "disoriented combatant",
+      "effect": "15% primary damage",
+      "notes": "fairly situational, not many good pairings to activate disorient, 15% isn't really worth given setup"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Augmented Explosives",
+     "compendiumText": "On Grenade Ability Detonation: \nDisorients enemies within 9 meters for 2.7 [4] seconds.\nDoes not work on Grapple. \nDoes not work on Young Ahamkara Spine's Tripmines.",
+     "aegis": {
+      "tier": "D",
+      "rank": 71,
+      "tags": [
+       "splash"
+      ],
+      "trigger": "grenade usage",
+      "effect": "?m disorienting pulse before detonation",
+      "notes": "relatively weak subclass effect tied to a very long cooldown, also 2pc. sucks"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Swordmaster",
+   "aliases": [],
+   "compendiumSource": "Xûr Vendor",
+   "aegisSource": "Pinnacle Ops",
+   "season": 28,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Balestra",
+     "compendiumText": "Upon damaging an enemy with a Sword, Glaive, or Melee Attack:\nInflicts Exhaustion for 5 seconds, reducing Combatant Damage Output by 25%.",
+     "aegis": {
+      "tier": "B",
+      "rank": 29,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "sword, glaive, or melee damage",
+      "effect": "exhaust for 5s",
+      "notes": "potentially useful for melee builds/DPS"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Stesso Tempo",
+     "compendiumText": "Upon blocking damage with a Glaive or a Sword:\n50% [10%] Damage Resist (Resist x4) for 3 seconds upon no longer guarding. \nDamage Resist can be reset by blocking and dropping the guard before buff expires.",
+     "aegis": {
+      "tier": "B",
+      "rank": 23,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "blocking damage with glaive or sword",
+      "effect": "50% DR for 3s after dropping guard, refreshable by blocking again even without damage",
+      "notes": "very specific playstyle but very strong DR source if played around"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Taken King",
+   "aliases": [],
+   "compendiumSource": "Ghosts of the Deep Dungeon",
+   "aegisSource": "Ghosts of the Deep",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "The Ceremony",
+     "compendiumText": "On Finisher or Ally Revival:\nInitiates a Ceremony for 30 seconds.\nAdditional Finishers/Revivals extends the buff duration to 30 seconds.\n\nWhile Ceremony is active:\n+30 Super Stat.",
+     "aegis": {
+      "tier": "E",
+      "rank": 105,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "finisher or ally revive",
+      "effect": "30 Super for 30s, refreshable",
+      "notes": "Super is one of less important stats to have during roam, pretty much unnoticeable"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Lucent Swarm",
+     "compendiumText": "On Orb of Power Pickup:\nExtends the Ceremony duration to 30 seconds.\n\nWhile Ceremony is active:\nScoring 2 Ability Kills spawns a Loyal Arc Moth that lingers for 8 seconds.\nLoyal Arc Moths relentlessly chase the closest enemy within 60+👀 meters, dealing up to 180 Arc Damage and inflicting blind for 8 seconds over ~6? meters.\nAnything that would discharge Bolt Charge counts, including Unpowered Melee Kills and Forerunner's Rock EXCEPT FOR PRAXIC BLADE😔.\nArc Moth Damage is considered Generic Arc Damage. Does not benefit from Grenade, Melee, or Ability buffs nor does it interact with them.",
+     "aegis": {
+      "tier": "C",
+      "rank": 60,
+      "tags": [
+       "splash"
+      ],
+      "trigger": "orb pickup / 2 ability kills",
+      "effect": "extends Ceremony to 30s / spawns 60m tracking Arc moth for 8s",
+      "notes": "competes with DSC 2pc. except takes 4pc., forces useless 2pc., and also works with grenades"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Techeun's Regalia",
+   "aliases": [],
+   "compendiumSource": "Shattered Throne Dungeon",
+   "aegisSource": "Shattered Throne",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Queensfoil Rush",
+     "compendiumText": "Finishers grant a 200 HP Overshield for 2 seconds.\n\nOn Finisher:\nInflicts x10 Slow for 4.75 seconds to enemies within 6 meters.",
+     "aegis": {
+      "tier": "C",
+      "rank": 50,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "finisher",
+      "effect": "200? HP overshield during, 7m slowing burst after",
+      "notes": "already generally quite safe during a finisher, slowing burst is okay, specific playstyle"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Truth to Power",
+     "compendiumText": "Each damage instance scored grants a stack of Truth, up to a maximum of x999 stacks. wherein it gets renamed to Power.\nKills randomly give between 20 – 35 stacks. Finishers grant an additional +60 stacks. \nALL stacks are removed on death.\n\nTruth grants Damage Resist per stack, up to 15% [10%] DR at maximum.\n250 = 3.75% | 500 = 7.5% | 750 = 10% | 999 = 15% Damage Resist\n\nTruth to Power Effect at x999 stacks:\n+50% Additional Base Grenade, Melee, and Class Ability Regeneration Rate.\n15% [10%] Damage Resist.",
+     "aegis": {
+      "tier": "A",
+      "rank": 16,
+      "tags": [
+       "survivability",
+       "ability"
+      ],
+      "trigger": "dealing damage (1), kills (20-35), or finishers (60-90), up to 999 stacks",
+      "effect": "up to 15% DR, +50% grenade/melee regen, +35% class regen",
+      "notes": "consistent DR source that doesn't require much, but doesn't have a high ceiling and is tied to 4pc."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Techsec",
+   "aliases": [],
+   "compendiumSource": "Lost Sectors",
+   "aegisSource": "Solo/Fireteam Ops",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Wrecker",
+     "compendiumText": "Passively grants increased Kinetic Damage towards Combatant Shields, Overshields, Vehicles, and Constructs.\n200% increased Kinetic Damage towards Combatant Shields and Combatant Overshields. Damage shows up as Yellow Numbers.\n15% increased Kinetic Damage towards Constructs. Koregos is not a Construct lol\nIt's ALL Kinetic Damage, including Corruption, Praxic Blade, and Unpowered/Glaive Melee!",
+     "aegis": {
+      "tier": "C",
+      "rank": 41,
+      "tags": [
+       "damage"
+      ],
+      "trigger": "passive",
+      "effect": "200% kinetic damage to shields/overshields, 15% kinetic damage to constructs",
+      "notes": "essentially just exists to make 4pc. function, otherwise not very useful outside edge cases like Calus final and boss Subjugators"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Concussive Rounds",
+     "compendiumText": "Upon killing an Elite+ Combatant, or breaking a Combatant Shield with Kinetic Damage:\nTriggers a disorienting Kinetic blast, dealing up to 162 Kinetic Damage, heavily staggering, and inflicting disorient to enemies within 9 meters for 4 seconds.",
+     "aegis": {
+      "tier": "B",
+      "rank": 27,
+      "tags": [
+       "splash"
+      ],
+      "trigger": "elite+ kill or kinetic shield break",
+      "effect": "disorienting wave within 10m for 4.5s",
+      "notes": "good with glaive melee builds and certain kinetic primaries, maybe High Albedo"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Thriving Survivor",
+   "aliases": [],
+   "compendiumSource": "Lawless Frontier",
+   "aegisSource": "Lawless Frontier",
+   "season": 28,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Opening Act",
+     "compendiumText": "Upon scoring a Grenade Kill:\nGrants Opening Act for 15.5 seconds.\n\nOpening Act | +20 Stability and +20 Vent Speed to Heat Weapons. Primary Weapons are instead granted +20 Stability and +20 Reload Speed.",
+     "aegis": {
+      "tier": "E",
+      "rank": 102,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "grenade kill",
+      "effect": "? stability and ? vent/reload speed to heat/primary weapons for 15s",
+      "notes": "reload is nice but restricted to specific weapon types and activation requirement is much harder than most reload set bonuses"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Room Clearing",
+     "compendiumText": "Upon scoring 3 Heat Weapons or Primary Weapon Kills within 4 seconds of each:\nGrants Room Cleaning for 10 seconds.\n\nRoom Cleaning | +40 Grenade and +40 Weapons. Additionally, it grants +40 Ammo Generation for Heat Weapons and Primary Ammo Weapons.",
+     "aegis": {
+      "tier": "D",
+      "rank": 79,
+      "tags": [
+       "stats",
+       "ammo"
+      ],
+      "trigger": "3 heat or primary weapon kills with 4s between each",
+      "effect": "40 Grenade, 40 Weapon, 40 ammo gen for heat/primary weapons for 10s",
+      "notes": "pretty solid stat bonuses, kill spree requirements are not the worst, held back by low impact 2pc."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Thunderhead",
+   "aliases": [],
+   "compendiumSource": "Neomuna Destination",
+   "aegisSource": "Neomuna",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "License to Thrill",
+     "compendiumText": "On Grenade Ability Usage, or upon triggering either the Nanotech Tracer Missile Origin Trait or Quicksilver Storm's Missile Tracer: \nGrants a stack of License to Thrill for 15 seconds, up to a maximum of 10 stacks.\nBuff duration is refreshed upon retriggering.\n\nLicense to Thrill | 11.3% [1.9%] Damage Resist against enemies within <5 metres, increasing per stack afterwards, up to 30% [5%] Damage Resist at 10 stacks.\n11.3% | 16.7% | 19.8% | 22.8% | 24.7% | 26% | 27.4% | 28.7% | 29.7% | 30%\n1.9% | 2.8% | 3.3% | 3.8% | 4.1% | 4.3% | 4.6% | 4.8% | 4.9% | 5%",
+     "aegis": {
+      "tier": "B",
+      "rank": 32,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "grenade usage or Nanotech Tracer Missiles activation (10 stacks)",
+      "effect": "12-30% melee (5m) DR for 15s",
+      "notes": "perfectly suits grapple melee, Nanotech Tracer portion not really relevant unless Nanotech sword releases"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Lethal Weave",
+     "compendiumText": "On Unraveled Enemy Kill:\n10% Grenade Ability Energy.\n+7% Special Ammo Progress if at maximum Grenade Ability Energy.",
+     "aegis": {
+      "tier": "C",
+      "rank": 54,
+      "tags": [
+       "ability",
+       "ammo"
+      ],
+      "trigger": "unraveled kill",
+      "effect": "10% grenade energy, +10% special ammo progress if grenade full",
+      "notes": "suits Prismatic hunter playstyle pretty well, have to forgo other 2pc. DR options, but potentially worth a look"
+     }
+    }
+   ]
+  },
+  {
+   "name": "TM Custom",
+   "aliases": [],
+   "compendiumSource": "Spire of the Watcher Dungeon",
+   "aegisSource": "Spire of the Watcher",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Old Martian Diplomacy",
+     "compendiumText": "On Weapon Stow after scoring an Elite+ or Guardian Weapon Kill:\nRestores 40 HP and disorients Combatants within 12 meters for 4 seconds.\nIncurs a 3 second cooldown between activations",
+     "aegis": {
+      "tier": "B",
+      "rank": 24,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "weapon stow after elite+ kill",
+      "effect": "40? HP and 12m disorient pulse, <2s ICD",
+      "notes": "worse Duality 4pc. effect, pretty large disorient pulse radius, uptime isn't amazing but infinite stow"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "High Noon",
+     "compendiumText": "Upon readying a weapon:\n7% Increased Weakspot Damage against Combatants for 4 seconds.\nBuffs \"Precision Hits\" against Shielded Combatants and works on weapons without Precision Multipliers as long as they hit the weakspot.\nWeakspot Buffs do not work on a Divinity Bubble\n\nBonus is increased to 15% Increased Weakspot Damage for the following:\nWeapons with the Tex Balanced Stock Origin Trait and Tex Mechanica Exotics.\nDead Man's Tale | Huckleberry | Last Word | Tarrabah | Chaperone | Prospector",
+     "aegis": {
+      "tier": "S",
+      "rank": 5,
+      "tags": [
+       "damage"
+      ],
+      "trigger": "precision damage within ?s of weapon ready",
+      "effect": "7% damage (doubled for Tex weapons) for 3s",
+      "notes": "best-in-class damage booster set bonus, irreplaceable effect"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Triumphal Anthem",
+   "aliases": [],
+   "compendiumSource": "Quickplay Crucible",
+   "aegisSource": "Crucible",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Scoot to Loot",
+     "compendiumText": "Upon scooting:\nPick ups Ammo Bricks within 12.7 meters. Will also pick up Gambit/Pale Heart Motes and Crests.\n+25 Handling and +25 Reload Speed for 10 seconds.",
+     "aegis": {
+      "tier": "C",
+      "rank": 65,
+      "tags": [
+       "refill"
+      ],
+      "trigger": "sliding",
+      "effect": "picks up ammo within 15m and gives 25 reload and 25 handling for ?s",
+      "notes": "Gravity Well-type effect, not really sure where this would be useful outside of getting OoB ammo off hunter"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Shoot to Scoot",
+     "compendiumText": "Upon dealing Weapon Damage:\nIncreases Scoot Distance from 6.5 meters to 8.5 meters for 3 seconds.\n\nWhile scooting:\n50% [10%] Damage Resist (Resist x4)",
+     "aegis": {
+      "tier": "D",
+      "rank": 83,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "weapon damage",
+      "effect": "slides are 33% longer and give 50% DR while sliding",
+      "notes": "gives Transversives slide, high DR while sliding, not really practical"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Twofold Crown",
+   "aliases": [],
+   "compendiumSource": "Legacy Trials Vendor",
+   "aegisSource": "Trials of Osiris",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Crook and Flail",
+     "compendiumText": "On Ammo Brick Pickup:\nRestores 70 HP.",
+     "aegis": {
+      "tier": "B",
+      "rank": 28,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "ammo brick pickup",
+      "effect": "70 HP",
+      "notes": "Kinetic Synthesis is permanent now, so this becomes a lot more viable"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Gift of Sight",
+     "compendiumText": "Upon scoring a Primary Weapon Kill:\nEnhanced Radar for 5 seconds.\n\nBuff can be triggered by destroying \"destroyable entities\" as well as Constructs.",
+     "aegis": {
+      "tier": "F",
+      "rank": 112,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "primary kill",
+      "effect": "enhanced radar for 5s",
+      "notes": "does literally nothing in PvE"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Veritas",
+   "aliases": [],
+   "compendiumSource": "Throne World Destination",
+   "aegisSource": "Throne World",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Lucent Transmutation",
+     "compendiumText": "Upon scoring 2 Powered Melee Kills or a finisher:\nGenerates a Light-Subclass Super-Matching Elemental Pickup.\nDoes nothing while a Stasis or Strand Super is equipped. Kills must be spaced out by at least ~0.2 seconds.",
+     "aegis": {
+      "tier": "C",
+      "rank": 59,
+      "tags": [
+       "ability"
+      ],
+      "trigger": "finisher or 2 spaced powered melee kills",
+      "effect": "elemental pickup based on Light subclass (5s ICD, Firesprite and Void Breach initiate global CD)",
+      "notes": "free Firesprite, Void Breach, or Ionic Trace on finisher, also gives higher ability uptime on any melee build"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Lucent Tithes",
+     "compendiumText": "On Elite+ Finisher:\nRestores 70 HP and spawns 3 Loyal Void Moths that each grant 22.5HP Void Overshield to the user and their allies on impact.",
+     "aegis": {
+      "tier": "C",
+      "rank": 67,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "elite+ finisher",
+      "effect": "50? HP and 3 Void moths that give 22.5HP Void Overshield to allies each",
+      "notes": "not the best reward for an elite+ finisher compared to other set bonuses, eHP gain is pretty decent"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Wayward Psyche",
+   "aliases": [
+    "Uncaged Deviants"
+   ],
+   "compendiumSource": "Desert Perpetual Epic Raid",
+   "aegisSource": "Desert Perpetual - Epic",
+   "season": 27,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Special Relativity",
+     "compendiumText": "On Ammo Brick Pickup:\nRefills stowed Special Weapons.",
+     "aegis": {
+      "tier": "E",
+      "rank": 94,
+      "tags": [
+       "refill"
+      ],
+      "trigger": "ammo brick pickup",
+      "effect": "refills stowed specials",
+      "notes": "Shoot to Loot already does this"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Superluminal Motion",
+     "compendiumText": "Upon dealing Super Damage, while Movement Speed isn't 0m/s:\nRestores 2? [?] HP/s for 11 seconds. \nDealing Additional Super Damage refreshes the buff duration.",
+     "aegis": {
+      "tier": "C",
+      "rank": 69,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "super damage then movement",
+      "effect": "30 HP/s for 10s, refreshable",
+      "notes": "not the worst for DPS, specifically for Well warlock, but there are definitely better options, especially for 4pc."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Wild Anthem",
+   "aliases": [],
+   "compendiumSource": "Legacy Crucible Vendor",
+   "aegisSource": "Crucible",
+   "season": 28,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Fanfare",
+     "compendiumText": "While Ammo = ≤50% of Magazine AND Ammo ≠ 0:\n+15 Reload Speed and 0.95x Reload Duration Multiplier.\n\nDoes not trigger at 0 Ammo. rip bows, GLs, and Rockets",
+     "aegis": {
+      "tier": "E",
+      "rank": 93,
+      "tags": [
+       "stats"
+      ],
+      "trigger": "<50% of magazine, non-empty magazine",
+      "effect": "15 reload and 0.95x reload duration",
+      "notes": "basically free reload as long as you're not compulsive, bonus isn't really that big though"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Suros Harmony",
+     "compendiumText": "Upon finishing a reload:\nSUROS Harmony | +30 Handling, 0.9x ADS Duration Multiplier, and 20% Flinch Resist for 6 seconds.\nSUROS Synergy Origin Trait Weapons |  +30 Handling, 0.9x ADS Duration Multiplier, and 20% Flinch Resist for 6 seconds.\nSUROS Regime | additionally granted +15 Range. \nFor some reason, the +Range benefit's timer begins only once you are able to shoot in the reload animation instead of when the ammo is refilled.\n\nSUROS Harmony persists through stow, but only on the weapon that it was triggered on. \nCan be refreshed by retriggering the buff unless it is a SUROS Weapon lmao.",
+     "aegis": {
+      "tier": "E",
+      "rank": 106,
+      "tags": [
+       "PvP"
+      ],
+      "trigger": "reloading",
+      "effect": "? handling and ?% flinch resist for 6s, SUROS Synergy weapons get 15 range",
+      "notes": "only handling on a 4pc. set bonus, basically unnoticeable"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Wildwood",
+   "aliases": [],
+   "compendiumSource": "EDZ Destination",
+   "aegisSource": "EDZ",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Watchtower",
+     "compendiumText": "Upon scoring a kill while ADS:\nResist x2 (25% [5%]) until no longer ADS.",
+     "aegis": {
+      "tier": "D",
+      "rank": 74,
+      "tags": [
+       "survivability"
+      ],
+      "trigger": "ADS precision kills",
+      "effect": "25% DR until ADS stopped",
+      "notes": "not really practical in most PvE scenarios, non-stackable DR is available at this level in a broader application"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Field Expertise",
+     "compendiumText": "On Precision Kill:\nGrants a stack of Field Expertise for 15 seconds, up to a maximum of 5 stacks.\nScoring a Non-Precision Weapon Kill immediately removes all stacks.\n\nField Expertise x1 | 3.5% Increased Non-Boss Combatant Damage, +30 Reload Speed, +5 Aim Assist.\nField Expertise x2 | 7% Increased Non-Boss Combatant Damage, +30 Reload Speed, +5 Aim Assist.\nField Expertise x3 | 8% Increased Non-Boss Combatant Damage, +30 Reload Speed, +5 Aim Assist.\nField Expertise x4 | 9% Increased Non-Boss Combatant Damage, +30 Reload Speed, +5 Aim Assist.\nField Expertise x5 | 10% Increased Non-Boss Combatant Damage, +30 Reload Speed, +5 Aim Assist.",
+     "aegis": {
+      "tier": "D",
+      "rank": 84,
+      "tags": [
+       "stats",
+       "damage"
+      ],
+      "trigger": "ADS precision kills (5 stacks)",
+      "effect": "up to ? reload, ? aim assist, 10% non-boss damage for 15s (ends early on body kills)",
+      "notes": "10% is almost unnoticeable for non-boss, also requires only crit kills"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Yearning Echo",
+   "aliases": [],
+   "compendiumSource": "Grasp of Avarice Dungeon",
+   "aegisSource": "Grasp of Avarice",
+   "season": 29,
+   "bonuses": [
+    {
+     "pieces": 2,
+     "name": "Untold Greed",
+     "compendiumText": "Upon picking up an Ammo Brick, an Orb of Power, on Elemental Pickup, or destroying a Tangle:\nGrants a stack of Untold Greed, up to a maximum of 100 stacks.\n\nUpon reaching Critical Health:\nRemoves 5 stacks. \n\nUntold Greed:\nUp to +50 Reload Speed and 15% Damage Resist at x25 stacks.\nx5 = +19 Reload, 6% DR | x10 = +31 Reload, 9% DR | x15 = +37 Reload, 11% DR | x20 = +44 Reload, 13% DR | x25+ = +50 Reload, 15% DR",
+     "aegis": {
+      "tier": "C",
+      "rank": 48,
+      "tags": [
+       "survivability",
+       "stats"
+      ],
+      "trigger": "ammo/orb/elemental pickup or Tangle destruction (100 stacks)",
+      "effect": "up to ~15% DR at 25+ stacks and ? reload, 10 stacks lost on critical health",
+      "notes": "low uptime given requirements to get individual stacks, much simpler and more universal DR available at 2pc. level"
+     }
+    },
+    {
+     "pieces": 4,
+     "name": "Overflowing Coffers",
+     "compendiumText": ">>DISABLED IN CRUCIBLE<<\n\nWhile at x5 Untold Greed or higher:\nElemental Pickups grant +15% Ability Energy to their respective Ability.\nIonic Traces grant +2% Super Energy, +10% Grenade/Melee, and +15% Class Energy.\nStrand Tangles deal 350% increased damage.\nNo effect on Orbs of Power, despite description.\n\nFiresprites = 25% Grenade\nIonic Traces = 2% Super, 20% Grenade/Melee, 25% Class\nVoid Breaches = 25% Class\nStasis Shards = 36% Melee Energy\n\nUpon reaching Critical Health while having x5 Untold Greed or higher:\nConsumes ALL STACKS to spawn 4 Orbs of Power that each grant ~3.15% Super Energy.\nThe Orbs of Power are ejected in front of the user at high speeds, likely clipping inside walls.\n\nLooking upwards/downwards does not affect where the Orbs go.\nAllied Guardians get the Orbs, too.",
+     "aegis": {
+      "tier": "B",
+      "rank": 25,
+      "tags": [
+       "ability",
+       "splash"
+      ],
+      "trigger": "orb/elemental pickup with stacks / Tangle destruction with stacks / critical health / ",
+      "effect": "?% more ability energy / 4.5x Tangle damage (5+ stacks) / 4 orbs shot forward (5+ stacks) / ",
+      "notes": "currently bugged and gives no super gains; potential for orb chaining, also usable with Whirling Maelstrom"
+     }
+    }
+   ]
+  }
+ ]
+}

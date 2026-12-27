@@ -1,3 +1,10 @@
+# D2 Armor Planner v1.0.5
+
+- Armor Set Database now shows real numbers for every set bonus: the exact values from the Destiny Data Compendium (durations, cooldowns, percentages, stack limits; PvP values in [brackets]) under each bonus's official text.
+- Every bonus carries Aegis's endgame tier (S–F) and rank from his Endgame Analysis sheet, with his short trigger, effect and notes. Tiers show as badges on each set card.
+- New "Aegis tier (best first)" sort and an "Aegis tier" filter (S only, A or better, …) in the Armor Set Database.
+- Data lives in data/set-bonus-values.json; the build checks that all 56 sets and 112 bonus names match the Bungie manifest.
+
 # D2 Armor Planner v1.0.3
 
 - Automatic updates: the installed app checks GitHub Releases at start-up and every 4 hours, downloads new versions in the background, and installs them when you close the app (or right away with "Restart to update"). Settings → App updates shows your version, a "Check for updates now" button and an on/off switch. The portable .exe doesn't update itself.

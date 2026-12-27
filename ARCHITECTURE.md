@@ -10,6 +10,7 @@ data/
     subclass-plugs.txt    75 aspects (fragment slots) and 99 fragments (stat investments)
     dim-source-tags.json  DIM d2-additional-info activity tags for sets without a manifest source
   community-notes.json    Community-researched sources/numbers, each with its own reference + status
+  set-bonus-values.json   Exact bonus values (Destiny Data Compendium) + endgame tiers (Aegis Endgame Analysis) for all 112 bonuses, matched by set name
   effect-tag-rules.json   Keyword rules that tag sets by effect category from the official text
 electron/
   main.cjs                Desktop shell: loads dist/, native save/open dialogs, atomic save-file writes
@@ -39,6 +40,7 @@ src/
   ui/                     React screens
 tests/engine.test.ts      22 engine tests
 tests/dim-import.test.ts  8 DIM import tests (CSV generated with DIM's own PapaParse settings)
+tests/set-values.test.ts  3 tests: every set bonus has Compendium values and an Aegis tier
 ```
 
 Game rules and data never live in code. Destiny changes → edit `game-rules.json` or refresh the snapshot and run `npm run data`.
@@ -62,7 +64,7 @@ All verified on 2026-11-09 against the live Bungie manifest (read through the de
 | Fragment slots | Sum of the two aspects' capacity (Harvest aspects now 2) | aspect `energyCapacity` |
 | Armor sets | 56 in manifest 245114.26.10.13 — matches the spec | manifest |
 
-Still **Not verified** (shown as such in the app): lower-tier stat totals (community ranges only), whether a −5 donor on a 0 stat floors at 0 (the engine does not floor it, so it never overstates), numeric strength/duration of most set bonuses.
+Still **Not verified** (shown as such in the app): lower-tier stat totals (community ranges only), whether a −5 donor on a 0 stat floors at 0 (the engine does not floor it, so it never overstates), numeric strength/duration of set bonuses beyond what the Destiny Data Compendium and Aegis's sheet report (shown with their source in the app).
 
 Context: Bungie ended content updates with Monument of Triumph (June 9 2026); the game stays live, so this data should stay stable.
 

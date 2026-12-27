@@ -24,7 +24,15 @@ export const TUNE = rules.tuning.transferValue;
 export const BALANCED = rules.tuning.balancedValue;
 export const energyCapacity = (tier: number) => (tier >= 5 ? rules.energy.tier5Capacity : rules.energy.otherCapacity);
 
-export interface SetBonusDef { pieces: number; perkHash: number; name: string; description: string; tags: string[] }
+export interface AegisRating { tier: string | null; rank: number | null; tags: string[]; trigger: string; effect: string; notes: string }
+/** Exact values (Destiny Data Compendium) and endgame rating (Aegis) for one bonus; null if the values file has no entry. */
+export interface SetBonusDetails { compendiumText: string; aegis: AegisRating }
+export interface SetBonusDef { pieces: number; perkHash: number; name: string; description: string; tags: string[]; details: SetBonusDetails | null }
+export const TIER_ORDER = ['S', 'A', 'B', 'C', 'D', 'E', 'F'];
+export const tierValue = (t: string | null | undefined) => { const i = TIER_ORDER.indexOf(t ?? ''); return i < 0 ? TIER_ORDER.length : i; };
+/** Best (lowest) Aegis rank of a set's two bonuses, for sorting. */
+export const bestRank = (s: { twoPiece: SetBonusDef; fourPiece: SetBonusDef }) =>
+  Math.min(s.twoPiece.details?.aegis.rank ?? 999, s.fourPiece.details?.aegis.rank ?? 999);
 export interface CommunityDetail { piece: number; field: string; value: string; scope: string; source: string; status: string }
 export interface ArmorSetDef {
   hash: number; name: string; manifestName: string;
