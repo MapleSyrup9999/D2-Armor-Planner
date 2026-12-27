@@ -80,8 +80,11 @@ ipcMain.handle('desktop:showInFolder', async (_e, p) => { shell.showItemInFolder
 ipcMain.handle('desktop:version', () => app.getVersion());
 
 // ---------- Automatic updates (GitHub Releases, see build.publish in package.json) ----------
-// Checks at start-up and every 4 hours, downloads in the background, installs when the app closes
-// or when the user clicks "Restart to update". The portable .exe can't update itself.
+// Checks as soon as the app opens and every 4 hours, downloading in the background.
+// An update found when the app opens installs right away: a 10-second countdown in the sidebar,
+// then a silent install and relaunch ("Later" defers it to when the app closes).
+// Updates found by the 4-hour check install when the app closes, or with "Restart to update".
+// The portable .exe can't update itself.
 const isPortable = !!process.env.PORTABLE_EXECUTABLE_DIR;
 const canUpdate = app.isPackaged && process.platform === 'win32' && !isPortable;
 const prefsPath = () => path.join(app.getPath('userData'), 'updater.json');
@@ -93,6 +96,15 @@ const sendUpdate = (patch) => {
 async function loadPrefs() {
   try { update.enabled = JSON.parse(await fs.readFile(prefsPath(), 'utf8')).autoUpdate !== false; } catch { /* default on */ }
 }
+const AUTO_RESTART_MS = 10_000;
+let launchCheck = false;   // true while the check made at app start-up is running
+let restartTimer = null;
+function installNow() {
+  if (update.status !== 'downloaded') return;
+  if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
+  // silent install, then relaunch the app
+  setImmediate(() => autoUpdater.quitAndInstall(true, true));
+}
 async function checkForUpdates(manual) {
   if (!canUpdate || (!manual && !update.enabled)) return update;
   if (['checking', 'downloading', 'downloaded'].includes(update.status)) return update;
@@ -103,20 +115,31 @@ if (canUpdate) {
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
   autoUpdater.on('checking-for-update', () => sendUpdate({ status: 'checking', error: undefined }));
-  autoUpdater.on('update-not-available', () => sendUpdate({ status: 'latest', lastChecked: Date.now() }));
+  autoUpdater.on('update-not-available', () => { launchCheck = false; sendUpdate({ status: 'latest', lastChecked: Date.now() }); });
   autoUpdater.on('update-available', (i) => sendUpdate({ status: 'downloading', version: i.version, percent: 0, lastChecked: Date.now() }));
   autoUpdater.on('download-progress', (p) => sendUpdate({ status: 'downloading', percent: Math.round(p.percent) }));
-  autoUpdater.on('update-downloaded', (i) => sendUpdate({ status: 'downloaded', version: i.version, notes: typeof i.releaseNotes === 'string' ? i.releaseNotes : undefined }));
-  autoUpdater.on('error', (e) => sendUpdate({ status: 'error', error: String(e?.message ?? e).split('\n')[0] }));
+  autoUpdater.on('update-downloaded', (i) => {
+    const auto = launchCheck && update.enabled;
+    launchCheck = false;
+    sendUpdate({ status: 'downloaded', version: i.version, notes: typeof i.releaseNotes === 'string' ? i.releaseNotes : undefined, restartAt: auto ? Date.now() + AUTO_RESTART_MS : undefined });
+    if (auto) restartTimer = setTimeout(installNow, AUTO_RESTART_MS);
+  });
+  autoUpdater.on('error', (e) => { launchCheck = false; sendUpdate({ status: 'error', error: String(e?.message ?? e).split('\n')[0] }); });
 }
 ipcMain.handle('desktop:updateState', () => update);
 ipcMain.handle('desktop:checkForUpdates', () => checkForUpdates(true));
-ipcMain.handle('desktop:installUpdate', () => { if (update.status === 'downloaded') setImmediate(() => autoUpdater.quitAndInstall(false, true)); });
+ipcMain.handle('desktop:installUpdate', () => installNow());
+ipcMain.handle('desktop:postponeUpdate', () => {
+  if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
+  sendUpdate({ restartAt: undefined });
+  return update;
+});
 ipcMain.handle('desktop:setAutoUpdate', async (_e, on) => {
   update.enabled = !!on;
   await fs.mkdir(path.dirname(prefsPath()), { recursive: true });
   await fs.writeFile(prefsPath(), JSON.stringify({ autoUpdate: update.enabled }), 'utf8');
   autoUpdater.autoInstallOnAppQuit = update.enabled;
+  if (!update.enabled && restartTimer) { clearTimeout(restartTimer); restartTimer = null; update.restartAt = undefined; }
   sendUpdate({});
   if (update.enabled) checkForUpdates(false);
   return update;
@@ -127,7 +150,8 @@ app.whenReady().then(() => {
   createWindow();
   loadPrefs().then(() => {
     autoUpdater.autoInstallOnAppQuit = update.enabled;
-    setTimeout(() => checkForUpdates(false), 5000);
+    // check as soon as the window has loaded
+    setTimeout(() => { launchCheck = update.enabled && canUpdate; checkForUpdates(false); }, 1500);
     setInterval(() => checkForUpdates(false), 4 * 60 * 60 * 1000);
   });
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

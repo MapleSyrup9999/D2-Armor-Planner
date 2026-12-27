@@ -18,6 +18,7 @@ export interface DesktopBridge {
   updateState?(): Promise<UpdateState>;
   checkForUpdates?(): Promise<UpdateState>;
   installUpdate?(): Promise<void>;
+  postponeUpdate?(): Promise<UpdateState>;
   setAutoUpdate?(on: boolean): Promise<UpdateState>;
   onUpdate?(cb: (s: UpdateState) => void): () => void;
 }
@@ -33,6 +34,8 @@ export interface UpdateState {
   lastChecked?: number;
   error?: string;
   notes?: string;
+  /** When set, the app restarts into the downloaded update at this time (ms since epoch). */
+  restartAt?: number;
 }
 
 export const desktop = (): DesktopBridge | null => {

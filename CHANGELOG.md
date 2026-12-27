@@ -1,3 +1,8 @@
+# D2 Armor Planner v1.0.6
+
+- Updates install when you open the app: it checks GitHub as soon as it starts, downloads any new version, and restarts into it after a 10-second countdown in the sidebar ("Update now" or "Later"; Later installs it when you close the app). Turning off "Update automatically" in Settings stops this.
+- Updates found by the background check every 4 hours still wait until you close the app, so you're never restarted mid-session.
+
 # D2 Armor Planner v1.0.5
 
 - Armor Set Database now shows real numbers for every set bonus: the exact values from the Destiny Data Compendium (durations, cooldowns, percentages, stack limits; PvP values in [brackets]) under each bonus's official text.

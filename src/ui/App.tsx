@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useUpdates } from './useUpdates';
+import { useUpdates, useCountdown } from './useUpdates';
 import { classLabel, exoticByHash, MW_MAX, SET_META, slotLabel, statLabel } from '../engine/gameData';
 import { MODE_LABELS } from '../engine/optimize';
 import { CLASS_IDS, SLOT_IDS, STAT_IDS } from '../engine/types';
@@ -44,6 +44,7 @@ export function App() {
     sets: SET_META.setCount,
   };
   const upd = useUpdates();
+  const secs = useCountdown(upd.state?.status === 'downloaded' ? upd.state.restartAt : undefined);
   if (!S.ready) return <div className="page"><span className="muted">Loading your armor…</span></div>;
   return (
     <div className="shell">
@@ -59,13 +60,22 @@ export function App() {
             </a>
           ))}
         </nav>
-        {upd.state?.status === 'downloaded' && (
+        {upd.state?.status === 'downloaded' && (secs != null ? (
+          <div className="update-card" role="status">
+            <b>Updating to v{upd.state.version}</b>
+            <span>Restarting in {secs} s. Your armor and builds are saved.</span>
+            <div className="row">
+              <button className="btn small primary" onClick={upd.install}>Update now</button>
+              <button className="btn small" onClick={upd.postpone}>Later</button>
+            </div>
+          </div>
+        ) : (
           <div className="update-card" role="status">
             <b>v{upd.state.version} is ready</b>
             <span>Installs when you close the app, or now:</span>
             <button className="btn small primary" onClick={upd.install}>Restart to update</button>
           </div>
-        )}
+        ))}
         {upd.state?.status === 'downloading' && <div className="rail-foot">Downloading v{upd.state.version}… {upd.state.percent ?? 0}%</div>}
         <div className="rail-foot">
           {S.saveFile.status === 'linked' ? <>Saving to {S.saveFile.name}{S.saveFile.lastSaved ? ` · ${new Date(S.saveFile.lastSaved).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : ''}</>

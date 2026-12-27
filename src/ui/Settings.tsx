@@ -45,7 +45,7 @@ export function SettingsPage() {
               </span></div>
             <span className="small muted">You're on <b>v{upd.state.current}</b>. {upd.state.status === 'unsupported'
               ? upd.state.reason === 'portable' ? 'The portable version can’t update itself — use the installer for automatic updates, or download new versions from GitHub Releases.' : 'Updates are only checked in the installed app.'
-              : 'The app checks GitHub for new versions when it starts and every few hours, downloads them in the background, and installs them when you close the app. Your armor, builds and save file are kept.'}</span>
+              : 'Every time the app opens it checks GitHub for a new version. If there is one, it downloads it and restarts into it after a 10-second countdown (click Later to wait until you close the app). It also checks every few hours while open; those updates install when you close the app. Your armor, builds and save file are kept.'}</span>
             {upd.state.lastChecked && <span className="small faint">Last checked {new Date(upd.state.lastChecked).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</span>}
             {upd.state.status === 'error' && <div className="notice warn small">{upd.state.error}</div>}
             {upd.state.status !== 'unsupported' && (

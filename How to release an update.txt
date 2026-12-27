@@ -1,0 +1,59 @@
+D2 Armor Planner - how to release an update
+============================================
+
+Shipping v1.0.5 (already committed and tagged on your PC)
+--------------------------------------------------------
+1. Open File Explorer and go to C:\Destiny 2 Armor Tracker
+2. Click the address bar, type cmd, press Enter.
+   A Command Prompt opens in that folder.
+3. Run:
+
+       git push --follow-tags origin main
+
+4. If Git asks you to sign in, a GitHub window opens in your browser.
+   Sign in as MapleSyrup9999 and approve.
+
+What happens next (about 5-10 minutes)
+--------------------------------------
+- On github.com/MapleSyrup9999/D2-Armor-Planner, the Actions tab shows a
+  "Release" run for v1.0.5. It runs the tests, builds the Windows installer,
+  and publishes the release.
+- When it shows a green check, the Releases page has v1.0.5 with
+  D2-Armor-Planner-Setup-1.0.5.exe.
+
+Your app updates itself
+-----------------------
+- The installed app checks GitHub at start-up and every 4 hours.
+  To check now: Settings -> App updates -> Check for updates now.
+- It downloads in the background and installs when you close the app,
+  or right away with "Restart to update" in the sidebar.
+- Your armor, builds and save file are kept. Friends' installed copies
+  update the same way.
+
+If something goes wrong
+-----------------------
+- App doesn't update: it was installed before v1.0.3, or it's the portable
+  .exe (which never updates itself). Download
+  D2-Armor-Planner-Setup-1.0.5.exe from the Releases page and run it once.
+  Later versions then install themselves.
+- Release run fails: copy the error from the Actions tab and send it to Claude.
+
+Future updates (after making changes)
+-------------------------------------
+1. Bump "version" in package.json (for example 1.0.6) and add a
+   CHANGELOG.md entry at the top.
+2. In the Command Prompt in C:\Destiny 2 Armor Tracker:
+
+       git add -A
+       git commit -m "D2 Armor Planner v1.0.6"
+       git tag v1.0.6
+       git push --follow-tags origin main
+
+3. GitHub builds and publishes it; installed apps update themselves.
+
+What the npm commands do (all local, none upload to GitHub)
+-----------------------------------------------------------
+- npm run release : tests + browser build into the release\ folder
+- npm run dist    : Windows installer into dist-electron\ (never publishes)
+- npm test        : runs the tests
+Only "git push --follow-tags" sends an update to GitHub.

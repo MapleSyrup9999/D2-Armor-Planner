@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld('desktop', {
   updateState: () => ipcRenderer.invoke('desktop:updateState'),
   checkForUpdates: () => ipcRenderer.invoke('desktop:checkForUpdates'),
   installUpdate: () => ipcRenderer.invoke('desktop:installUpdate'),
+  postponeUpdate: () => ipcRenderer.invoke('desktop:postponeUpdate'),
   setAutoUpdate: (on) => ipcRenderer.invoke('desktop:setAutoUpdate', on),
   onUpdate: (cb) => {
     const h = (_e, s) => cb(s);
