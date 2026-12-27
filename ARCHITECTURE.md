@@ -30,6 +30,7 @@ src/
     stats.ts              Piece stats, masterwork, tuning legality, item validation
     objective.ts          Lexicographic objective, exact mod solver, relaxation bound
     candidates.ts         Candidate generation + dominance pruning
+    feasibility.ts        Build check: per-stat and stat-group limits, set/Exotic/lock conflicts, plain-English reasons
     solver.ts             Branch-and-bound search
     results.ts            Solution assembly, independent validator, explanations
     farming.ts            Alternative-roll analysis for every needed drop
@@ -41,6 +42,7 @@ src/
 tests/engine.test.ts      22 engine tests
 tests/dim-import.test.ts  8 DIM import tests (CSV generated with DIM's own PapaParse settings)
 tests/set-values.test.ts  3 tests: every set bonus has Compendium values and an Aegis tier
+tests/feasibility.test.ts 8 tests: build check limits, conflicts, and agreement with the optimizer
 ```
 
 Game rules and data never live in code. Destiny changes → edit `game-rules.json` or refresh the snapshot and run `npm run data`.

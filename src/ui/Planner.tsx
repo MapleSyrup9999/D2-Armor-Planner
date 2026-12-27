@@ -8,6 +8,7 @@ import { Build, Element, ELEMENTS, OptimizerMode, SetRequirement, SLOT_IDS, Stat
 import { useStore } from '../store/store';
 import { priorityLabel, Seg } from './common';
 import { useRun } from './runContext';
+import { BuildCheckPanel, modeStatus, useBuildReport } from './BuildCheck';
 
 export function useActiveBuild(): [Build | null, (b: Build) => void] {
   const S = useStore();
@@ -59,12 +60,14 @@ export function Planner({ go }: { go: (v: string) => void }) {
       <div className="page-head">
         <div>
           <span className="eyebrow">{classLabel(cls)} · Build Planner</span>
-          <input id="bp-name" type="text" aria-label="Build name" value={b.name} onChange={(e) => set({ name: e.target.value })} style={{ font: '600 1.5rem var(--font-display)', background: 'transparent', border: '1px solid transparent', padding: '2px 4px', marginLeft: -4 }} />
+          <input id="bp-name" className="title-input" type="text" aria-label="Build name" title="Click to rename this build" size={Math.max(14, b.name.length + 2)} value={b.name} onChange={(e) => set({ name: e.target.value })} />
+          <span className="edit-hint">Click the name to rename this build</span>
         </div>
         <BuildPicker />
       </div>
 
       <RunPanel build={b} onStart={start} />
+      <BuildCheckPanel build={b} onlyIfIssues />
 
       <div className="grid grid-2">
         {/* Exotic */}
@@ -167,8 +170,9 @@ export function Planner({ go }: { go: (v: string) => void }) {
   );
 }
 
-export function RunPanel({ build, onStart }: { build: Build; onStart: (m: OptimizerMode) => void }) {
+export function RunPanel({ build, onStart, title = 'Optimize' }: { build: Build; onStart: (m: OptimizerMode) => void; title?: string }) {
   const run = useRun();
+  const report = useBuildReport(build);
   const rated = STAT_IDS.filter((s) => build.stats[s].priority != null);
   const modes: { m: OptimizerMode; text: string }[] = [
     { m: 'owned', text: 'Best build from armor you own.' },
@@ -179,7 +183,7 @@ export function RunPanel({ build, onStart }: { build: Build; onStart: (m: Optimi
   return (
     <section className="panel">
       <div className="panel-head">
-        <h3>Optimize</h3>
+        <h3>{title}</h3>
         <span className="small muted">{rated.length ? `Priorities: ${[1, 2, 3, 4, 5, 6].filter((p) => rated.some((s) => build.stats[s].priority === p)).map((p) => `P${p} ${rated.filter((s) => build.stats[s].priority === p).map(statLabel).join(' = ')}`).join(' › ')}` : 'No stats ranked yet — set priorities first.'}</span>
       </div>
       <div className="grid grid-3" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 10 }}>
@@ -188,6 +192,7 @@ export function RunPanel({ build, onStart }: { build: Build; onStart: (m: Optimi
             <span className="eyebrow">{m === 'owned' ? 'Mode A' : m === 'minFarm' ? 'Mode B' : m === 'priorityFirst' ? 'Mode C' : 'Mode D'}</span>
             <b style={{ font: '600 1.05rem var(--font-display)' }}>{MODE_LABELS[m]}</b>
             <span className="small muted">{text}</span>
+            {(() => { const st = modeStatus(report, m); return st.level ? <span className={`chip ${st.level === 'impossible' ? 'bad' : 'warn'}`} style={{ alignSelf: 'start' }}>{st.text}</span> : null; })()}
           </button>
         ))}
       </div>
@@ -392,13 +397,14 @@ export function Priorities({ go }: { go: (v: string) => void }) {
         </div>
       </div>
       <div className="row">
-        <select id="pr-preset" aria-label="Load priority preset" value="" onChange={(e) => { const p = presets.find((x) => x.id === e.target.value); if (p?.stats) save({ ...b, stats: p.stats }); }}>
+        <select id="pr-preset" aria-label="Load priority preset" value="" style={{ maxWidth: 280 }} onChange={(e) => { const p = presets.find((x) => x.id === e.target.value); if (p?.stats) save({ ...b, stats: p.stats }); }}>
           <option value="">Load priority preset…</option>
           {presets.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
         <button className="btn" onClick={() => S.savePreset({ id: uid(), kind: 'priorities', name: `Priorities — ${b.name}`, stats: b.stats })}>Save as preset</button>
-        <button className="btn primary" disabled={run.state.running} onClick={() => { run.start(b, 'owned'); go('results'); }}>Optimize owned armor</button>
       </div>
+      <RunPanel build={b} title="Run a search" onStart={(m) => { run.start(b, m); go('results'); }} />
+      <BuildCheckPanel build={b} />
     </div>
   );
 }

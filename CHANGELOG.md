@@ -1,3 +1,9 @@
+# D2 Armor Planner v1.0.7
+
+- Editable fields stand out: text boxes, number boxes and dropdowns have a brighter edge, a recessed background and a highlight on hover and focus; dropdowns show a blue arrow. The build name is now a clearly marked editable title with a pencil icon.
+- Stat Priorities has all four searches (Owned Armor, Minimum Farming, Priority-First, Perfect-Roll) right under the table.
+- New Build check (Stat Priorities, Build Planner and Results) explains why a build is impossible or why targets can't be reached, before you search: the most each stat can reach with your armor and with new drops, stats that can't all hit their numbers at once (the usual reason a build is "illegal"), hard min/max conflicts, set requirements that don't fit in five slots or that you don't own, a missing or excluded Exotic, missing locked pieces, and reserved energy that blocks stat mods. Each reason says which searches it affects and how to fix it. Search buttons show "Can't succeed" or "Some targets out of reach".
+
 # D2 Armor Planner v1.0.6
 
 - Updates install when you open the app: it checks GitHub as soon as it starts, downloads any new version, and restarts into it after a 10-second countdown in the sidebar ("Update now" or "Later"; Later installs it when you close the app). Turning off "Update automatically" in Settings stops this.

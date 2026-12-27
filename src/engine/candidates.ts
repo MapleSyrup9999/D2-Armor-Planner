@@ -48,7 +48,8 @@ export interface StagePlan {
 
 const modClassOf = (free: number): 0 | 1 | 3 => (free >= MAJOR.cost ? 3 : free >= MINOR.cost ? 1 : 0);
 
-export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMode, ctx: ObjCtx): StagePlan {
+/** noPrune: keep every candidate (the build check only needs raw stat vectors). */
+export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMode, ctx: ObjCtx, opts: { noPrune?: boolean } = {}): StagePlan {
   const messages: string[] = [];
   const infeasible: string[] = [];
   const cls = build.classType;
@@ -72,7 +73,7 @@ export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMod
   const stages: { id: string; candidates: Candidate[] }[] = [];
 
   // ---------- fragments ----------
-  const frag = fragmentStage(build, ctx, messages);
+  const frag = fragmentStage(build, ctx, messages, !!opts.noPrune);
   stages.push({ id: 'fragments', candidates: frag });
 
   for (const slot of SLOT_IDS) {
@@ -161,12 +162,12 @@ export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMod
         : `No candidates for ${what}.`);
     }
     for (const c of out) c.heuristic = heur(c.stats);
-    stages.push({ id: slot, candidates: prune(out, ctx) });
+    stages.push({ id: slot, candidates: opts.noPrune ? out : prune(out, ctx) });
   }
   return { stages, messages, infeasible };
 }
 
-function fragmentStage(build: Build, ctx: ObjCtx, messages: string[]): Candidate[] {
+function fragmentStage(build: Build, ctx: ObjCtx, messages: string[], noPrune = false): Candidate[] {
   const cls = build.classType;
   const fixed = build.subclass.fragments;
   const baseVec = fixed.reduce((v, h) => add(v, fragmentVec(h, cls)), zero());
@@ -190,7 +191,7 @@ function fragmentStage(build: Build, ctx: ObjCtx, messages: string[]): Candidate
     for (let i = start; i < pool.length; i++) rec(i + 1, [...chosen, pool[i]], add(v, fragmentVec(pool[i], cls)));
   };
   rec(0, [], baseVec);
-  return prune(out, ctx);
+  return noPrune ? out : prune(out, ctx);
 }
 
 /** Remove candidates dominated within the same stage; keep identical ones as equivalents. */

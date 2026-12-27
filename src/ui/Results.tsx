@@ -8,6 +8,7 @@ import { useStore } from '../store/store';
 import { archLabel, BarLegend, priorityLabel, StatBars, tuningText } from './common';
 import { BuildPicker, RunPanel, useActiveBuild } from './Planner';
 import { useRun } from './runContext';
+import { BuildCheckPanel } from './BuildCheck';
 
 const MODES: OptimizerMode[] = ['owned', 'minFarm', 'priorityFirst', 'perfect'];
 
@@ -59,6 +60,7 @@ export function Results({ go }: { go: (v: string) => void }) {
             <div className="notice bad"><div className="stack"><b>These requirements cannot all be met</b><ul className="plain">{res.infeasibleReasons.map((r, i) => <li key={i}>{r}</li>)}</ul></div></div>
           )}
           {res.messages.map((m, i) => <div key={i} className="notice warn">{m}</div>)}
+          <BuildCheckPanel build={b} mode={res.mode} onlyIfIssues />
           {sol && <SolutionView sol={sol} res={res} build={b} />}
           {res.solutions.length > 1 && (
             <div className="row small">
