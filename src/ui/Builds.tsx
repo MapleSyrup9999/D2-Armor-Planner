@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { classLabel, exoticByHash, setByHash, statLabel } from '../engine/gameData';
+import { classLabel, exoticByHash, setByHash, STAT_DISPLAY, statLabel } from '../engine/gameData';
 import { uid } from '../engine/factory';
 import { MODE_LABELS } from '../engine/optimize';
 import { Build, STAT_IDS } from '../engine/types';
 import { buildsToJson, saveFile } from '../store/io';
 import { useStore } from '../store/store';
-import { ConfirmButton, priorityLabel, StatBars, useToast } from './common';
+import { BarLegend, ConfirmButton, priorityLabel, StatBars, useToast } from './common';
 import { SolutionView } from './Results';
 
 function staleItems(b: Build, items: ReturnType<typeof useStore>['items']): string[] {
@@ -35,7 +35,8 @@ export function Builds({ go }: { go: (v: string) => void }) {
     <div className="page">
       <div className="page-head">
         <div><span className="eyebrow">{classLabel(cls)} · Saved Builds</span><h1>{mine.length} build{mine.length === 1 ? '' : 's'}</h1>
-          <span className="small muted">Saved results never change on their own. If armor they use changes, you will see a notice and can re-run.</span></div>
+          <span className="small muted">A build shows here with stats once you click "Save result to build" on the Results page. Saved results never change on their own. If armor they use changes, you will see a notice and can re-run.</span>
+          <BarLegend target /></div>
         <button className="btn" disabled={!mine.length} onClick={async () => toast(await saveFile(`d2-builds-${cls}.json`, buildsToJson(mine)))}>Export builds</button>
       </div>
       {mine.length === 0 && <div className="empty"><h3>No builds yet</h3><button className="btn primary" onClick={() => go('planner')}>Open the Build Planner</button></div>}
@@ -86,7 +87,8 @@ export function Builds({ go }: { go: (v: string) => void }) {
             <table>
               <thead><tr><th>Stat</th>{cmpBuilds.map((b) => <th key={b.id} className="n">{b.name}</th>)}<th className="n">Difference</th></tr></thead>
               <tbody>
-                {STAT_IDS.map((s, k) => {
+                {STAT_DISPLAY.map((s) => {
+                  const k = STAT_IDS.indexOf(s);
                   const v = cmpBuilds.map((b) => b.savedResult?.solutions[0]?.statLines[k].value);
                   return <tr key={s}><td>{statLabel(s)}</td>{v.map((x, i) => <td key={i} className="n">{x ?? '—'}</td>)}<td className="n">{v[0] != null && v[1] != null ? `${v[1] - v[0] > 0 ? '+' : ''}${v[1] - v[0]}` : '—'}</td></tr>;
                 })}

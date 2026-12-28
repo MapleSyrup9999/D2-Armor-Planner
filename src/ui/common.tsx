@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { archetypeById, exoticByHash, MW_MAX, setByHash, slotLabel, statLabel } from '../engine/gameData';
+import { archetypeById, exoticByHash, MW_MAX, setByHash, slotLabel, STAT_DISPLAY, statLabel } from '../engine/gameData';
 import { currentItemStats, potentialItemStats, tuningKey } from '../engine/stats';
 import { ArmorItem, StatId, StatVec, STAT_IDS, TuningChoice } from '../engine/types';
 
@@ -14,7 +14,8 @@ export function StatBars({ current, potential, scale, targets, highlight, compac
 }) {
   return (
     <div className="stats" role="list">
-      {STAT_IDS.map((s, k) => {
+      {STAT_DISPLAY.map((s) => {
+        const k = STAT_IDS.indexOf(s);
         const cur = Math.max(0, current[k]);
         const pot = Math.max(cur, potential?.[k] ?? cur);
         const t = targets?.[k];
@@ -36,12 +37,18 @@ export function StatBars({ current, potential, scale, targets, highlight, compac
   );
 }
 
+/** Key for the stat bars. With targets: green / white / yellow by how the stat compares to its target. */
 export function BarLegend({ target }: { target?: boolean }) {
   return (
-    <div className="legend">
-      <span><i style={{ background: 'var(--bar)' }} /> Current masterwork</span>
-      <span><i style={{ background: 'var(--bar-ghost)' }} /> Gain at full masterwork</span>
-      {target && <span><i style={{ background: 'var(--accent)', width: 3 }} /> Target</span>}
+    <div className="legend" aria-label="Bar colors">
+      {target && <span title="The stat already reaches its target with the armor's current masterwork level"><i style={{ background: 'var(--good)' }} /> Target met</span>}
+      {target
+        ? <span title="Below target right now, but it gets there once every piece is fully masterworked. Stats with no target are white too."><i style={{ background: 'var(--bar)' }} /> Meets target after masterwork (or no target)</span>
+        : <span title="Stat value with the piece's current masterwork level. The archetype's two main stats are a brighter white."><i style={{ background: 'var(--bar)' }} /> Current value</span>}
+      {target && <span title="Still below target even with every piece fully masterworked"><i style={{ background: 'var(--warn)' }} /> Short of target</span>}
+      <span title="Extra points the stat gains when the armor is fully masterworked (MW 5)"><i style={{ background: 'var(--bar-ghost)' }} /> Gain at full masterwork</span>
+      <span title="Unused part of the scale (to 200 for builds, 45 for one piece)"><i style={{ background: 'var(--line-soft)', outline: '1px solid var(--line)' }} /> Empty</span>
+      {target && <span title="Blue tick: your target. The faint line in the middle marks 100."><i style={{ background: 'var(--accent)', width: 3 }} /> Target · faint line = 100</span>}
     </div>
   );
 }

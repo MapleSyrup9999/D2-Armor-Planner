@@ -2,7 +2,7 @@
 // targets can't be reached. Everything here is an upper or lower bound computed from the same
 // candidate lists the optimizer uses, so a reported problem is always real (never a guess).
 import { buildStages } from './candidates';
-import { classLabel, exoticByHash, MAJOR, MINOR, setAvailable, setByHash, slotLabel, STAT_MAX, statLabel } from './gameData';
+import { classLabel, displayRank, exoticByHash, MAJOR, MINOR, setAvailable, setByHash, slotLabel, STAT_DISPLAY, STAT_MAX, statLabel } from './gameData';
 import { compileObjective } from './objective';
 import { ArmorItem, Build, OptimizerMode, SlotId, SLOT_IDS, StatId, STAT_IDS } from './types';
 
@@ -124,7 +124,7 @@ export function checkBuild(build: Build, items: ArmorItem[], bounds: Bounds): Bu
   }
 
   // ---------- conflicting limits on one stat ----------
-  for (const s of STAT_IDS) {
+  for (const s of STAT_DISPLAY) {
     const g = build.stats[s];
     const L = statLabel(s);
     if (g.min && g.min > STAT_MAX) checks.push({ level: 'impossible', modes: ALL_MODES, title: `${L} hard min is above ${STAT_MAX}`, detail: `Stats stop counting at ${STAT_MAX}, so a hard min of ${g.min} can never be met.`, fix: `Set the ${L} hard min to ${STAT_MAX} or less.` });
@@ -211,7 +211,7 @@ export function checkBuild(build: Build, items: ArmorItem[], bounds: Bounds): Bu
   const ceilBy = (k: number) => Object.fromEntries(PLANS.map((p) => [p, statCeiling(bounds[p], k)])) as Record<PlanKey, number | null>;
   const failingSingles: Record<PlanKey, Set<number>> = { owned: new Set(), farm: new Set(), perfect: new Set() };
 
-  STAT_IDS.forEach((s, k) => {
+  STAT_DISPLAY.map((s) => [s, STAT_IDS.indexOf(s)] as const).forEach(([s, k]) => {
     const g = build.stats[s];
     const L = statLabel(s);
     const c = ceilBy(k);
@@ -255,7 +255,7 @@ export function checkBuild(build: Build, items: ArmorItem[], bounds: Bounds): Bu
 
   // ---------- several stats at once (the usual reason a build is "illegal") ----------
   const groupCheck = (level: CheckLevel, req: (k: number) => number | null, what: string) => {
-    const ks = STAT_IDS.map((_, k) => k).filter((k) => (req(k) ?? 0) > 0);
+    const ks = STAT_IDS.map((_, k) => k).filter((k) => (req(k) ?? 0) > 0).sort((a, b) => displayRank(STAT_IDS[a]) - displayRank(STAT_IDS[b]));
     if (ks.length < 2) return;
     const results = PLANS.map((p) => {
       if (!bounds[p].ok) return null;

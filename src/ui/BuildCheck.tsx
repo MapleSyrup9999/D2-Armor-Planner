@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { statLabel } from '../engine/gameData';
+import { displayRank, statLabel } from '../engine/gameData';
 import { ALL_MODES, BuildCheck, BuildReport, cachedBounds, checkBuild, checksFor } from '../engine/feasibility';
 import { MODE_LABELS } from '../engine/optimize';
 import { Build, OptimizerMode } from '../engine/types';
@@ -25,7 +25,7 @@ export function BuildCheckPanel({ build, mode, onlyIfIssues }: { build: Build; m
   const imp = checks.filter((c) => c.level === 'impossible').length;
   const warn = checks.filter((c) => c.level === 'warning').length;
   if (onlyIfIssues && !imp && !warn) return null;
-  const rows = r.rows.filter((x) => x.target != null || x.min != null || x.max != null);
+  const rows = r.rows.filter((x) => x.target != null || x.min != null || x.max != null).sort((a, c) => displayRank(a.stat) - displayRank(c.stat));
   return (
     <section className="panel" aria-label="Build check">
       <div className="panel-head">

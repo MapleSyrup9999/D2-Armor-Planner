@@ -14,6 +14,11 @@ export const statLabel = (s: StatId) => rules.stats.find((x) => x.id === s)!.lab
 export const slotLabel = (s: SlotId) => rules.slots.find((x) => x.id === s)!.label;
 export const classLabel = (c: ClassId) => rules.classes.find((x) => x.id === c)!.label;
 export const statIndex = (s: StatId) => STAT_IDS.indexOf(s);
+/** In-game order, top to bottom on the armor screen. Stat vectors keep STAT_IDS order internally (saved data depends on it). */
+export const STAT_DISPLAY: StatId[] = ['health', 'melee', 'grenade', 'super', 'class', 'weapons'];
+/** Vector indexes in display order: DISPLAY_IDX.map((k) => vec[k]). */
+export const DISPLAY_IDX = STAT_DISPLAY.map((s) => STAT_IDS.indexOf(s));
+export const displayRank = (s: StatId) => STAT_DISPLAY.indexOf(s);
 
 export const STAT_MAX = rules.statRange.max;
 export const MW_MAX = rules.masterwork.maxLevel;

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ARCHETYPES, ARMOR_SETS, classLabel, MW_MAX, slotLabel, statLabel } from '../engine/gameData';
+import { ARCHETYPES, ARMOR_SETS, classLabel, MW_MAX, slotLabel, STAT_DISPLAY, statLabel } from '../engine/gameData';
 import { newItem, uid } from '../engine/factory';
 import { currentItemStats, potentialItemStats, sum } from '../engine/stats';
 import { ArmorItem, SLOT_IDS, STAT_IDS } from '../engine/types';
@@ -90,14 +90,14 @@ export function Inventory() {
           {field('rarity', 'Rarity', [['legendary', 'Legendary'], ['exotic', 'Exotic']])}
           {field('set', 'Set', usedSets.map((s) => [String(s.hash), s.name]))}
           {field('arch', 'Archetype', ARCHETYPES.map((a) => [a.id, a.label]))}
-          {field('tert', 'Tertiary', STAT_IDS.map((s) => [s, statLabel(s)]))}
-          {field('tuned', 'Tuned stat', STAT_IDS.map((s) => [s, statLabel(s)]))}
+          {field('tert', 'Tertiary', STAT_DISPLAY.map((s) => [s, statLabel(s)]))}
+          {field('tuned', 'Tuned stat', STAT_DISPLAY.map((s) => [s, statLabel(s)]))}
           {field('tier', 'Tier', ['5', '4', '3', '2', '1'].map((t) => [t, `Tier ${t}`]))}
           {field('flag', 'Show', [['favorite', 'Favorites'], ['locked', 'Locked'], ['unmw', 'Not fully masterworked'], ['owned', 'Owned only'], ['wishlist', 'Wishlist only'], ['copies', 'Items with several copies'], ['exact', 'Exact duplicates'], ['extra', 'Extra copies only']])}
           <label className="field">Sort
             <select id="inv-sort" value={f.sort} onChange={(e) => setF({ ...f, sort: e.target.value })}>
               <option value="slot">Slot</option><option value="name">Name</option><option value="total">Total stats</option><option value="recent">Recently edited</option>
-              {STAT_IDS.map((s) => <option key={s} value={s}>{statLabel(s)} (potential)</option>)}
+              {STAT_DISPLAY.map((s) => <option key={s} value={s}>{statLabel(s)} (potential)</option>)}
             </select>
           </label>
         </div>

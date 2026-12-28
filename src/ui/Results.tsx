@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { archetypeById, classLabel, exoticByHash, fragmentByHash, setByHash, slotLabel, statLabel } from '../engine/gameData';
+import { archetypeById, classLabel, DISPLAY_IDX, displayRank, exoticByHash, fragmentByHash, setByHash, slotLabel, STAT_DISPLAY, statLabel } from '../engine/gameData';
 import { newItem } from '../engine/factory';
 import { MODE_LABELS } from '../engine/optimize';
 import { tier5Base } from '../engine/stats';
 import { Build, FarmTarget, OptimizeResult, OptimizerMode, Solution, SolutionPiece, STAT_IDS } from '../engine/types';
 import { useStore } from '../store/store';
-import { archLabel, BarLegend, priorityLabel, StatBars, tuningText } from './common';
+import { archLabel, BarLegend, priorityLabel, StatBars, tuningText, useToast } from './common';
 import { BuildPicker, RunPanel, useActiveBuild } from './Planner';
 import { useRun } from './runContext';
 import { BuildCheckPanel } from './BuildCheck';
@@ -27,6 +27,7 @@ export function Results({ go }: { go: (v: string) => void }) {
   const shownMode = mode ?? last?.mode ?? 'owned';
   const res = useResultFor(b, shownMode);
   const [rank, setRank] = useState(0);
+  const { toast, node: toastNode } = useToast();
   if (!b) return <div className="page"><div className="empty">Create a build in the Build Planner first.</div></div>;
   const sol = res?.solutions[Math.min(rank, (res?.solutions.length ?? 1) - 1)];
 
@@ -34,6 +35,7 @@ export function Results({ go }: { go: (v: string) => void }) {
     if (!res) return;
     const fp = Object.fromEntries(S.items.filter((i) => i.classType === b.classType).map((i) => [i.id, i.updatedAt]));
     S.saveBuild({ ...b, savedResult: { mode: res.mode, solutions: res.solutions, farmTargets: res.farmTargets, createdAt: res.createdAt, dataVersions: res.dataVersions, inventoryFingerprint: fp } });
+    toast(`Saved to "${b.name}". Find it under Saved Builds.`);
   };
 
   return (
@@ -72,19 +74,21 @@ export function Results({ go }: { go: (v: string) => void }) {
             <span className="num">{res.stats.nodes.toLocaleString()} branches, {res.stats.leaves.toLocaleString()} complete builds scored in {(res.stats.ms / 1000).toFixed(1)} s · {res.stats.complete ? 'proven optimal for these rules' : 'stopped at time limit (not proven optimal)'} · data {res.dataVersions.rules}</span>
             <div className="row">
               {res.farmTargets.length > 0 && <button className="btn small" onClick={() => go('farming')}>Farming targets</button>}
-              <button className="btn small" onClick={saveToBuild}>Save result to build</button>
+              <button className="btn small" onClick={saveToBuild} title={`Keep this result with "${b.name}" so it survives closing the app. It shows on Saved Builds, where you can reopen it, compare two builds and see if the armor it uses has changed. It doesn't change your armor or build settings${b.savedResult ? '; it replaces the result saved earlier' : ''}.`}>{b.savedResult ? 'Replace saved result' : 'Save result to build'}</button>
               <button className="btn small" disabled={run.state.running} onClick={() => run.start(b, res.mode)}>Re-run</button>
             </div>
           </div>
+          <span className="small faint">Results disappear when you close the app. Saving keeps this one with the build (one per build) for Saved Builds; it doesn't lock pieces or change any settings.</span>
         </>
       )}
+      {toastNode}
     </div>
   );
 }
 
 export function SolutionView({ sol, res, build }: { sol: Solution; res: Pick<OptimizeResult, 'mode' | 'baseline'>; build: Build }) {
   const S = useStore();
-  const targets = STAT_IDS.map((s) => build.stats[s].target);
+  const targets = STAT_IDS.map((s) => (build.stats[s].priority != null ? build.stats[s].target : null));
   const ex = sol.pieces.find((p) => p.rarity === 'exotic');
   return (
     <>
@@ -104,7 +108,7 @@ export function SolutionView({ sol, res, build }: { sol: Solution; res: Pick<Opt
         <div className="scroll-x">
           <table>
             <thead><tr><th>Stat</th><th>Priority</th><th className="n">Planned</th><th className="n">With current MW</th><th className="n">Target</th><th className="n">Difference</th><th>Hard limits</th><th>Capped</th></tr></thead>
-            <tbody>{sol.statLines.map((l) => (
+            <tbody>{[...sol.statLines].sort((a, c) => displayRank(a.stat) - displayRank(c.stat)).map((l) => (
               <tr key={l.stat}>
                 <td>{statLabel(l.stat)}</td><td>{priorityLabel(l.priority)}</td>
                 <td className="n">{l.value}{l.raw > 200 ? <span className="faint"> ({l.raw})</span> : null}</td>
@@ -123,12 +127,12 @@ export function SolutionView({ sol, res, build }: { sol: Solution; res: Pick<Opt
         <div className="panel-head"><h3>Armor</h3><span className="small muted">Base → masterwork → tuning → stat mod</span></div>
         <div className="scroll-x">
           <table>
-            <thead><tr><th>Slot</th><th>Piece</th><th>Roll</th><th>Tuning · Mod</th>{STAT_IDS.map((s) => <th key={s} className="n">{statLabel(s).slice(0, 3)}</th>)}</tr></thead>
+            <thead><tr><th>Slot</th><th>Piece</th><th>Roll</th><th>Tuning · Mod</th>{STAT_DISPLAY.map((s) => <th key={s} className="n">{statLabel(s).slice(0, 3)}</th>)}</tr></thead>
             <tbody>{sol.pieces.map((p) => <PieceRows key={p.slot} p={p} />)}
               {sol.fragments.length > 0 && (
-                <tr><td>Fragments</td><td colSpan={3} className="small">{sol.fragments.map((h) => fragmentByHash.get(h)?.name).join(', ')}</td>{sol.fragmentStats.map((v, k) => <td key={k} className="n">{v || ''}</td>)}</tr>
+                <tr><td>Fragments</td><td colSpan={3} className="small">{sol.fragments.map((h) => fragmentByHash.get(h)?.name).join(', ')}</td>{DISPLAY_IDX.map((k) => <td key={k} className="n">{sol.fragmentStats[k] || ''}</td>)}</tr>
               )}
-              <tr><td colSpan={4}><b>Total</b></td>{sol.totals.map((v, k) => <td key={k} className="n"><b>{v}</b></td>)}</tr>
+              <tr><td colSpan={4}><b>Total</b></td>{DISPLAY_IDX.map((k) => <td key={k} className="n"><b>{sol.totals[k]}</b></td>)}</tr>
             </tbody>
           </table>
         </div>
@@ -162,9 +166,9 @@ function PieceRows({ p }: { p: SolutionPiece }) {
         <td><div className="stack" style={{ gap: 3 }}><span>{p.name}</span><span className="row" style={{ gap: 4 }}>{kind}{setText}{mw}{(p.exoticPerks ?? []).map((x) => <span key={x} className="chip exotic">{x}</span>)}</span></div></td>
         <td className="small">{archLabel(p.archetype)}{p.tertiary ? ` · 3rd ${statLabel(p.tertiary)}` : ''}{p.rarity === 'legendary' && p.tier >= 5 ? ` · tuned ${p.tunedStat && p.kind === 'newDrop' ? statLabel(p.tunedStat) : p.tunedStat ? statLabel(p.tunedStat) : 'any'}` : ''}<div className="faint">Tier {p.tier}</div></td>
         <td className="small">{tuningText(p.tuning)}<div>{p.statMod ? `${p.statMod.size === 'major' ? '+10' : '+5'} ${statLabel(p.statMod.stat)}` : <span className="faint">No stat mod</span>}</div></td>
-        {p.breakdown.total.map((v, k) => <td key={k} className="n"><b>{v}</b></td>)}
+        {DISPLAY_IDX.map((k) => <td key={k} className="n"><b>{p.breakdown.total[k]}</b></td>)}
       </tr>
-      <tr className="sub"><td /><td colSpan={3}>base / MW / tuning / mod</td>{STAT_IDS.map((_, k) => <td key={k} className="n">{p.breakdown.base[k]}/{p.breakdown.masterwork[k]}/{p.breakdown.tuning[k]}/{p.breakdown.mod[k]}</td>)}</tr>
+      <tr className="sub"><td /><td colSpan={3}>base / MW / tuning / mod</td>{DISPLAY_IDX.map((k) => <td key={k} className="n">{p.breakdown.base[k]}/{p.breakdown.masterwork[k]}/{p.breakdown.tuning[k]}/{p.breakdown.mod[k]}</td>)}</tr>
     </>
   );
 }
@@ -198,7 +202,7 @@ export function Farming({ go }: { go: (v: string) => void }) {
             <div className="kpi"><span className="eyebrow">Missing pieces</span><b>{sol.newPieceCount}</b></div>
             <div className="kpi"><span className="eyebrow">Owned pieces kept</span><b>{5 - sol.newPieceCount}</b></div>
             <div className="kpi"><span className="eyebrow">Targets</span><b style={{ fontSize: '1.05rem', fontFamily: 'var(--font-display)' }}>{sol.satisfiesAll ? 'All met' : 'Best trade-off'}</b></div>
-            {res.baseline && <div className="kpi"><span className="eyebrow">Gain over owned armor</span><span className="small">{STAT_IDS.map((s, k) => ({ s, d: Math.min(200, sol.totals[k]) - Math.min(200, res.baseline!.totals[k]) })).filter((x) => x.d && build_rated(b, x.s)).map((x) => `${x.d > 0 ? '+' : ''}${x.d} ${statLabel(x.s)}`).join(', ') || 'No change'}</span></div>}
+            {res.baseline && <div className="kpi"><span className="eyebrow">Gain over owned armor</span><span className="small">{STAT_DISPLAY.map((s) => [s, STAT_IDS.indexOf(s)] as const).map(([s, k]) => ({ s, d: Math.min(200, sol.totals[k]) - Math.min(200, res.baseline!.totals[k]) })).filter((x) => x.d && build_rated(b, x.s)).map((x) => `${x.d > 0 ? '+' : ''}${x.d} ${statLabel(x.s)}`).join(', ') || 'No change'}</span></div>}
           </div>
           {res.farmTargets.length === 0 && <div className="notice good">No new drops needed — your owned armor already gets the best result for these rules.</div>}
           {res.farmTargets.map((ft) => <FarmCard key={ft.slot} ft={ft} sol={sol} onAdd={addWishlist} />)}

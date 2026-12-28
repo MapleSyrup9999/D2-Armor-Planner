@@ -1,3 +1,10 @@
+# D2 Armor Planner v1.0.8
+
+- Stats are listed in the in-game order everywhere (Health, Melee, Grenade, Super, Class, Weapons): stat bars, Stat Priorities, results and armor tables, the item editor, Inventory filters, Saved Builds and the Build check. Saved armor and builds are unchanged.
+- A color key for the stat bars: green = target met, white = meets the target once masterworked (or the stat has no target), yellow = short of target even fully masterworked, light grey = gain at full masterwork, dark = empty, blue tick = target. Hover any key entry for more detail. Shown on Results, the Dashboard, Saved Builds, Inventory and the item editor.
+- Unrated stats no longer get target colors from their unused default target.
+- "Save result to build" explains what it does, says when it replaces an earlier saved result, and confirms when it's saved.
+
 # D2 Armor Planner v1.0.7
 
 - Editable fields stand out: text boxes, number boxes and dropdowns have a brighter edge, a recessed background and a highlight on hover and focus; dropdowns show a blue arrow. The build name is now a clearly marked editable title with a pencil icon.

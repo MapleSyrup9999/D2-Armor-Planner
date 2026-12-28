@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
-  ARMOR_SETS, ASPECTS, classLabel, EXOTICS, exoticByHash, FRAGMENTS, fragmentSlotCount, fragmentVec, setByHash, slotLabel, statLabel, TAG_CATEGORIES,
+  ARMOR_SETS, ASPECTS, classLabel, EXOTICS, exoticByHash, FRAGMENTS, fragmentSlotCount, fragmentVec, setByHash, slotLabel, STAT_DISPLAY, statLabel, TAG_CATEGORIES,
 } from '../engine/gameData';
 import { newBuild, uid } from '../engine/factory';
 import { MODE_LABELS } from '../engine/optimize';
@@ -173,7 +173,7 @@ export function Planner({ go }: { go: (v: string) => void }) {
 export function RunPanel({ build, onStart, title = 'Optimize' }: { build: Build; onStart: (m: OptimizerMode) => void; title?: string }) {
   const run = useRun();
   const report = useBuildReport(build);
-  const rated = STAT_IDS.filter((s) => build.stats[s].priority != null);
+  const rated = STAT_DISPLAY.filter((s) => build.stats[s].priority != null);
   const modes: { m: OptimizerMode; text: string }[] = [
     { m: 'owned', text: 'Best build from armor you own.' },
     { m: 'minFarm', text: 'Fewest new drops that meet every target.' },
@@ -288,7 +288,7 @@ function SubclassPanel({ build: b, set }: { build: Build; set: (p: Partial<Build
   const presets = S.presets.filter((p) => p.kind === 'subclass' && p.classType === cls);
   const fragLabel = (h: number) => {
     const v = fragmentVec(h, cls);
-    const parts = STAT_IDS.map((s, k) => (v[k] ? `${v[k] > 0 ? '+' : ''}${v[k]} ${statLabel(s)}` : '')).filter(Boolean);
+    const parts = STAT_DISPLAY.map((s) => { const k = STAT_IDS.indexOf(s); return v[k] ? `${v[k] > 0 ? '+' : ''}${v[k]} ${statLabel(s)}` : ''; }).filter(Boolean);
     return parts.join(', ');
   };
   return (
@@ -324,7 +324,7 @@ function SubclassPanel({ build: b, set }: { build: Build; set: (p: Partial<Build
             })}</div>
           </div>
           <label className="check"><input id="bp-fragopt" type="checkbox" checked={sc.fragmentMode === 'optimize'} onChange={(e) => upd({ fragmentMode: e.target.checked ? 'optimize' : 'manual' })} /> Let the optimizer fill free fragment slots with stat fragments</label>
-          <div className="small">Fragment stats: {STAT_IDS.some((_, k) => vec[k]) ? STAT_IDS.map((s, k) => vec[k] ? <span key={s} className={`chip ${vec[k] > 0 ? 'good' : 'bad'}`} style={{ marginRight: 4 }}>{vec[k] > 0 ? '+' : ''}{vec[k]} {statLabel(s)}</span> : null) : <span className="muted">none</span>}</div>
+          <div className="small">Fragment stats: {STAT_IDS.some((_, k) => vec[k]) ? STAT_DISPLAY.map((s) => STAT_IDS.indexOf(s)).map((k) => [STAT_IDS[k], k] as const).map(([s, k]) => vec[k] ? <span key={s} className={`chip ${vec[k] > 0 ? 'good' : 'bad'}`} style={{ marginRight: 4 }}>{vec[k] > 0 ? '+' : ''}{vec[k]} {statLabel(s)}</span> : null) : <span className="muted">none</span>}</div>
         </>
       )}
       <div className="row">
@@ -346,8 +346,8 @@ export function Priorities({ go }: { go: (v: string) => void }) {
   if (!b) return <div className="page"><div className="empty">Create a build in the Build Planner first.</div></div>;
   const upd = (s: StatId, p: Partial<StatGoal>) => save({ ...b, stats: { ...b.stats, [s]: { ...b.stats[s], ...p } } });
   const presets = S.presets.filter((p) => p.kind === 'priorities');
-  const groups = [1, 2, 3, 4, 5, 6].map((p) => ({ p, stats: STAT_IDS.filter((s) => b.stats[s].priority === p) })).filter((g) => g.stats.length);
-  const unrated = STAT_IDS.filter((s) => b.stats[s].priority == null);
+  const groups = [1, 2, 3, 4, 5, 6].map((p) => ({ p, stats: STAT_DISPLAY.filter((s) => b.stats[s].priority === p) })).filter((g) => g.stats.length);
+  const unrated = STAT_DISPLAY.filter((s) => b.stats[s].priority == null);
   return (
     <div className="page">
       <div className="page-head">
@@ -360,7 +360,7 @@ export function Priorities({ go }: { go: (v: string) => void }) {
           <table>
             <thead><tr><th>Stat</th><th>Priority</th><th style={{ minWidth: 200 }}>Target (0–200)</th><th>Hard min</th><th>Hard max</th><th>Value above target</th></tr></thead>
             <tbody>
-              {STAT_IDS.map((s) => {
+              {STAT_DISPLAY.map((s) => {
                 const g = b.stats[s];
                 return (
                   <tr key={s}>
@@ -393,7 +393,7 @@ export function Priorities({ go }: { go: (v: string) => void }) {
               {unrated.length > 0 && <li className="muted">Unrated — {unrated.map(statLabel).join(', ')}: shown in results, never traded for.</li>}
             </ol>
           ) : <span className="muted">Rank at least one stat.</span>}
-          {STAT_IDS.some((s) => b.stats[s].min || b.stats[s].max != null) && <span className="muted">Hard limits apply before any priority: {STAT_IDS.filter((s) => b.stats[s].min || b.stats[s].max != null).map((s) => `${statLabel(s)} ${b.stats[s].min ? `≥ ${b.stats[s].min}` : ''}${b.stats[s].max != null ? ` ≤ ${b.stats[s].max}` : ''}`).join(', ')}.</span>}
+          {STAT_IDS.some((s) => b.stats[s].min || b.stats[s].max != null) && <span className="muted">Hard limits apply before any priority: {STAT_DISPLAY.filter((s) => b.stats[s].min || b.stats[s].max != null).map((s) => `${statLabel(s)} ${b.stats[s].min ? `≥ ${b.stats[s].min}` : ''}${b.stats[s].max != null ? ` ≤ ${b.stats[s].max}` : ''}`).join(', ')}.</span>}
         </div>
       </div>
       <div className="row">

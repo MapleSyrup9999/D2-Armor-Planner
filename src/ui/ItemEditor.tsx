@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   ARCHETYPES, ARMOR_SETS, archetypeById, classLabel, EXOTICS, exoticByHash, MW_MAX, rules, setAvailable, slotLabel, statLabel,
+  STAT_DISPLAY,
 } from '../engine/gameData';
 import { autoBaseStats, defaultName, lowerTierGuess } from '../engine/factory';
 import { currentItemStats, legalTunings, potentialItemStats, tuningKey, validateItem } from '../engine/stats';
@@ -48,7 +49,7 @@ export function ItemEditor({ initial, onSave, onClose, knownPerks = [] }: { init
   const errors = allIssues.filter((i) => i.level === 'error');
   const setsHere = ARMOR_SETS.filter((s) => setAvailable(s.hash, it.classType, it.slot));
   const exoticsHere = EXOTICS.filter((e) => e.classType === it.classType);
-  const tertOptions = STAT_IDS.filter((s) => !arch || (s !== arch.primary && s !== arch.secondary));
+  const tertOptions = STAT_DISPLAY.filter((s) => !arch || (s !== arch.primary && s !== arch.secondary));
   const tunings = legalTunings(it);
   const cur = currentItemStats(it).total, pot = potentialItemStats(it).total;
   const tierRange = (rules.tiers.lowerTierTotals.ranges as Record<string, number[]>)[String(it.tier)];
@@ -127,7 +128,7 @@ export function ItemEditor({ initial, onSave, onClose, knownPerks = [] }: { init
               <select id="ed-tuned" value={it.tuneAnyStat ? '*' : it.tunedStat ?? ''} onChange={(e) => update({ tunedStat: (e.target.value && e.target.value !== '*' ? e.target.value : null) as StatId | null, tuneAnyStat: e.target.value === '*' })}>
                 <option value="">Unknown</option>
                 <option value="*">Any stat (flexible tuning)</option>
-                {STAT_IDS.map((s) => <option key={s} value={s}>{statLabel(s)}</option>)}
+                {STAT_DISPLAY.map((s) => <option key={s} value={s}>{statLabel(s)}</option>)}
               </select>
             </label>
           )}
@@ -157,7 +158,7 @@ export function ItemEditor({ initial, onSave, onClose, knownPerks = [] }: { init
             {manualBase && tierRange && <span className="small faint">Tier {it.tier} totals are reported as {tierRange[0]}–{tierRange[1]} (Not verified)</span>}
           </div>
           <div className="form-grid">
-            {STAT_IDS.map((s, k) => (
+            {STAT_DISPLAY.map((s) => [s, STAT_IDS.indexOf(s)] as const).map(([s, k]) => (
               <label key={s} className="field">{statLabel(s)}
                 <input id={`ed-base-${s}`} type="number" min={0} max={60} value={it.baseStats[k]} disabled={!manualBase}
                   onChange={(e) => { const v = [...it.baseStats]; v[k] = Math.max(0, Math.min(60, Math.trunc(Number(e.target.value) || 0))); setIt({ ...it, baseStats: v }); }} />
@@ -175,7 +176,7 @@ export function ItemEditor({ initial, onSave, onClose, knownPerks = [] }: { init
               const v = e.target.value; update({ equippedStatMod: v ? { size: v.split(':')[0] as 'major' | 'minor', stat: v.split(':')[1] as StatId } : null });
             }}>
               <option value="">None</option>
-              {STAT_IDS.flatMap((s) => [<option key={`M${s}`} value={`major:${s}`}>+10 {statLabel(s)} (3 energy)</option>, <option key={`m${s}`} value={`minor:${s}`}>+5 {statLabel(s)} (1 energy)</option>])}
+              {STAT_DISPLAY.flatMap((s) => [<option key={`M${s}`} value={`major:${s}`}>+10 {statLabel(s)} (3 energy)</option>, <option key={`m${s}`} value={`minor:${s}`}>+5 {statLabel(s)} (1 energy)</option>])}
             </select>
           </label>
           <label className="field">Equipped tuning

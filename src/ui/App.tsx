@@ -12,7 +12,7 @@ import { Farming, Results } from './Results';
 import { useRun } from './runContext';
 import { SetsDb } from './Sets';
 import { SettingsPage } from './Settings';
-import { StatBars } from './common';
+import { BarLegend, StatBars } from './common';
 
 const VIEWS = [
   { id: 'dashboard', label: 'Dashboard' },
@@ -140,7 +140,8 @@ function Dashboard({ go }: { go: (v: string) => void }) {
           <div className="panel-head"><h3>{b ? b.name : 'Active build'}</h3>{last && <span className="chip">{MODE_LABELS[last.mode]}</span>}</div>
           {sol && b ? (
             <>
-              <StatBars current={sol.totalsCurrentMw.map((x) => Math.max(0, Math.min(200, x)))} potential={sol.totals.map((x) => Math.max(0, Math.min(200, x)))} scale={200} targets={STAT_IDS.map((s) => b.stats[s].target)} compact />
+              <StatBars current={sol.totalsCurrentMw.map((x) => Math.max(0, Math.min(200, x)))} potential={sol.totals.map((x) => Math.max(0, Math.min(200, x)))} scale={200} targets={STAT_IDS.map((s) => (b.stats[s].priority != null ? b.stats[s].target : null))} compact />
+              <BarLegend target />
               <span className="small muted">{sol.satisfiesAll ? 'All targets met' : 'Best trade-off for your priorities'} · {sol.newPieceCount} new drop{sol.newPieceCount === 1 ? '' : 's'} · {STAT_IDS.filter((s) => b.stats[s].priority === 1).map(statLabel).join(', ') || 'no P1'} first</span>
               <button className="btn small" style={{ alignSelf: 'start' }} onClick={() => go('results')}>Open results</button>
             </>
