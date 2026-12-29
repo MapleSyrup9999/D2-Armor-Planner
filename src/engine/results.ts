@@ -84,7 +84,7 @@ export function toSolution(raw: RawSolution, plan: StagePlan, build: Build, ctx:
   const score = scoreTotals(ctx, totals);
   const sol: Solution = {
     rank, pieces, fragments: fragCand.fragments ?? [], fragmentStats, totals, totalsCurrentMw, statLines, activeSetBonuses,
-    newPieceCount: raw.newPieces, objective: raw.objective, satisfiesAll: score.violation === 0 && score.unsat === 0,
+    newPieceCount: raw.newPieces, farmCost: raw.cost, objective: raw.objective, satisfiesAll: score.violation === 0 && score.unsat === 0,
     feasible: score.violation === 0, modEnergyUsed: mods.reduce((a, m) => a + modCost(m), 0), explanation: [],
     validation: { ok: true, problems: [] },
   };

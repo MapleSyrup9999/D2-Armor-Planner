@@ -122,7 +122,7 @@ export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMod
     }
 
     // ---------- hypothetical new drops ----------
-    const wantNew = useNew && !pinnedId && (!isExoticSlot || mode === 'perfect' || exotic?.allowHypothetical);
+    const wantNew = useNew && !pinnedId && (!isExoticSlot || mode === 'perfect' || exotic?.allowHypothetical || exotic?.exoticFirst);
     if (wantNew) {
       {
         const rarity: Rarity = isExoticSlot ? 'exotic' : 'legendary';

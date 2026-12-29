@@ -74,6 +74,15 @@ export function optimize(build: Build, items: ArmorItem[], mode: OptimizerMode, 
   if (main.sr && !main.sr.complete) messages.push('The search reached its time limit. Results are the best found so far and are not proven optimal; try locking pieces or narrowing sets.');
 
   const ft = best && mode !== 'owned' ? farmTargets(best, build, main.ctx, items) : [];
+  const exFirst = build.exotic.kind === 'exotic' && build.exotic.exoticFirst ? exoticByHash.get(build.exotic.exoticHash) : undefined;
+  if (exFirst && best && (mode === 'minFarm' || mode === 'priorityFirst')) {
+    ft.sort((a, b) => Number(b.rarity === 'exotic') - Number(a.rarity === 'exotic'));
+    const newEx = best.pieces.some((p) => p.rarity === 'exotic' && p.kind !== 'owned');
+    const legs = best.pieces.filter((p) => p.rarity === 'legendary' && p.kind !== 'owned').length;
+    messages.push(newEx
+      ? `Exotic first: farm a new ${exFirst.name} roll first (Exotics can be focused).${legs ? ` ${legs} Legendary drop${legs === 1 ? ' is' : 's are'} still needed after that.` : ' No Legendary drops are needed after that.'}`
+      : `Exotic first: a new ${exFirst.name} roll wouldn't save any Legendary drops here, so this plan keeps your copy.`);
+  }
   return {
     mode, buildId: build.id, solutions: main.sols, farmTargets: ft, baseline, messages, infeasibleReasons,
     stats: {

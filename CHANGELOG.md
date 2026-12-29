@@ -1,3 +1,7 @@
+# D2 Armor Planner v1.0.9
+
+- New Exotic option "Farm a new Exotic roll first" for Minimum Farming and Priority-First. Exotics can be focused, so a new roll counts as easier than a Legendary drop: the search uses a new Exotic roll whenever it saves a Legendary drop, and picks it over a Legendary when either would do. Results say whether the new roll is worth it, and Farming Targets lists the Exotic first. Turning it on also turns on "Also plan around a better future roll".
+
 # D2 Armor Planner v1.0.8
 
 - Stats are listed in the in-game order everywhere (Health, Melee, Grenade, Super, Class, Weapons): stat bars, Stat Priorities, results and armor tables, the item editor, Inventory filters, Saved Builds and the Build check. Saved armor and builds are unchanged.

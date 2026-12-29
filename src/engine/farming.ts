@@ -49,7 +49,7 @@ export function farmTargets(sol: Solution, build: Build, ctx: ObjCtx, items: Arm
         const v = breakdown(b0, mw, tu, null).total;
         const tot = base.map((x, k) => x + v[k]);
         const ms = solveMods(ctx, tot, p3, p1);
-        const obj = assemble(ctx, ms.part, sol.newPieceCount, pref);
+        const obj = assemble(ctx, ms.part, sol.farmCost ?? sol.newPieceCount, pref);
         const final = tot.map((x, k) => x + ms.units[k] * MINOR.value);
         const eq = lexCompare(obj.slice(0, L), bestOutcome) <= 0;
         const close = !eq && ms.part.violation === 0 && ms.part.unsat <= (sol.satisfiesAll ? 0 : 1) &&

@@ -89,6 +89,8 @@ export type ExoticChoice =
       excludedItemIds?: string[];
       /** Allow planning around a better future roll of this Exotic. */
       allowHypothetical?: boolean;
+      /** Farming modes: a new Exotic roll (easy to focus) costs less than a new Legendary drop. Implies allowHypothetical. */
+      exoticFirst?: boolean;
       /** Exotic class items: only copies with these perks qualify (a new roll must have them too). */
       requiredPerks?: string[];
     };
@@ -236,6 +238,8 @@ export interface Solution {
   statLines: StatLine[];
   activeSetBonuses: { setHash: number; pieces: number; twoPiece: boolean; fourPiece: boolean }[];
   newPieceCount: number;
+  /** Farming cost used by the objective: new pieces, with a new Exotic counted as cheaper when Exotic-first is on. */
+  farmCost?: number;
   objective: number[];
   satisfiesAll: boolean;
   feasible: boolean;

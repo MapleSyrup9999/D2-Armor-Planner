@@ -13,6 +13,19 @@ export interface RawSolution {
   P3: number;
   P1: number;
   newPieces: number;
+  /** Farming cost (see farmCostOf). */
+  cost: number;
+}
+
+/**
+ * Farming cost of one candidate. Normally every new piece costs 1. With Exotic-first, a new
+ * Legendary costs 2 and a new Exotic 1: with only one Exotic slot this ranks builds by fewest
+ * new Legendaries first, then by whether a new Exotic roll is needed.
+ */
+export function farmCostOf(c: Pick<Candidate, 'isNew' | 'rarity'>, build: Build): number {
+  if (!c.isNew) return 0;
+  const exFirst = build.exotic.kind === 'exotic' && !!build.exotic.exoticFirst;
+  return exFirst ? (c.rarity === 'exotic' ? 1 : 2) : 1;
 }
 
 export interface SearchOptions {
@@ -69,7 +82,8 @@ export function search(plan: StagePlan, build: Build, ctx: ObjCtx, mode: Optimiz
   const choice: Candidate[] = new Array(n);
   const totals = [0, 0, 0, 0, 0, 0];
   const setCounts = req.map(() => 0);
-  let P3 = 0, P1 = 0, newPieces = 0, pref = 0;
+  let P3 = 0, P1 = 0, newPieces = 0, cost = 0, pref = 0;
+  const costs = stages.map((s) => s.candidates.map((c) => farmCostOf(c, build)));
   const maxNew = mode === 'owned' ? 0 : opts.maxNewPieces;
 
   const worst = () => (best.length >= opts.topK ? best[best.length - 1].objective : null);
@@ -107,10 +121,10 @@ export function search(plan: StagePlan, build: Build, ctx: ObjCtx, mode: Optimiz
       for (let j = 0; j < req.length; j++) if (setCounts[j] < req[j].pieces) return;
       leaves++;
       const ms = solveMods(ctx, totals, build.allowStatMods ? P3 : 0, build.allowStatMods ? P1 : 0);
-      const objective = assemble(ctx, ms.part, newPieces, pref);
+      const objective = assemble(ctx, ms.part, cost, pref);
       const w = worst();
       if (w && lexCompare(objective, w) >= 0) return;
-      offer({ choice: choice.slice(), objective, units: ms.units, P3, P1, newPieces });
+      offer({ choice: choice.slice(), objective, units: ms.units, P3, P1, newPieces, cost });
       return;
     }
     // set feasibility
@@ -128,7 +142,7 @@ export function search(plan: StagePlan, build: Build, ctx: ObjCtx, mode: Optimiz
       const bound = relaxedBound(ctx, {
         totals, capMask: capS[i], lowPerStat: lowS[i],
         modSlots3: build.allowStatMods ? P3 + m3S[i] : 0, modSlots1: build.allowStatMods ? P1 + m1S[i] : 0,
-        newPiecesLB: newPieces, preferredUB: pref + prefS[i],
+        newPiecesLB: cost, preferredUB: pref + prefS[i],
       });
       if (lexCompare(bound, w) >= 0) return;
     }
@@ -142,9 +156,10 @@ export function search(plan: StagePlan, build: Build, ctx: ObjCtx, mode: Optimiz
       const sj = c.setKey ? reqIdx.get(c.setKey) : undefined;
       if (sj != null) setCounts[sj]++;
       if (c.modClass === 3) P3++; else if (c.modClass === 1) P1++;
-      newPieces += c.isNew; pref += c.preferred;
+      const cc = costs[i][ci];
+      newPieces += c.isNew; cost += cc; pref += c.preferred;
       rec(i + 1);
-      newPieces -= c.isNew; pref -= c.preferred;
+      newPieces -= c.isNew; cost -= cc; pref -= c.preferred;
       if (c.modClass === 3) P3--; else if (c.modClass === 1) P1--;
       if (sj != null) setCounts[sj]--;
       for (let k = 0; k < 6; k++) totals[k] -= c.stats[k];

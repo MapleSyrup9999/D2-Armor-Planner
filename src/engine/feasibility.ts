@@ -142,7 +142,7 @@ export function checkBuild(build: Build, items: ArmorItem[], bounds: Bounds): Bu
         : perks.length && !copies.some((c) => perks.every((p) => (c.exoticPerks ?? []).includes(p))) ? `None of your ${copies.length} cop${copies.length === 1 ? 'y has' : 'ies have'} ${perks.join(' + ')}.`
         : copies.every((c) => c.status !== 'owned') ? `Your only ${exDef.name} is a wishlist roll, which Owned Armor ignores.`
         : `Every copy of ${exDef.name} you own is excluded.`;
-      const farmOk = !!exotic.allowHypothetical || usable('any').length > 0;
+      const farmOk = !!exotic.allowHypothetical || !!exotic.exoticFirst || usable('any').length > 0;
       checks.push({
         level: 'impossible', modes: farmOk ? ['owned'] : ['owned', 'minFarm', 'priorityFirst'],
         title: `No usable ${exDef.name}`,

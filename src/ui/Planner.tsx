@@ -117,7 +117,9 @@ export function Planner({ go }: { go: (v: string) => void }) {
                   </div>
                 );
               })()}
-              <label className="check"><input id="bp-exhypo" type="checkbox" checked={!!b.exotic.allowHypothetical} onChange={(e) => set({ exotic: { ...(b.exotic as Extract<Build['exotic'], { kind: 'exotic' }>), allowHypothetical: e.target.checked } })} /> Also plan around a better future roll (farming modes)</label>
+              <label className="check"><input id="bp-exhypo" type="checkbox" checked={!!b.exotic.allowHypothetical || !!b.exotic.exoticFirst} onChange={(e) => set({ exotic: { ...(b.exotic as Extract<Build['exotic'], { kind: 'exotic' }>), allowHypothetical: e.target.checked, exoticFirst: e.target.checked ? (b.exotic as Extract<Build['exotic'], { kind: 'exotic' }>).exoticFirst : false } })} /> Also plan around a better future roll (farming modes)</label>
+              <label className="check" title="Exotics can be focused, so a new roll is easier to get than a specific Legendary drop."><input id="bp-exfirst" type="checkbox" checked={!!b.exotic.exoticFirst} onChange={(e) => set({ exotic: { ...(b.exotic as Extract<Build['exotic'], { kind: 'exotic' }>), exoticFirst: e.target.checked, allowHypothetical: e.target.checked ? true : (b.exotic as Extract<Build['exotic'], { kind: 'exotic' }>).allowHypothetical } })} /> Farm a new Exotic roll first (Minimum Farming and Priority-First)</label>
+              {b.exotic.exoticFirst && <span className="small faint">A new {exDef.name} roll counts as easier than a Legendary drop: the search uses a new Exotic roll whenever it saves a Legendary drop, and picks it over a Legendary when either would do. Farming Targets lists the Exotic first.</span>}
             </>
           )}
         </section>

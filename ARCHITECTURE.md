@@ -43,6 +43,7 @@ tests/engine.test.ts      22 engine tests
 tests/dim-import.test.ts  8 DIM import tests (CSV generated with DIM's own PapaParse settings)
 tests/set-values.test.ts  3 tests: every set bonus has Compendium values and an Aegis tier
 tests/feasibility.test.ts 8 tests: build check limits, conflicts, and agreement with the optimizer
+tests/exotic-first.test.ts 3 tests: "Farm a new Exotic roll first" prefers a new Exotic over Legendary drops
 ```
 
 Game rules and data never live in code. Destiny changes → edit `game-rules.json` or refresh the snapshot and run `npm run data`.
