@@ -106,6 +106,32 @@ const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1
 const clamp = (x: number) => Math.max(0, Math.min(STAT_MAX, x));
 const modesOf = (keys: PlanKey[]) => keys.flatMap((k) => PLAN_MODES[k]);
 
+/** Stat points your targets ask for, and the most those stats can hold together. */
+export interface StatBudget {
+  /** Stats with a target (ranked) or a hard min, in-game order. */
+  stats: StatId[];
+  /** Points asked for: each stat's target (ranked) or hard min, whichever is higher, capped at 200. */
+  allocated: number;
+  /** Most points those stats can hold together: your armor only / with new drops (null if no build exists). */
+  owned: number | null;
+  drops: number | null;
+}
+
+export function statBudget(build: Build, bounds: Bounds): StatBudget {
+  const stats = STAT_DISPLAY.filter((s) => build.stats[s].priority != null || (build.stats[s].min ?? 0) > 0);
+  const ks = stats.map((s) => STAT_IDS.indexOf(s));
+  const allocated = stats.reduce((a, s) => {
+    const g = build.stats[s];
+    return a + clamp(Math.max(g.priority != null ? g.target : 0, g.min ?? 0));
+  }, 0);
+  const cap = (p: PlanBounds) => {
+    if (!p.ok || !ks.length) return null;
+    // a stat can't count past 200, so cap each stat's share too
+    return Math.min(groupBudget(p, ks), ks.reduce((a, k) => a + Math.min(STAT_MAX, statCeiling(p, k) ?? 0), 0));
+  };
+  return { stats, allocated, owned: cap(bounds.owned), drops: cap(bounds.farm) };
+}
+
 export interface StatRow { stat: StatId; target: number | null; min: number | null; max: number | null; owned: number | null; drops: number | null }
 
 export interface BuildReport { checks: BuildCheck[]; rows: StatRow[] }

@@ -76,6 +76,16 @@ ipcMain.handle('desktop:saveAs', async (_e, suggested, text) => {
   await fs.writeFile(r.filePath, text, 'utf8');
   return 'saved';
 });
+ipcMain.handle('desktop:saveAsBytes', async (_e, suggested, bytes) => {
+  const ext = path.extname(suggested).slice(1) || 'bin';
+  const r = await dialog.showSaveDialog(win, {
+    defaultPath: path.join(app.getPath('documents'), suggested),
+    filters: [{ name: ext === 'xlsx' ? 'Excel workbook' : ext.toUpperCase(), extensions: [ext] }],
+  });
+  if (r.canceled || !r.filePath) return 'cancelled';
+  await fs.writeFile(r.filePath, Buffer.from(bytes));
+  return 'saved';
+});
 ipcMain.handle('desktop:showInFolder', async (_e, p) => { shell.showItemInFolder(p); });
 ipcMain.handle('desktop:version', () => app.getVersion());
 

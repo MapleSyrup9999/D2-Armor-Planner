@@ -1,3 +1,12 @@
+# D2 Armor Planner v1.0.11
+
+- Export a spreadsheet of your Legendary armor (Exotics are left out): "Export spreadsheet" on Armor Inventory (also in Settings) saves an Excel workbook with a tab for every class.
+  - Titan, Hunter and Warlock grid tabs: a table for each slot with the 12 archetypes (primary / secondary) down the side and the tertiary stat across the top. Green = you own that roll (a number = how many copies), pink = on your wishlist, white = missing, dark grey = can't roll. Each table says how many of the 48 rolls you own.
+  - Titan, Hunter and Warlock list tabs, grouped by armor set, then primary, secondary and tertiary stat (in-game order), with base stats, masterwork, totals, owned/wishlist and notes. Frozen, filterable header.
+  - "Sets summary": pieces per set and slot, and the rolls you have.
+  - "Armor sets": every Armor 3.0 set with its source, classes, and the 2- and 4-piece bonuses: name, official effect, the exact values (Destiny Data Compendium) and Aegis's tier.
+- Stat Priorities has a Stat points counter: how many points your targets ask for, how many the ranked stats can hold together (with new drops and with your armor), and how many are left or how far over you are.
+
 # D2 Armor Planner v1.0.10
 
 - "Farm a new Exotic roll first" now finds the plan with the fewest Legendary drops and only adds a new Exotic roll when it saves at least one, since Exotics can be focused: a new Exotic alone beats 1 Legendary, Exotic + 1 Legendary beats 2 Legendaries, and 1 Legendary alone beats Exotic + 1 Legendary. The Exotic roll and the Legendaries are chosen together, so the roll is the one that saves the most Legendary farming. Priority-First applies the same rule among builds with the best stats.

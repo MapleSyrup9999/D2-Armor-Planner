@@ -9,6 +9,8 @@ import { BarLegend, ItemCard } from './common';
 import { ItemEditor } from './ItemEditor';
 import { DimImport } from './DimImport';
 import { useToast } from './common';
+import { armorWorkbook } from '../store/armorExport';
+import { saveFile } from '../store/io';
 
 type Filter = { q: string; slot: string; set: string; arch: string; tert: string; tuned: string; tier: string; rarity: string; flag: string; sort: string };
 const EMPTY: Filter = { q: '', slot: '', set: '', arch: '', tert: '', tuned: '', tier: '', rarity: '', flag: '', sort: 'slot' };
@@ -67,6 +69,7 @@ export function Inventory() {
           <span className="muted small">{needMw ? `${needMw} owned piece${needMw === 1 ? '' : 's'} not fully masterworked — faded bars show what masterworking adds.` : 'All owned pieces are fully masterworked.'}</span>
         </div>
         <div className="row">
+          <button className="btn" disabled={!S.items.length} title="Excel workbook of your Legendary armor: for each class a roll grid (archetype × tertiary per slot) and a list grouped by set, then primary, secondary and tertiary stat; plus a per-set summary and every armor set's 2- and 4-piece bonuses" onClick={async () => toast(await saveFile(`d2-armor-by-set-${new Date().toLocaleDateString('en-CA')}.xlsx`, armorWorkbook(S.items)))}>Export spreadsheet</button>
           <button className="btn" onClick={() => setImporting(true)}>Import from DIM</button>
           <button className="btn primary" onClick={() => setEditing(newItem({ classType: cls, slot: 'helmet' }))}>Add armor</button>
         </div>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ARMOR_SETS, EXOTICS } from '../src/engine/gameData';
 import { newBuild, newItem } from '../src/engine/factory';
 import { tier5Base } from '../src/engine/stats';
-import { checkBuild, checksFor, computeBounds, statCeiling } from '../src/engine/feasibility';
+import { checkBuild, checksFor, computeBounds, statBudget, statCeiling } from '../src/engine/feasibility';
 import { optimize } from '../src/engine/optimize';
 import { ArmorItem, Build, ClassId, SlotId, SLOT_IDS, StatId, STAT_IDS } from '../src/engine/types';
 
@@ -26,6 +26,16 @@ describe('build check', () => {
     const b = newBuild(cls);
     const bounds = computeBounds(b, inv());
     expect(statCeiling(bounds.farm, 0)).toBe(225);
+  });
+
+  it('stat points counter: Weapons 200 + Grenade 200 is 50 over with new drops', () => {
+    const b = newBuild(cls);
+    goal(b, W, { priority: 1, target: 200 }); goal(b, G, { priority: 2, target: 200 });
+    const bud = statBudget(b, computeBounds(b, inv()));
+    expect(bud.stats).toEqual(['grenade', 'weapons']);
+    expect(bud.allocated).toBe(400);
+    expect(bud.drops).toBe(350); // 5 x (30 + 25 + 5 tuning + 10 mod)
+    expect(bud.owned).toBeLessThanOrEqual(350);
   });
 
   it('min above max is impossible everywhere', () => {

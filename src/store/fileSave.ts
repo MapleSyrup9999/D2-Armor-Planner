@@ -12,6 +12,8 @@ export interface DesktopBridge {
   chooseSavePath(suggestedName: string): Promise<string | null>;
   chooseOpenPath(): Promise<string | null>;
   saveAs(suggestedName: string, text: string): Promise<'saved' | 'cancelled'>;
+  /** Binary files (e.g. .xlsx). Older desktop builds don't have it. */
+  saveAsBytes?(suggestedName: string, bytes: Uint8Array): Promise<'saved' | 'cancelled'>;
   showInFolder(path: string): Promise<void>;
   version(): Promise<string>;
   // automatic updates (older builds may not have these)

@@ -42,7 +42,8 @@ src/
 tests/engine.test.ts      22 engine tests
 tests/dim-import.test.ts  8 DIM import tests (CSV generated with DIM's own PapaParse settings)
 tests/set-values.test.ts  3 tests: every set bonus has Compendium values and an Aegis tier
-tests/feasibility.test.ts 8 tests: build check limits, conflicts, and agreement with the optimizer
+tests/feasibility.test.ts 9 tests (incl. the stat points counter): build check limits, conflicts, and agreement with the optimizer
+tests/armor-export.test.ts 3 tests: spreadsheet grid (archetype × tertiary, Exotics ignored), list order (set → primary → secondary → tertiary), class tabs and the armor sets tab
 tests/exotic-first.test.ts 5 tests: Exotic first (fewest Legendary drops; Exotic + 1 Legendary beats 2 Legendaries; 1 Legendary beats Exotic + 1)
 ```
 

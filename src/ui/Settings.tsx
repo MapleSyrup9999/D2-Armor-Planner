@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { DATA_VERSIONS, EXOTICS, FRAGMENTS, rules, SET_META } from '../engine/gameData';
 import { csvToItems, itemsToCsv, makeBackup, mergeItems, parseBackup, saveFile } from '../store/io';
+import { armorWorkbook } from '../store/armorExport';
 import { useStore } from '../store/store';
 import { ConfirmButton, useToast } from './common';
 import { DimImport } from './DimImport';
@@ -90,6 +91,7 @@ export function SettingsPage() {
           <div className="row">
             <button className="btn primary" onClick={async () => toast(await saveFile(`d2-armor-backup-${new Date().toISOString().slice(0, 10)}.json`, backupText()))}>Save backup (JSON)</button>
             <button className="btn" onClick={async () => toast(await saveFile('d2-armor-inventory.csv', itemsToCsv(S.items)))}>Export inventory (CSV)</button>
+            <button className="btn" disabled={!S.items.length} onClick={async () => toast(await saveFile(`d2-armor-by-set-${new Date().toLocaleDateString('en-CA')}.xlsx`, armorWorkbook(S.items)))}>Export spreadsheet by set (Excel)</button>
             <button className="btn" onClick={() => setText(backupText())}>Show backup text</button>
           </div>
           <div className="row">

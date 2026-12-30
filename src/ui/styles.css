@@ -230,3 +230,11 @@ ul.plain { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column
 .checks li.warning { border-left-color: var(--warn); }
 td.n.over { color: var(--warn); }
 td.n.bad { color: var(--bad); font-weight: 600; }
+
+/* ---------- stat points counter ---------- */
+.budget { position: relative; height: 14px; background: var(--line-soft); border-radius: 2px; overflow: hidden; }
+.budget .used { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+.budget .over { position: absolute; top: 0; bottom: 0; background: var(--bad); }
+.budget .mark { position: absolute; top: 0; bottom: 0; width: 2px; }
+.budget .mark.drops { background: var(--fg); }
+.budget .mark.owned { background: var(--warn); }

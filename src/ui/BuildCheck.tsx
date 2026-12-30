@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { displayRank, statLabel } from '../engine/gameData';
-import { ALL_MODES, BuildCheck, BuildReport, cachedBounds, checkBuild, checksFor } from '../engine/feasibility';
+import { ALL_MODES, BuildCheck, BuildReport, cachedBounds, checkBuild, checksFor, statBudget } from '../engine/feasibility';
 import { MODE_LABELS } from '../engine/optimize';
 import { Build, OptimizerMode } from '../engine/types';
 import { useStore } from '../store/store';
@@ -83,4 +83,40 @@ export function modeStatus(r: BuildReport | null, m: OptimizerMode): { level: 'i
   if (c.some((x) => x.level === 'impossible')) return { level: 'impossible', text: "Can't succeed — see Build check" };
   if (c.some((x) => x.level === 'warning')) return { level: 'warning', text: 'Some targets out of reach' };
   return { level: null, text: '' };
+}
+
+/** Counter: how many stat points your targets use, and how many are left before you over-allocate. */
+export function StatBudgetPanel({ build }: { build: Build }) {
+  const S = useStore();
+  const bud = useMemo(() => { try { return statBudget(build, cachedBounds(build, S.items)); } catch { return null; } }, [build, S.items]);
+  if (!bud) return null;
+  if (!bud.stats.length) return <div className="notice small">Rank a stat or give it a hard min, and this shows how many stat points are left to hand out.</div>;
+  const left = (cap: number | null) => (cap == null ? null : cap - bud.allocated);
+  const dl = left(bud.drops), ol = left(bud.owned);
+  const scale = Math.max(bud.allocated, bud.drops ?? 0, 1);
+  const pct = (x: number) => `${Math.min(100, (x / scale) * 100)}%`;
+  const fmt = (n: number | null) => (n == null ? '—' : n >= 0 ? `${n} left` : `${-n} over`);
+  return (
+    <section className="panel" aria-label="Stat points">
+      <div className="panel-head">
+        <h3>Stat points</h3>
+        <div className="row" style={{ gap: 6 }}>
+          <span className={`chip ${dl == null ? '' : dl >= 0 ? 'good' : 'bad'}`} title="With new Tier 5 drops (what the farming searches can reach)">With new drops: <b className="num">{fmt(dl)}</b></span>
+          <span className={`chip ${ol == null ? '' : ol >= 0 ? 'good' : 'warn'}`} title="Using only armor you own">Your armor: <b className="num">{fmt(ol)}</b></span>
+        </div>
+      </div>
+      <div className="budget" role="img" aria-label={`Targets use ${bud.allocated} points; at most ${bud.drops ?? '?'} with new drops and ${bud.owned ?? '?'} with your armor`}>
+        <span className="used" style={{ width: pct(Math.min(bud.allocated, bud.drops ?? bud.allocated)) }} />
+        {dl != null && dl < 0 && <span className="over" style={{ left: pct(bud.drops!), width: pct(-dl) }} />}
+        {bud.owned != null && <span className="mark owned" style={{ left: `calc(${pct(bud.owned)} - 1px)` }} title={`Your armor: ${bud.owned}`} />}
+        {bud.drops != null && <span className="mark drops" style={{ left: `calc(${pct(bud.drops)} - 1px)` }} title={`With new drops: ${bud.drops}`} />}
+      </div>
+      <span className="small muted">
+        Your targets ask for <b className="num">{bud.allocated}</b> points across {bud.stats.map(statLabel).join(', ')}.
+        Together those stats can hold at most <b className="num">{bud.drops ?? '—'}</b> with new drops and <b className="num">{bud.owned ?? '—'}</b> with the armor you own
+        {dl != null && dl < 0 ? <>, so you're <b style={{ color: 'var(--bad)' }}>{-dl} over</b>: lower some targets or unrank a stat.</> : dl != null ? <>, so you have <b style={{ color: 'var(--good)' }}>{dl}</b> left to hand out.</> : '.'}
+      </span>
+      <span className="small faint">Counts each ranked stat's target (or hard min, if higher), up to 200 each. The limit is how many points armor can put into those stats at the same time, including masterwork, tuning and a +10 mod per piece; fragments count too. Set requirements can lower it further.</span>
+    </section>
+  );
 }

@@ -8,7 +8,7 @@ import { Build, Element, ELEMENTS, OptimizerMode, SetRequirement, SLOT_IDS, Stat
 import { useStore } from '../store/store';
 import { priorityLabel, Seg } from './common';
 import { useRun } from './runContext';
-import { BuildCheckPanel, modeStatus, useBuildReport } from './BuildCheck';
+import { BuildCheckPanel, modeStatus, StatBudgetPanel, useBuildReport } from './BuildCheck';
 
 export function useActiveBuild(): [Build | null, (b: Build) => void] {
   const S = useStore();
@@ -357,6 +357,7 @@ export function Priorities({ go }: { go: (v: string) => void }) {
           <span className="muted small">Priority decides what the optimizer protects first; targets decide when a stat is “done”. Ties share a rank.</span></div>
         <BuildPicker />
       </div>
+      <StatBudgetPanel build={b} />
       <div className="panel">
         <div className="scroll-x">
           <table>

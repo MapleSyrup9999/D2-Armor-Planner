@@ -19,15 +19,22 @@ export interface Backup {
 
 type ClaudeWin = { claude?: { use?: (n: string) => Promise<{ save: (r: { filename: string; data: string }) => Promise<{ status: string }> } | null> } };
 
-/** Save a text file. Returns a status line for the UI. */
-export async function saveFile(filename: string, data: string): Promise<string> {
+const MIME: Record<string, string> = { csv: 'text/csv', json: 'application/json', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+
+/** Save a text or binary file. Returns a status line for the UI. */
+export async function saveFile(filename: string, data: string | Uint8Array): Promise<string> {
   const d = desktop();
-  if (d) {
+  if (d && typeof data !== 'string') {
+    if (d.saveAsBytes) {
+      try { return (await d.saveAsBytes(filename, data)) === 'saved' ? `Saved ${filename}.` : 'Save cancelled.'; }
+      catch (e) { return `Could not save the file: ${(e as Error).message}`; }
+    }
+  } else if (d && typeof data === 'string') {
     try { return (await d.saveAs(filename, data)) === 'saved' ? `Saved ${filename}.` : 'Save cancelled.'; }
     catch (e) { return `Could not save the file: ${(e as Error).message}`; }
   }
   const w = window as unknown as ClaudeWin;
-  if (w.claude?.use) {
+  if (w.claude?.use && typeof data === 'string') {
     try {
       const dl = await w.claude.use('downloads');
       if (dl) {
@@ -41,7 +48,7 @@ export async function saveFile(filename: string, data: string): Promise<string> 
     }
   }
   try {
-    const url = URL.createObjectURL(new Blob([data], { type: filename.endsWith('.csv') ? 'text/csv' : 'application/json' }));
+    const url = URL.createObjectURL(new Blob([data as BlobPart], { type: MIME[filename.split('.').pop() ?? ''] ?? 'application/octet-stream' }));
     const a = document.createElement('a');
     a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);

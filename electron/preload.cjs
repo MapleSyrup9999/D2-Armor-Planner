@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld('desktop', {
   chooseSavePath: (name) => ipcRenderer.invoke('desktop:chooseSavePath', name),
   chooseOpenPath: () => ipcRenderer.invoke('desktop:chooseOpenPath'),
   saveAs: (name, text) => ipcRenderer.invoke('desktop:saveAs', name, text),
+  saveAsBytes: (name, bytes) => ipcRenderer.invoke('desktop:saveAsBytes', name, bytes),
   showInFolder: (p) => ipcRenderer.invoke('desktop:showInFolder', p),
   version: () => ipcRenderer.invoke('desktop:version'),
   updateState: () => ipcRenderer.invoke('desktop:updateState'),
