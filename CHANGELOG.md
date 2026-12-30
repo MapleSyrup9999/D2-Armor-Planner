@@ -1,3 +1,9 @@
+# D2 Armor Planner v1.0.13
+
+- New Search panel on the side of Build Planner, Stat Priorities, Optimization Results and Farming Targets. It stays in view while you scroll and holds the four searches, each with Run / Re-run, when it last ran and how it turned out, plus progress and Cancel. Click a search's name to open its result.
+- On Optimization Results the panel also holds what used to sit at the bottom of the page: Re-run, alternatives (#1, #2…), Save result to build, Farming targets and the search stats. The mode tabs at the top are gone; the panel replaces them.
+- On narrower windows the panel moves above the page instead of beside it.
+
 # D2 Armor Planner v1.0.12
 
 - New "Easier set to farm" option in the Build Planner's Armor set bonuses panel. Pick the set that's easiest for you to get (for example one of the two sets in a 2 + 2 build): when new drops are needed, Minimum Farming and Priority-First use the fewest drops from other sets first and plan the rest from the easier set. In a 2 + 2 build this decides which set your new drops come from and which set you keep owned pieces for. It also works for flexible builds and with "Farm a new Exotic roll first" (the Exotic still comes first). Results say how the drops split, and Farming Targets lists the easier set's drops first.

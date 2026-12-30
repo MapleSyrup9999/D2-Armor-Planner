@@ -6,11 +6,10 @@ import { tier5Base } from '../engine/stats';
 import { Build, FarmTarget, OptimizeResult, OptimizerMode, Solution, SolutionPiece, STAT_IDS } from '../engine/types';
 import { useStore } from '../store/store';
 import { archLabel, BarLegend, priorityLabel, StatBars, tuningText, useToast } from './common';
-import { BuildPicker, RunPanel, useActiveBuild } from './Planner';
+import { BuildPicker, useActiveBuild } from './Planner';
+import { WithRail } from './SearchRail';
 import { useRun } from './runContext';
 import { BuildCheckPanel } from './BuildCheck';
-
-const MODES: OptimizerMode[] = ['owned', 'minFarm', 'priorityFirst', 'perfect'];
 
 function useResultFor(b: Build | null, mode?: OptimizerMode): OptimizeResult | null {
   const S = useStore();
@@ -23,10 +22,12 @@ export function Results({ go }: { go: (v: string) => void }) {
   const [b] = useActiveBuild();
   const run = useRun();
   const last = useResultFor(b);
-  const [mode, setMode] = useState<OptimizerMode | null>(null);
-  const shownMode = mode ?? last?.mode ?? 'owned';
+  const shownMode = run.view ?? last?.mode ?? 'owned';
   const res = useResultFor(b, shownMode);
-  const [rank, setRank] = useState(0);
+  const [rankState, setRankState] = useState<{ key: string; rank: number }>({ key: '', rank: 0 });
+  const resKey = res ? `${res.buildId}:${res.mode}:${res.createdAt}` : '';
+  const rank = rankState.key === resKey ? rankState.rank : 0;
+  const setRank = (r: number) => setRankState({ key: resKey, rank: r });
   const { toast, node: toastNode } = useToast();
   if (!b) return <div className="page"><div className="empty">Create a build in the Build Planner first.</div></div>;
   const sol = res?.solutions[Math.min(rank, (res?.solutions.length ?? 1) - 1)];
@@ -38,51 +39,52 @@ export function Results({ go }: { go: (v: string) => void }) {
     toast(`Saved to "${b.name}". Find it under Saved Builds.`);
   };
 
+  const actions = res && (
+    <section className="panel rail-card" aria-label="This result">
+      <div className="stack" style={{ gap: 2 }}>
+        <h3>This result</h3>
+        <span className="small muted">{MODE_LABELS[res.mode]} · {new Date(res.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span>
+      </div>
+      {res.solutions.length > 1 && (
+        <div className="stack" style={{ gap: 4 }}>
+          <span className="small muted">Alternatives</span>
+          <div className="row" style={{ gap: 4 }}>{res.solutions.map((s, i) => <button key={i} className="chip" aria-pressed={i === rank} onClick={() => setRank(i)}>#{i + 1}{s.satisfiesAll ? ' · all targets' : ''}</button>)}</div>
+        </div>
+      )}
+      <button className="btn" onClick={saveToBuild} title={`Keep this result with "${b.name}" so it survives closing the app. It shows on Saved Builds, where you can reopen it, compare two builds and see if the armor it uses has changed. It doesn't change your armor or build settings${b.savedResult ? '; it replaces the result saved earlier' : ''}.`}>{b.savedResult ? 'Replace saved result' : 'Save result to build'}</button>
+      {res.farmTargets.length > 0 && <button className="btn" onClick={() => go('farming')}>Farming targets ({res.farmTargets.length})</button>}
+      <span className="small faint">Results disappear when you close the app. Saving keeps this one with the build (one per build) for Saved Builds; it doesn't lock pieces or change any settings.</span>
+      <span className="small faint num">{res.stats.nodes.toLocaleString()} branches, {res.stats.leaves.toLocaleString()} builds scored in {(res.stats.ms / 1000).toFixed(1)} s · {res.stats.complete ? 'proven optimal for these rules' : 'stopped at time limit (not proven optimal)'} · data {res.dataVersions.rules}</span>
+    </section>
+  );
+
   return (
     <div className="page">
       <div className="page-head">
-        <div><span className="eyebrow">{classLabel(b.classType)} · Optimization Results</span><h1>{b.name}</h1></div>
+        <div><span className="eyebrow">{classLabel(b.classType)} · Optimization Results</span><h1>{b.name}</h1>
+          <span className="small muted">{res ? `Showing ${MODE_LABELS[res.mode]}. Pick another search or re-run in the panel on the side.` : 'Run a search from the panel on the side.'}</span></div>
         <BuildPicker />
       </div>
-      <div className="row">
-        <div className="seg" role="tablist">
-          {MODES.map((m) => <button key={m} aria-pressed={shownMode === m} onClick={() => { setMode(m); setRank(0); }}>{MODE_LABELS[m]}{S.results[`${b.id}:${m}`] ? '' : ' ·'}</button>)}
-        </div>
-      </div>
-      {run.state.running && <RunPanel build={b} onStart={(m) => run.start(b, m)} />}
-      {!res ? (
-        <div className="empty">
-          <h3>No {MODE_LABELS[shownMode]} result yet</h3>
-          <span>Run it from here or from the Build Planner.</span>
-          <button className="btn primary" disabled={run.state.running} onClick={() => { setMode(shownMode); run.start(b, shownMode); }}>Run {MODE_LABELS[shownMode]}</button>
-        </div>
-      ) : (
-        <>
-          {res.infeasibleReasons.length > 0 && (
-            <div className="notice bad"><div className="stack"><b>These requirements cannot all be met</b><ul className="plain">{res.infeasibleReasons.map((r, i) => <li key={i}>{r}</li>)}</ul></div></div>
-          )}
-          {res.messages.map((m, i) => <div key={i} className="notice warn">{m}</div>)}
-          <BuildCheckPanel build={b} mode={res.mode} onlyIfIssues />
-          {res.exoticStep?.improved && sol && <ExoticStepPanel step={res.exoticStep.solution} final={sol} build={b} />}
-          {res.exoticStep?.improved && sol && <h2 style={{ marginTop: 4 }}>Step 2 · {(() => { const n = sol.pieces.filter((p) => p.rarity === 'legendary' && p.kind !== 'owned').length; return n ? `${n} Legendary drop${n === 1 ? '' : 's'} with the new Exotic roll` : sol.satisfiesAll ? 'No Legendary drops needed with the new Exotic roll' : 'No Legendary drop gets you closer with the new Exotic roll'; })()}</h2>}
-          {sol && <SolutionView sol={sol} res={res} build={b} />}
-          {res.solutions.length > 1 && (
-            <div className="row small">
-              <span className="muted">Alternatives:</span>
-              {res.solutions.map((s, i) => <button key={i} className="chip" aria-pressed={i === rank} onClick={() => setRank(i)}>#{i + 1}{s.satisfiesAll ? ' · all targets' : ''}</button>)}
-            </div>
-          )}
-          <div className="spread small muted">
-            <span className="num">{res.stats.nodes.toLocaleString()} branches, {res.stats.leaves.toLocaleString()} complete builds scored in {(res.stats.ms / 1000).toFixed(1)} s · {res.stats.complete ? 'proven optimal for these rules' : 'stopped at time limit (not proven optimal)'} · data {res.dataVersions.rules}</span>
-            <div className="row">
-              {res.farmTargets.length > 0 && <button className="btn small" onClick={() => go('farming')}>Farming targets</button>}
-              <button className="btn small" onClick={saveToBuild} title={`Keep this result with "${b.name}" so it survives closing the app. It shows on Saved Builds, where you can reopen it, compare two builds and see if the armor it uses has changed. It doesn't change your armor or build settings${b.savedResult ? '; it replaces the result saved earlier' : ''}.`}>{b.savedResult ? 'Replace saved result' : 'Save result to build'}</button>
-              <button className="btn small" disabled={run.state.running} onClick={() => run.start(b, res.mode)}>Re-run</button>
-            </div>
+      <WithRail build={b} go={go} onResults rail={actions}>
+        {!res ? (
+          <div className="empty">
+            <h3>No {MODE_LABELS[shownMode]} result yet</h3>
+            <span>Run it from the Search panel, or here.</span>
+            <button className="btn primary" disabled={run.state.running} onClick={() => run.start(b, shownMode)}>Run {MODE_LABELS[shownMode]}</button>
           </div>
-          <span className="small faint">Results disappear when you close the app. Saving keeps this one with the build (one per build) for Saved Builds; it doesn't lock pieces or change any settings.</span>
-        </>
-      )}
+        ) : (
+          <>
+            {res.infeasibleReasons.length > 0 && (
+              <div className="notice bad"><div className="stack"><b>These requirements cannot all be met</b><ul className="plain">{res.infeasibleReasons.map((r, i) => <li key={i}>{r}</li>)}</ul></div></div>
+            )}
+            {res.messages.map((m, i) => <div key={i} className="notice warn">{m}</div>)}
+            <BuildCheckPanel build={b} mode={res.mode} onlyIfIssues />
+            {res.exoticStep?.improved && sol && <ExoticStepPanel step={res.exoticStep.solution} final={sol} build={b} />}
+            {res.exoticStep?.improved && sol && <h2 style={{ marginTop: 4 }}>Step 2 · {(() => { const n = sol.pieces.filter((p) => p.rarity === 'legendary' && p.kind !== 'owned').length; return n ? `${n} Legendary drop${n === 1 ? '' : 's'} with the new Exotic roll` : sol.satisfiesAll ? 'No Legendary drops needed with the new Exotic roll' : 'No Legendary drop gets you closer with the new Exotic roll'; })()}</h2>}
+            {sol && <SolutionView sol={sol} res={res} build={b} />}
+          </>
+        )}
+      </WithRail>
       {toastNode}
     </div>
   );
@@ -221,6 +223,7 @@ export function Farming({ go }: { go: (v: string) => void }) {
           {res && <span className="muted small">From the latest {MODE_LABELS[res.mode]} run. Drop chances are not published, so targets are ranked by how many roll combinations work, never by invented odds.</span>}</div>
         <BuildPicker />
       </div>
+      <WithRail build={b} go={go}>
       {!res || !sol ? (
         <div className="empty"><h3>No farming plan yet</h3><span>Run Minimum Farming or Priority-First to see which drops you need.</span>
           <div className="row"><button className="btn primary" disabled={run.state.running} onClick={() => { run.start(b, 'minFarm'); go('results'); }}>Run Minimum Farming</button>
@@ -237,6 +240,7 @@ export function Farming({ go }: { go: (v: string) => void }) {
           {res.farmTargets.map((ft) => <FarmCard key={ft.slot} ft={ft} sol={sol} onAdd={addWishlist} step={res.exoticStep?.improved ? (ft.rarity === 'exotic' ? 1 : 2) : undefined} />)}
         </>
       )}
+      </WithRail>
     </div>
   );
 }

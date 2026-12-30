@@ -9,6 +9,7 @@ import { useStore } from '../store/store';
 import { priorityLabel, Seg } from './common';
 import { useRun } from './runContext';
 import { BuildCheckPanel, modeStatus, StatBudgetPanel, useBuildReport } from './BuildCheck';
+import { WithRail } from './SearchRail';
 
 export function useActiveBuild(): [Build | null, (b: Build) => void] {
   const S = useStore();
@@ -53,8 +54,6 @@ export function Planner({ go }: { go: (v: string) => void }) {
   const exDef = b.exotic.kind === 'exotic' ? exoticByHash.get(b.exotic.exoticHash) : undefined;
   const exCopies = exDef ? S.items.filter((i) => i.exoticHash === exDef.hash && i.classType === cls) : [];
 
-  const start = (mode: OptimizerMode) => { run.start(b, mode); go('results'); };
-
   return (
     <div className="page">
       <div className="page-head">
@@ -66,7 +65,7 @@ export function Planner({ go }: { go: (v: string) => void }) {
         <BuildPicker />
       </div>
 
-      <RunPanel build={b} onStart={start} />
+      <WithRail build={b} go={go}>
       <BuildCheckPanel build={b} onlyIfIssues />
 
       <div className="grid grid-2">
@@ -168,6 +167,7 @@ export function Planner({ go }: { go: (v: string) => void }) {
           </div>
         </section>
       </div>
+      </WithRail>
     </div>
   );
 }
@@ -365,6 +365,7 @@ export function Priorities({ go }: { go: (v: string) => void }) {
           <span className="muted small">Priority decides what the optimizer protects first; targets decide when a stat is “done”. Ties share a rank.</span></div>
         <BuildPicker />
       </div>
+      <WithRail build={b} go={go}>
       <StatBudgetPanel build={b} />
       <div className="panel">
         <div className="scroll-x">
@@ -414,8 +415,8 @@ export function Priorities({ go }: { go: (v: string) => void }) {
         </select>
         <button className="btn" onClick={() => S.savePreset({ id: uid(), kind: 'priorities', name: `Priorities — ${b.name}`, stats: b.stats })}>Save as preset</button>
       </div>
-      <RunPanel build={b} title="Run a search" onStart={(m) => { run.start(b, m); go('results'); }} />
       <BuildCheckPanel build={b} />
+      </WithRail>
     </div>
   );
 }
