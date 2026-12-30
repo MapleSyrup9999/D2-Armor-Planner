@@ -1,3 +1,13 @@
+# D2 Armor Planner v1.0.14
+
+- Easier-to-read Armor table on Optimization Results:
+  - Roll shows just the archetype and the tertiary stat ("Skirmisher · 3rd Grenade"; hover the archetype for its two stats) and which stat the piece's tuner slot accepts. Stat numbers only appear for pieces below Tier 5, whose stats vary.
+  - "Changes to make" (was "Tuning · Mod") lists each step on its own line: Masterwork 0 → 5 (and which stats it raises), Tuner shown as a trade ("Melee −5 → Grenade +5"), and the stat mod.
+  - Each piece shows one status line ("New drop · Seventh Seraph") instead of stacked tags; new drops are marked with a blue edge.
+  - The "base / MW / tuning / mod" rows are hidden by default. "Show where each point comes from" brings them back, color-coded: roll, then masterwork (grey), tuner (green/red) and mod (blue).
+- Tuners read as trades everywhere (Farming Targets, the Exotic step).
+- Wider pages: the center column now uses up to about 1700 px on big screens, and the Search panel is a little wider.
+
 # D2 Armor Planner v1.0.13
 
 - New Search panel on the side of Build Planner, Stat Priorities, Optimization Results and Farming Targets. It stays in view while you scroll and holds the four searches, each with Run / Re-run, when it last ran and how it turned out, plus progress and Cancel. Click a search's name to open its result.

@@ -62,7 +62,7 @@ export function MwPips({ level }: { level: number }) {
 }
 
 export const tuningText = (t: TuningChoice | null | undefined) =>
-  !t || t.kind === 'none' ? 'No tuning' : t.kind === 'balanced' ? 'Balanced Tuning' : `+${statLabel(t.plus)} / −${statLabel(t.minus)}`;
+  !t || t.kind === 'none' ? 'No tuner' : t.kind === 'balanced' ? 'Balanced tuner (+1 to the 3 low stats)' : `Tuner ${statLabel(t.minus)} −5 → ${statLabel(t.plus)} +5`;
 
 export const archLabel = (a: string | null) => (a ? archetypeById.get(a)?.label ?? a : '—');
 

@@ -92,6 +92,7 @@ export function Results({ go }: { go: (v: string) => void }) {
 
 export function SolutionView({ sol, res, build }: { sol: Solution; res: Pick<OptimizeResult, 'mode' | 'baseline'>; build: Build }) {
   const S = useStore();
+  const [showBreakdown, setShowBreakdown] = useState(false);
   const targets = STAT_IDS.map((s) => (build.stats[s].priority != null ? build.stats[s].target : null));
   const ex = sol.pieces.find((p) => p.rarity === 'exotic');
   return (
@@ -128,11 +129,12 @@ export function SolutionView({ sol, res, build }: { sol: Solution; res: Pick<Opt
       </section>
 
       <section className="panel">
-        <div className="panel-head"><h3>Armor</h3><span className="small muted">Base → masterwork → tuning → stat mod</span></div>
+        <div className="panel-head"><h3>Armor</h3>
+          <label className="check small"><input id="res-breakdown" type="checkbox" checked={showBreakdown} onChange={(e) => setShowBreakdown(e.target.checked)} /> Show where each point comes from</label></div>
         <div className="scroll-x">
-          <table>
-            <thead><tr><th>Slot</th><th>Piece</th><th>Roll</th><th>Tuning · Mod</th>{STAT_DISPLAY.map((s) => <th key={s} className="n">{statLabel(s).slice(0, 3)}</th>)}</tr></thead>
-            <tbody>{sol.pieces.map((p) => <PieceRows key={p.slot} p={p} />)}
+          <table className="armor-table">
+            <thead><tr><th>Slot</th><th>Piece</th><th>Roll</th><th>Changes to make</th>{STAT_DISPLAY.map((s) => <th key={s} className="n">{statLabel(s).slice(0, 3)}</th>)}</tr></thead>
+            <tbody>{sol.pieces.map((p) => <PieceRows key={p.slot} p={p} breakdown={showBreakdown} />)}
               {sol.fragments.length > 0 && (
                 <tr><td>Fragments</td><td colSpan={3} className="small">{sol.fragments.map((h) => fragmentByHash.get(h)?.name).join(', ')}</td>{DISPLAY_IDX.map((k) => <td key={k} className="n">{sol.fragmentStats[k] || ''}</td>)}</tr>
               )}
@@ -186,20 +188,67 @@ function ExoticStepPanel({ step, final, build }: { step: Solution | null; final:
   );
 }
 
-function PieceRows({ p }: { p: SolutionPiece }) {
-  const kind = p.kind === 'newDrop' ? <span className="chip new">Required drop</span> : p.kind === 'inventoryHypothetical' ? <span className="chip accent">Wishlist</span> : <span className="chip">Owned</span>;
-  const setText = p.rarity === 'exotic' ? <span className="chip exotic">Exotic</span> : p.anySet ? <span className="chip">Any set</span> : p.setHash != null ? <span className="chip legendary">{setByHash.get(p.setHash)?.name}</span> : <span className="chip">No set</span>;
-  const mw = p.masterworkLevelCurrent < p.masterworkLevelPlanned ? <span className="chip warn">MW {p.masterworkLevelCurrent}→{p.masterworkLevelPlanned}</span> : null;
+const sign = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+const statsWhere = (v: number[], pred: (x: number) => boolean) => STAT_DISPLAY.filter((s) => pred(v[STAT_IDS.indexOf(s)])).map(statLabel);
+
+/** "Health −5 → Melee +5", "Balanced: +1 Health, Super, Class" or null. */
+export function TuningTrade({ p }: { p: Pick<SolutionPiece, 'tuning' | 'breakdown'> }) {
+  const t = p.tuning;
+  if (!t || t.kind === 'none') return null;
+  if (t.kind === 'balanced') return <span>Balanced: <span className="gain">+1</span> {statsWhere(p.breakdown.tuning, (x) => x > 0).join(', ')}</span>;
+  return <span><span className="loss">{statLabel(t.minus)} −5</span> → <span className="gain">{statLabel(t.plus)} +5</span></span>;
+}
+
+function PieceRows({ p, breakdown }: { p: SolutionPiece; breakdown: boolean }) {
+  const a = p.archetype ? archetypeById.get(p.archetype) : undefined;
+  const base = (s: (typeof STAT_IDS)[number]) => p.breakdown.base[STAT_IDS.indexOf(s)];
+  const status = p.kind === 'newDrop' ? 'New drop' : p.kind === 'inventoryHypothetical' ? 'Wishlist roll' : 'Owned';
+  const where = p.rarity === 'exotic' ? 'Exotic' : p.anySet ? 'any set' : p.setHash != null ? setByHash.get(p.setHash)?.name ?? 'set' : 'no set';
+  const needMw = p.masterworkLevelCurrent < p.masterworkLevelPlanned;
+  const tunerSlot = p.rarity === 'exotic' || p.tier < 5 ? (p.tier >= 5 ? 'any stat' : null) : p.tunedStat ? statLabel(p.tunedStat) : 'any stat';
+  const mwGain = statsWhere(p.breakdown.masterwork, (x) => x > 0);
   return (
     <>
-      <tr>
+      <tr className={p.kind === 'newDrop' ? 'new-drop' : undefined}>
         <td><b>{slotLabel(p.slot)}</b></td>
-        <td><div className="stack" style={{ gap: 3 }}><span>{p.name}</span><span className="row" style={{ gap: 4 }}>{kind}{setText}{mw}{(p.exoticPerks ?? []).map((x) => <span key={x} className="chip exotic">{x}</span>)}</span></div></td>
-        <td className="small">{archLabel(p.archetype)}{p.tertiary ? ` · 3rd ${statLabel(p.tertiary)}` : ''}{p.rarity === 'legendary' && p.tier >= 5 ? ` · tuned ${p.tunedStat && p.kind === 'newDrop' ? statLabel(p.tunedStat) : p.tunedStat ? statLabel(p.tunedStat) : 'any'}` : ''}<div className="faint">Tier {p.tier}</div></td>
-        <td className="small">{tuningText(p.tuning)}<div>{p.statMod ? `${p.statMod.size === 'major' ? '+10' : '+5'} ${statLabel(p.statMod.stat)}` : <span className="faint">No stat mod</span>}</div></td>
+        <td>
+          <div className="stack" style={{ gap: 2 }}>
+            <span>{p.name.replace(/ \(new drop\)$/, '')}</span>
+            <span className={`small ${p.kind === 'newDrop' ? 'accent-text' : 'muted'}`}>{status} · {where}</span>
+            {(p.exoticPerks ?? []).length > 0 && <span className="small" style={{ color: 'var(--exotic)' }}>{p.exoticPerks!.join(' + ')}</span>}
+          </div>
+        </td>
+        <td className="small">
+          {a ? (
+            <div className="stack" style={{ gap: 2 }}>
+              <span title={`${a.label} = ${statLabel(a.primary)} / ${statLabel(a.secondary)}`}><b>{a.label}</b>{p.tertiary ? <> <span className="muted">·</span> 3rd {statLabel(p.tertiary)}</> : null}</span>
+              {p.tier >= 5
+                ? null
+                : <span>{statLabel(a.primary)} {base(a.primary)} · {statLabel(a.secondary)} {base(a.secondary)}{p.tertiary ? <> · {statLabel(p.tertiary)} {base(p.tertiary)}</> : null}</span>}
+              {tunerSlot && <span className="muted" title={p.rarity === 'exotic' ? 'Exotics accept a tuner for any stat.' : 'A Tier 5 Legendary has one tuned stat: its tuner slot only accepts tuners that raise that stat.'}>Tuner slot: {tunerSlot}</span>}
+              {p.tier < 5 && <span className="faint">Tier {p.tier}</span>}
+            </div>
+          ) : <span className="muted">No archetype recorded{p.tier < 5 ? ` · Tier ${p.tier}` : ''}</span>}
+        </td>
+        <td className="small">
+          <dl className="changes">
+            {needMw && <><dt>Masterwork</dt><dd>{p.masterworkLevelCurrent} → {p.masterworkLevelPlanned}{mwGain.length ? <span className="muted"> (+{p.masterworkLevelPlanned - p.masterworkLevelCurrent} to {mwGain.join(', ')})</span> : null}</dd></>}
+            <dt>Tuner</dt><dd>{p.tuning && p.tuning.kind !== 'none' ? <TuningTrade p={p} /> : <span className="faint">none</span>}</dd>
+            <dt>Mod</dt><dd>{p.statMod ? <span className="accent-text">{p.statMod.size === 'major' ? '+10' : '+5'} {statLabel(p.statMod.stat)}</span> : <span className="faint">none</span>}</dd>
+          </dl>
+        </td>
         {DISPLAY_IDX.map((k) => <td key={k} className="n"><b>{p.breakdown.total[k]}</b></td>)}
       </tr>
-      <tr className="sub"><td /><td colSpan={3}>base / MW / tuning / mod</td>{DISPLAY_IDX.map((k) => <td key={k} className="n">{p.breakdown.base[k]}/{p.breakdown.masterwork[k]}/{p.breakdown.tuning[k]}/{p.breakdown.mod[k]}</td>)}</tr>
+      {breakdown && (
+        <tr className="sub"><td /><td colSpan={3}>Roll <span className="faint">+ masterwork</span> <span className="gain">+ tuner</span> <span className="accent-text">+ mod</span></td>{DISPLAY_IDX.map((k) => (
+          <td key={k} className="n">
+            {p.breakdown.base[k]}
+            {p.breakdown.masterwork[k] ? <span className="faint"> {sign(p.breakdown.masterwork[k])}</span> : null}
+            {p.breakdown.tuning[k] ? <span className={p.breakdown.tuning[k] > 0 ? 'gain' : 'loss'}> {sign(p.breakdown.tuning[k])}</span> : null}
+            {p.breakdown.mod[k] ? <span className="accent-text"> {sign(p.breakdown.mod[k])}</span> : null}
+          </td>
+        ))}</tr>
+      )}
     </>
   );
 }
