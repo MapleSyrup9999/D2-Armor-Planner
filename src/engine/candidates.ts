@@ -48,8 +48,16 @@ export interface StagePlan {
 
 const modClassOf = (free: number): 0 | 1 | 3 => (free >= MAJOR.cost ? 3 : free >= MINOR.cost ? 1 : 0);
 
-/** noPrune: keep every candidate (the build check only needs raw stat vectors). */
-export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMode, ctx: ObjCtx, opts: { noPrune?: boolean } = {}): StagePlan {
+export interface StageOptions {
+  /** Keep every candidate (the build check only needs raw stat vectors). */
+  noPrune?: boolean;
+  /** Exotic-first step 1: Legendary slots use only armor you own (no new drops, no wishlist rolls). */
+  ownedLegendariesOnly?: boolean;
+  /** Exotic-first step 2: the Exotic slot is a new roll with exactly this archetype and tertiary. */
+  exoticRoll?: { archetype: string; tertiary: StatId };
+}
+
+export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMode, ctx: ObjCtx, opts: StageOptions = {}): StagePlan {
   const messages: string[] = [];
   const infeasible: string[] = [];
   const cls = build.classType;
@@ -85,6 +93,8 @@ export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMod
     const pool = items.filter((it) => {
       if (it.classType !== cls || it.slot !== slot) return false;
       if (pinnedId) return it.id === pinnedId;
+      if (isExoticSlot && opts.exoticRoll) return false;
+      if (!isExoticSlot && opts.ownedLegendariesOnly && it.status !== 'owned') return false;
       if (isExoticSlot) return it.rarity === 'exotic' && it.exoticHash === exotic!.exoticHash && !(exotic!.excludedItemIds ?? []).includes(it.id)
         && (exotic!.requiredPerks ?? []).every((p) => (it.exoticPerks ?? []).includes(p));
       if (it.rarity === 'exotic') return false;
@@ -122,7 +132,9 @@ export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMod
     }
 
     // ---------- hypothetical new drops ----------
-    const wantNew = useNew && !pinnedId && (!isExoticSlot || mode === 'perfect' || exotic?.allowHypothetical || exotic?.exoticFirst);
+    const wantNew = useNew && !pinnedId && (isExoticSlot
+      ? (mode === 'perfect' || !!exotic?.allowHypothetical || !!exotic?.exoticFirst || !!opts.exoticRoll)
+      : !opts.ownedLegendariesOnly);
     if (wantNew) {
       {
         const rarity: Rarity = isExoticSlot ? 'exotic' : 'legendary';
@@ -133,6 +145,7 @@ export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMod
         const mwPlanned = build.assumeMasterwork ? MW_MAX : 0;
         for (const a of ARCHETYPES) for (const tert of STAT_IDS) {
           if (tert === a.primary || tert === a.secondary) continue;
+          if (isExoticSlot && opts.exoticRoll && (a.id !== opts.exoticRoll.archetype || tert !== opts.exoticRoll.tertiary)) continue;
           const base = tier5Base(a.id, tert);
           const tunings: TuningChoice[] = build.allowTuning
             ? legalTunings({ tier: 5, rarity: 'exotic', tunedStat: null, isCollectionsRoll: false })

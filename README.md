@@ -50,7 +50,7 @@ The desktop app saves automatically to **`Documents\D2 Armor Planner\d2-armor-sa
 | `npm run dev` | Browser dev server at http://localhost:5173 |
 | `npm run app` | Build and open the desktop app |
 | `npm run dist` | Windows installer + portable exe in `dist-electron/` |
-| `npm test` | 49 tests (~30 s), including brute-force optimality checks and DIM import |
+| `npm test` | 51 tests (~30 s), including brute-force optimality checks and DIM import |
 | `npm run typecheck` | TypeScript check |
 | `npm run data` | Regenerates `src/data/generated/*` from `data/manifest-snapshot/*`; fails if any armor set is incomplete |
 | `npm run release` | Tests, then builds `release/` (standalone HTML + web zip) |

@@ -1,3 +1,8 @@
+# D2 Armor Planner v1.0.10
+
+- "Farm a new Exotic roll first" now finds the plan with the fewest Legendary drops and only adds a new Exotic roll when it saves at least one, since Exotics can be focused: a new Exotic alone beats 1 Legendary, Exotic + 1 Legendary beats 2 Legendaries, and 1 Legendary alone beats Exotic + 1 Legendary. The Exotic roll and the Legendaries are chosen together, so the roll is the one that saves the most Legendary farming. Priority-First applies the same rule among builds with the best stats.
+- Results show the plan in two steps: Step 1, the new Exotic roll, with a preview of the stats it reaches with only the Legendaries you own; Step 2, the Legendary drops still needed. Farming Targets labels the cards "Step 1" and "Step 2". If a new roll wouldn't save any Legendary drops, it says so and keeps your copy.
+
 # D2 Armor Planner v1.0.9
 
 - New Exotic option "Farm a new Exotic roll first" for Minimum Farming and Priority-First. Exotics can be focused, so a new roll counts as easier than a Legendary drop: the search uses a new Exotic roll whenever it saves a Legendary drop, and picks it over a Legendary when either would do. Results say whether the new roll is worth it, and Farming Targets lists the Exotic first. Turning it on also turns on "Also plan around a better future roll".

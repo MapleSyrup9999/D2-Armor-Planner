@@ -1,11 +1,11 @@
 // Orchestrates a full optimization run for one mode.
-import { buildStages } from './candidates';
-import { DATA_VERSIONS, exoticByHash, setByHash, statLabel } from './gameData';
+import { buildStages, StageOptions } from './candidates';
+import { archetypeById, DATA_VERSIONS, exoticByHash, setByHash, statLabel } from './gameData';
 import { compileObjective, ObjCtx } from './objective';
 import { explain, toSolution } from './results';
 import { search } from './solver';
 import { farmTargets } from './farming';
-import { ArmorItem, Build, OptimizeResult, OptimizerMode, Solution, STAT_IDS } from './types';
+import { ArmorItem, Build, ExoticStep, OptimizeResult, OptimizerMode, Solution, STAT_IDS } from './types';
 
 export interface OptimizeOptions {
   maxMs?: number;
@@ -19,9 +19,9 @@ export const MODE_LABELS: Record<OptimizerMode, string> = {
   perfect: 'Perfect-Roll Planner',
 };
 
-function runOnce(build: Build, items: ArmorItem[], mode: OptimizerMode, topK: number, opts: OptimizeOptions, phase: string) {
+function runOnce(build: Build, items: ArmorItem[], mode: OptimizerMode, topK: number, opts: OptimizeOptions, phase: string, stageOpts: StageOptions = {}) {
   const ctx = compileObjective(build, mode);
-  const plan = buildStages(build, items, mode, ctx);
+  const plan = buildStages(build, items, mode, ctx, stageOpts);
   if (plan.infeasible.length) return { ctx, plan, sr: null, sols: [] as Solution[], rejected: [] as string[] };
   const sr = search(plan, build, ctx, mode, {
     topK, maxMs: opts.maxMs ?? 45_000, maxNewPieces: build.maxNewPieces,
@@ -42,6 +42,13 @@ export function optimize(build: Build, items: ArmorItem[], mode: OptimizerMode, 
   const t0 = Date.now();
   const messages: string[] = [];
   const infeasibleReasons: string[] = [];
+
+  // Exotic first: one search over the Exotic and the Legendaries together, where a new Exotic
+  // roll costs less than a Legendary drop (see farmCostOf). The plan is then shown in two steps.
+  const ex = build.exotic.kind === 'exotic' && build.exotic.exoticFirst && !build.exotic.pinnedItemId && (mode === 'minFarm' || mode === 'priorityFirst') ? build.exotic : null;
+  const exName = ex ? exoticByHash.get(ex.exoticHash)?.name ?? 'Exotic' : '';
+  let exoticStep: ExoticStep | null = null;
+
   const main = runOnce(build, items, mode, mode === 'owned' ? 5 : 1, opts, MODE_LABELS[mode]);
   messages.push(...main.plan.messages, ...main.rejected);
   infeasibleReasons.push(...main.plan.infeasible);
@@ -74,17 +81,24 @@ export function optimize(build: Build, items: ArmorItem[], mode: OptimizerMode, 
   if (main.sr && !main.sr.complete) messages.push('The search reached its time limit. Results are the best found so far and are not proven optimal; try locking pieces or narrowing sets.');
 
   const ft = best && mode !== 'owned' ? farmTargets(best, build, main.ctx, items) : [];
-  const exFirst = build.exotic.kind === 'exotic' && build.exotic.exoticFirst ? exoticByHash.get(build.exotic.exoticHash) : undefined;
-  if (exFirst && best && (mode === 'minFarm' || mode === 'priorityFirst')) {
-    ft.sort((a, b) => Number(b.rarity === 'exotic') - Number(a.rarity === 'exotic'));
-    const newEx = best.pieces.some((p) => p.rarity === 'exotic' && p.kind !== 'owned');
+  if (ex && best) {
+    const exP = best.pieces.find((p) => p.rarity === 'exotic');
     const legs = best.pieces.filter((p) => p.rarity === 'legendary' && p.kind !== 'owned').length;
-    messages.push(newEx
-      ? `Exotic first: farm a new ${exFirst.name} roll first (Exotics can be focused).${legs ? ` ${legs} Legendary drop${legs === 1 ? ' is' : 's are'} still needed after that.` : ' No Legendary drops are needed after that.'}`
-      : `Exotic first: a new ${exFirst.name} roll wouldn't save any Legendary drops here, so this plan keeps your copy.`);
+    const legText = (n: number) => `${n} Legendary drop${n === 1 ? '' : 's'}`;
+    if (exP && exP.kind !== 'owned' && exP.archetype && exP.tertiary) {
+      // Step 1 preview: that same roll with only the Legendaries you own.
+      const s1 = runOnce(build, items, 'priorityFirst', 1, { ...opts, maxMs: Math.min(opts.maxMs ?? 45_000, 15_000) }, 'Step 1 preview', { ownedLegendariesOnly: true, exoticRoll: { archetype: exP.archetype, tertiary: exP.tertiary } });
+      const sol1 = s1.sols[0] ?? null;
+      exoticStep = { solution: sol1, improved: true, note: sol1 ? undefined : 'You are missing a Legendary in some slot (or for a set requirement), so there is no step 1 preview with only armor you own.' };
+      ft.sort((a, b) => Number(b.rarity === 'exotic') - Number(a.rarity === 'exotic'));
+      messages.unshift(`Step 1: farm a new ${exName} roll (${archetypeById.get(exP.archetype)?.label ?? exP.archetype}, 3rd ${statLabel(exP.tertiary)}). ${sol1 ? `With the Legendaries you own that ${sol1.satisfiesAll ? 'already meets every target' : 'gets you part of the way'}. ` : ''}Step 2: ${legs ? `${legText(legs)} on top of that roll${best.satisfiesAll ? ' to meet every target' : ''}.` : best.satisfiesAll ? 'no Legendary drops needed.' : mode === 'minFarm' ? "no Legendary drop would meet any more of your targets (they can't all be reached), so none are added. Priority-First shows which drops raise your stats the most." : 'no Legendary drop raises your priority stats any further.'} ${mode === 'minFarm' ? 'This is the plan with the fewest Legendary drops' : 'Of the builds with the best stats for your priorities, this one needs the fewest Legendary drops'}; a new Exotic is only included when it saves at least one.`);
+    } else {
+      exoticStep = { solution: null, improved: false, note: `Exotic first: a new ${exName} roll wouldn't save any Legendary drops here, so this plan keeps your copy${legs ? ` and needs ${legText(legs)}` : ''}.` };
+      messages.unshift(exoticStep.note!);
+    }
   }
   return {
-    mode, buildId: build.id, solutions: main.sols, farmTargets: ft, baseline, messages, infeasibleReasons,
+    mode, buildId: build.id, solutions: main.sols, farmTargets: ft, baseline, messages, infeasibleReasons, exoticStep,
     stats: {
       nodes: main.sr?.nodes ?? 0, leaves: main.sr?.leaves ?? 0, ms: Date.now() - t0, complete: main.sr?.complete ?? true,
       candidatesPerSlot: Object.fromEntries(main.plan.stages.map((s) => [s.id, s.candidates.length])),

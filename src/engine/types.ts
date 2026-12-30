@@ -89,7 +89,7 @@ export type ExoticChoice =
       excludedItemIds?: string[];
       /** Allow planning around a better future roll of this Exotic. */
       allowHypothetical?: boolean;
-      /** Farming modes: a new Exotic roll (easy to focus) costs less than a new Legendary drop. Implies allowHypothetical. */
+      /** Farming modes: a new Exotic roll (easy to focus) costs less than a Legendary drop, so plans use the fewest Legendary drops and add a new Exotic only when it saves one. Shown as two steps. Implies allowHypothetical. */
       exoticFirst?: boolean;
       /** Exotic class items: only copies with these perks qualify (a new roll must have them too). */
       requiredPerks?: string[];
@@ -238,7 +238,7 @@ export interface Solution {
   statLines: StatLine[];
   activeSetBonuses: { setHash: number; pieces: number; twoPiece: boolean; fourPiece: boolean }[];
   newPieceCount: number;
-  /** Farming cost used by the objective: new pieces, with a new Exotic counted as cheaper when Exotic-first is on. */
+  /** Farming cost used by the objective (new pieces). */
   farmCost?: number;
   objective: number[];
   satisfiesAll: boolean;
@@ -256,6 +256,8 @@ export interface OptimizeResult {
   baseline: Solution | null;
   messages: string[];
   infeasibleReasons: string[];
+  /** Exotic-first: how the plan splits into step 1 (Exotic roll) and step 2 (Legendaries). */
+  exoticStep?: ExoticStep | null;
   stats: { nodes: number; leaves: number; ms: number; complete: boolean; candidatesPerSlot: Record<string, number> };
   dataVersions: { rules: string; manifest: string };
   createdAt: number;
@@ -264,3 +266,12 @@ export interface OptimizeResult {
 export type SavedResult = Pick<OptimizeResult, 'mode' | 'solutions' | 'farmTargets' | 'createdAt' | 'dataVersions'> & {
   inventoryFingerprint: Record<string, number>;
 };
+
+export interface ExoticStep {
+  /** Step 1 preview: the plan's new Exotic roll with only Legendaries you own. Null if no such build exists. */
+  solution: Solution | null;
+  /** True when the plan includes a new Exotic roll (it saves at least one Legendary drop). */
+  improved: boolean;
+  /** Extra explanation (no preview possible, or why your copy is kept). */
+  note?: string;
+}

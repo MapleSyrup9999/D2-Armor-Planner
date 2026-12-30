@@ -63,6 +63,8 @@ export function Results({ go }: { go: (v: string) => void }) {
           )}
           {res.messages.map((m, i) => <div key={i} className="notice warn">{m}</div>)}
           <BuildCheckPanel build={b} mode={res.mode} onlyIfIssues />
+          {res.exoticStep?.improved && sol && <ExoticStepPanel step={res.exoticStep.solution} final={sol} build={b} />}
+          {res.exoticStep?.improved && sol && <h2 style={{ marginTop: 4 }}>Step 2 · {(() => { const n = sol.pieces.filter((p) => p.rarity === 'legendary' && p.kind !== 'owned').length; return n ? `${n} Legendary drop${n === 1 ? '' : 's'} with the new Exotic roll` : sol.satisfiesAll ? 'No Legendary drops needed with the new Exotic roll' : 'No Legendary drop gets you closer with the new Exotic roll'; })()}</h2>}
           {sol && <SolutionView sol={sol} res={res} build={b} />}
           {res.solutions.length > 1 && (
             <div className="row small">
@@ -155,6 +157,33 @@ export function SolutionView({ sol, res, build }: { sol: Solution; res: Pick<Opt
   );
 }
 
+/** Exotic-first step 1: the new Exotic roll with the Legendaries you own. */
+function ExoticStepPanel({ step, final, build }: { step: Solution | null; final: Solution; build: Build }) {
+  const ex = final.pieces.find((p) => p.rarity === 'exotic')!;
+  const targets = STAT_IDS.map((s) => (build.stats[s].priority != null ? build.stats[s].target : null));
+  const short = (step?.statLines ?? []).filter((l) => l.priority != null && l.diff < 0).sort((a, c) => displayRank(a.stat) - displayRank(c.stat));
+  return (
+    <section className="panel" style={{ borderColor: 'color-mix(in srgb, var(--exotic) 45%, var(--line))' }}>
+      <div className="panel-head">
+        <div className="stack" style={{ gap: 2 }}>
+          <span className="eyebrow">Step 1 · Farm the Exotic first</span>
+          <h3>New {exoticByHash.get(ex.exoticHash!)?.name} roll: {archLabel(ex.archetype)} · 3rd {ex.tertiary ? statLabel(ex.tertiary) : '?'}</h3>
+          <span className="small muted">{tuningText(ex.tuning)} · {ex.statMod ? `${ex.statMod.size === 'major' ? '+10' : '+5'} ${statLabel(ex.statMod.stat)} mod` : 'no stat mod'} · masterwork to 5. Exotics can be focused, so this is the first drop to chase.</span>
+        </div>
+        {step && <span className={`chip ${step.satisfiesAll ? 'good' : 'warn'}`}>{step.satisfiesAll ? 'Meets every target with your Legendaries' : 'Still short with your Legendaries'}</span>}
+      </div>
+      {step ? (
+        <>
+          <div className="spread"><span className="small muted">With this roll and only the Legendaries you own</span><BarLegend target /></div>
+          <StatBars current={step.totals.map((x) => Math.max(0, Math.min(200, x)))} scale={200} targets={targets} />
+          <span className="small">{step.satisfiesAll ? 'No Legendary farming needed if you get this roll.' : `Still short: ${short.map((l) => `${statLabel(l.stat)} ${l.value}/${l.target}`).join(', ')}. Step 2 below adds the Legendary drops that close the gap.`}</span>
+        </>
+      ) : <span className="small muted">No preview with only armor you own: you're missing a Legendary in some slot or for a set requirement.</span>}
+      <span className="small faint">The roll is picked together with the Legendaries, so the whole plan needs the fewest Legendary drops: a new Exotic is only part of it when it saves at least one (Exotic + 1 Legendary beats 2 Legendaries; 1 Legendary alone beats Exotic + 1 Legendary).</span>
+    </section>
+  );
+}
+
 function PieceRows({ p }: { p: SolutionPiece }) {
   const kind = p.kind === 'newDrop' ? <span className="chip new">Required drop</span> : p.kind === 'inventoryHypothetical' ? <span className="chip accent">Wishlist</span> : <span className="chip">Owned</span>;
   const setText = p.rarity === 'exotic' ? <span className="chip exotic">Exotic</span> : p.anySet ? <span className="chip">Any set</span> : p.setHash != null ? <span className="chip legendary">{setByHash.get(p.setHash)?.name}</span> : <span className="chip">No set</span>;
@@ -205,7 +234,7 @@ export function Farming({ go }: { go: (v: string) => void }) {
             {res.baseline && <div className="kpi"><span className="eyebrow">Gain over owned armor</span><span className="small">{STAT_DISPLAY.map((s) => [s, STAT_IDS.indexOf(s)] as const).map(([s, k]) => ({ s, d: Math.min(200, sol.totals[k]) - Math.min(200, res.baseline!.totals[k]) })).filter((x) => x.d && build_rated(b, x.s)).map((x) => `${x.d > 0 ? '+' : ''}${x.d} ${statLabel(x.s)}`).join(', ') || 'No change'}</span></div>}
           </div>
           {res.farmTargets.length === 0 && <div className="notice good">No new drops needed — your owned armor already gets the best result for these rules.</div>}
-          {res.farmTargets.map((ft) => <FarmCard key={ft.slot} ft={ft} sol={sol} onAdd={addWishlist} />)}
+          {res.farmTargets.map((ft) => <FarmCard key={ft.slot} ft={ft} sol={sol} onAdd={addWishlist} step={res.exoticStep?.improved ? (ft.rarity === 'exotic' ? 1 : 2) : undefined} />)}
         </>
       )}
     </div>
@@ -214,7 +243,7 @@ export function Farming({ go }: { go: (v: string) => void }) {
 
 const build_rated = (b: Build, s: (typeof STAT_IDS)[number]) => b.stats[s].priority != null;
 
-function FarmCard({ ft, sol, onAdd }: { ft: FarmTarget; sol: Solution; onAdd: (ft: FarmTarget, a: string, t: (typeof STAT_IDS)[number], tuned: (typeof STAT_IDS)[number] | null) => void }) {
+function FarmCard({ ft, sol, onAdd, step }: { ft: FarmTarget; sol: Solution; onAdd: (ft: FarmTarget, a: string, t: (typeof STAT_IDS)[number], tuned: (typeof STAT_IDS)[number] | null) => void; step?: number }) {
   const [showAll, setShowAll] = useState(false);
   const piece = sol.pieces.find((p) => p.slot === ft.slot)!;
   const ex = ft.exoticHash != null ? exoticByHash.get(ft.exoticHash) : undefined;
@@ -230,7 +259,7 @@ function FarmCard({ ft, sol, onAdd }: { ft: FarmTarget; sol: Solution; onAdd: (f
     <section className="panel">
       <div className="panel-head">
         <div className="stack" style={{ gap: 2 }}>
-          <span className="eyebrow">{slotLabel(ft.slot)} · Tier 5 {ft.rarity === 'exotic' ? 'Exotic' : 'Legendary'}</span>
+          <span className="eyebrow">{step ? `Step ${step} · ` : ''}{slotLabel(ft.slot)} · Tier 5 {ft.rarity === 'exotic' ? 'Exotic' : 'Legendary'}</span>
           <h3>{title}</h3>
           <span className="small muted">Source: {ex ? 'Exotic drops / focusing (source details Not verified)' : ft.source ?? (ft.setOptions === 'any' ? 'any Armor 3.0 set you like' : 'Not verified')}</span>
         </div>

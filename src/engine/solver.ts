@@ -19,8 +19,9 @@ export interface RawSolution {
 
 /**
  * Farming cost of one candidate. Normally every new piece costs 1. With Exotic-first, a new
- * Legendary costs 2 and a new Exotic 1: with only one Exotic slot this ranks builds by fewest
- * new Legendaries first, then by whether a new Exotic roll is needed.
+ * Legendary costs 2 and a new Exotic roll 1 (Exotics can be focused). With a single Exotic slot
+ * this ranks plans by fewest new Legendaries first, then by whether a new Exotic is needed:
+ * Exotic alone < 1 Legendary < Exotic + 1 Legendary < 2 Legendaries < ...
  */
 export function farmCostOf(c: Pick<Candidate, 'isNew' | 'rarity'>, build: Build): number {
   if (!c.isNew) return 0;
