@@ -1,3 +1,7 @@
+# D2 Armor Planner v1.0.17
+
+- New drops in the Armor table use a soft, flat blue fade across the slot column instead of the curved arc.
+
 # D2 Armor Planner v1.0.16
 
 - In-game icons (from the Destiny Data Compendium) for every aspect, fragment and subclass:
