@@ -1,3 +1,10 @@
+# D2 Armor Planner v1.0.16
+
+- In-game icons (from the Destiny Data Compendium) for every aspect, fragment and subclass:
+  - Build Planner: aspects and fragments are larger buttons with a 48 px icon, in columns, with the stat effect or fragment slots under the name. Element buttons show your class's subclass icon.
+  - Optimization Results: the fragments row shows each fragment's icon.
+- Icons are bundled with the app, so they work offline. `npm run icons` refreshes them from the Compendium.
+
 # D2 Armor Planner v1.0.15
 
 - New drops stand out in the Armor table: a glowing "NEW DROP" badge next to the set, a shallow curved blue arc across the slot cell (its tips reach the next column at the top and bottom of the row, the curved edge is softly feathered, and the blue fades to the right and out completely toward the middle of the arc) and a faint blue tint across the row.

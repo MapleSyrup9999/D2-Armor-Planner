@@ -153,13 +153,20 @@ export function useToast() {
   return { toast: setMsg, node };
 }
 
-export function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void; label?: string }) {
+export function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: { v: T; label: string; icon?: string | null }[]; onChange: (v: T) => void; label?: string }) {
   return (
     <div className="seg" role="group" aria-label={label}>
-      {options.map((o) => <button key={o.v} type="button" aria-pressed={value === o.v} onClick={() => onChange(o.v)}>{o.label}</button>)}
+      {options.map((o) => <button key={o.v} type="button" aria-pressed={value === o.v} onClick={() => onChange(o.v)}>{o.icon ? <AbilityIcon src={o.icon} /> : null}{o.label}</button>)}
     </div>
   );
 }
 
 export const fmtTuningKey = tuningKey;
 export const priorityLabel = (p: number | null) => (p == null ? 'Unrated' : `P${p}`);
+
+/** Small ability / aspect / fragment icon; renders nothing if the icon is missing or fails to load. */
+export function AbilityIcon({ src, size = 30, title }: { src: string | null | undefined; size?: number; title?: string }) {
+  const [broken, setBroken] = useState(false);
+  if (!src || broken) return null;
+  return <img className="ab-icon" src={src} alt="" title={title} width={size} height={size} loading="lazy" onError={() => setBroken(true)} />;
+}

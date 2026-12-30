@@ -1,0 +1,2512 @@
+{
+ "source": "Destiny Data Compendium (icons)",
+ "fetchedAt": "2026-12-30T22:19:46.344Z",
+ "icons": [
+  {
+   "element": "Arc",
+   "kind": "keyword",
+   "name": "Amplified",
+   "classType": null,
+   "file": "arc-keyword-amplified.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "keyword",
+   "name": "Bolt Charge",
+   "classType": null,
+   "file": "arc-keyword-bolt-charge.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "keyword",
+   "name": "Ionic Trace",
+   "classType": null,
+   "file": "arc-keyword-ionic-trace.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "keyword",
+   "name": "Blind",
+   "classType": null,
+   "file": "arc-keyword-blind.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "keyword",
+   "name": "Jolted",
+   "classType": null,
+   "file": "arc-keyword-jolted.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Amplitude",
+   "classType": null,
+   "file": "arc-fragment-amplitude.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Beacons",
+   "classType": null,
+   "file": "arc-fragment-beacons.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Brilliance",
+   "classType": null,
+   "file": "arc-fragment-brilliance.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Discharge",
+   "classType": null,
+   "file": "arc-fragment-discharge.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Feedback",
+   "classType": null,
+   "file": "arc-fragment-feedback.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Focus",
+   "classType": null,
+   "file": "arc-fragment-focus.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Frequency",
+   "classType": null,
+   "file": "arc-fragment-frequency.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Haste",
+   "classType": null,
+   "file": "arc-fragment-haste.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Instinct",
+   "classType": null,
+   "file": "arc-fragment-instinct.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Ions",
+   "classType": null,
+   "file": "arc-fragment-ions.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Magnitude",
+   "classType": null,
+   "file": "arc-fragment-magnitude.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Momentum",
+   "classType": null,
+   "file": "arc-fragment-momentum.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Recharge",
+   "classType": null,
+   "file": "arc-fragment-recharge.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Resistance",
+   "classType": null,
+   "file": "arc-fragment-resistance.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Shock",
+   "classType": null,
+   "file": "arc-fragment-shock.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "fragment",
+   "name": "Volts",
+   "classType": null,
+   "file": "arc-fragment-volts.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "grenade",
+   "name": "Arcbolt Grenade",
+   "classType": null,
+   "file": "arc-grenade-arcbolt-grenade.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "grenade",
+   "name": "Flashbang Grenade",
+   "classType": null,
+   "file": "arc-grenade-flashbang-grenade.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspectVariant",
+   "name": "Touch of Thunder",
+   "classType": null,
+   "file": "arc-aspectVariant-touch-of-thunder.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "grenade",
+   "name": "Flux Grenade",
+   "classType": null,
+   "file": "arc-grenade-flux-grenade.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "grenade",
+   "name": "Lightning Grenade",
+   "classType": null,
+   "file": "arc-grenade-lightning-grenade.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspectVariant",
+   "name": "Touch of Thunder",
+   "classType": null,
+   "file": "arc-aspectVariant-touch-of-thunder.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "grenade",
+   "name": "Pulse Grenade",
+   "classType": null,
+   "file": "arc-grenade-pulse-grenade.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspectVariant",
+   "name": "Touch of Thunder",
+   "classType": null,
+   "file": "arc-aspectVariant-touch-of-thunder.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "grenade",
+   "name": "Skip Grenade",
+   "classType": null,
+   "file": "arc-grenade-skip-grenade.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "grenade",
+   "name": "Storm Grenade",
+   "classType": null,
+   "file": "arc-grenade-storm-grenade.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspectVariant",
+   "name": "Touch of Thunder",
+   "classType": null,
+   "file": "arc-aspectVariant-touch-of-thunder.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "subclass",
+   "name": "Arc hunter",
+   "classType": "hunter",
+   "file": "arc-subclass-arc-hunter.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "melee",
+   "name": "Combination Blow",
+   "classType": "hunter",
+   "file": "arc-melee-combination-blow.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "melee",
+   "name": "Disorienting Blow",
+   "classType": "hunter",
+   "file": "arc-melee-disorienting-blow.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "super",
+   "name": "Arc Staff",
+   "classType": "hunter",
+   "file": "arc-super-arc-staff.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "super",
+   "name": "Gathering Storm",
+   "classType": "hunter",
+   "file": "arc-super-gathering-storm.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "super",
+   "name": "Storm's Edge",
+   "classType": "hunter",
+   "file": "arc-super-storms-edge.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Ascension",
+   "classType": "hunter",
+   "file": "arc-aspect-ascension.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Flow State",
+   "classType": "hunter",
+   "file": "arc-aspect-flow-state.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Lethal Current",
+   "classType": "hunter",
+   "file": "arc-aspect-lethal-current.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Tempest Strike",
+   "classType": "hunter",
+   "file": "arc-aspect-tempest-strike.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "subclass",
+   "name": "Arc titan",
+   "classType": "titan",
+   "file": "arc-subclass-arc-titan.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "classAbility",
+   "name": "Thruster",
+   "classType": "titan",
+   "file": "arc-classAbility-thruster.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "melee",
+   "name": "Ballistic Slam",
+   "classType": "titan",
+   "file": "arc-melee-ballistic-slam.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "melee",
+   "name": "Seismic Strike",
+   "classType": "titan",
+   "file": "arc-melee-seismic-strike.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "melee",
+   "name": "Thunderclap",
+   "classType": "titan",
+   "file": "arc-melee-thunderclap.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "super",
+   "name": "Fists of Havoc",
+   "classType": "titan",
+   "file": "arc-super-fists-of-havoc.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "super",
+   "name": "Thundercrash",
+   "classType": "titan",
+   "file": "arc-super-thundercrash.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Juggernaut",
+   "classType": "titan",
+   "file": "arc-aspect-juggernaut.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Knockout",
+   "classType": "titan",
+   "file": "arc-aspect-knockout.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Storm's Keep",
+   "classType": "titan",
+   "file": "arc-aspect-storms-keep.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Touch of Thunder",
+   "classType": "titan",
+   "file": "arc-aspectVariant-touch-of-thunder.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "subclass",
+   "name": "Arc warlock",
+   "classType": "warlock",
+   "file": "arc-subclass-arc-warlock.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "melee",
+   "name": "Ball Lightning",
+   "classType": "warlock",
+   "file": "arc-melee-ball-lightning.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "melee",
+   "name": "Chain Lightning",
+   "classType": "warlock",
+   "file": "arc-melee-chain-lightning.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "super",
+   "name": "Chaos Reach",
+   "classType": "warlock",
+   "file": "arc-super-chaos-reach.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "super",
+   "name": "Stormtrance",
+   "classType": "warlock",
+   "file": "arc-super-stormtrance.png"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Arc Soul",
+   "classType": "warlock",
+   "file": "arc-aspect-arc-soul.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Electrostatic Mind",
+   "classType": "warlock",
+   "file": "arc-aspect-electrostatic-mind.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Ionic Sentry",
+   "classType": "warlock",
+   "file": "arc-aspect-ionic-sentry.jpg"
+  },
+  {
+   "element": "Arc",
+   "kind": "aspect",
+   "name": "Lightning Surge",
+   "classType": "warlock",
+   "file": "arc-aspect-lightning-surge.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "keyword",
+   "name": "Cure",
+   "classType": null,
+   "file": "solar-keyword-cure.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "keyword",
+   "name": "Firesprite",
+   "classType": null,
+   "file": "solar-keyword-firesprite.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "keyword",
+   "name": "Radiant",
+   "classType": null,
+   "file": "solar-keyword-radiant.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "keyword",
+   "name": "Restoration",
+   "classType": null,
+   "file": "solar-keyword-restoration.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "keyword",
+   "name": "Ignition",
+   "classType": null,
+   "file": "solar-keyword-ignition.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "keyword",
+   "name": "Scorch",
+   "classType": null,
+   "file": "solar-keyword-scorch.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "keyword",
+   "name": "Solar Effect Damage Scaling",
+   "classType": null,
+   "file": "solar-keyword-solar-effect-damage-scaling.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Ashes",
+   "classType": null,
+   "file": "solar-fragment-ashes.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Beams",
+   "classType": null,
+   "file": "solar-fragment-beams.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Benevolence",
+   "classType": null,
+   "file": "solar-fragment-benevolence.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Blistering",
+   "classType": null,
+   "file": "solar-fragment-blistering.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Char",
+   "classType": null,
+   "file": "solar-fragment-char.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Combustion",
+   "classType": null,
+   "file": "solar-fragment-combustion.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Empyrean",
+   "classType": null,
+   "file": "solar-fragment-empyrean.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Eruption",
+   "classType": null,
+   "file": "solar-fragment-eruption.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Mercy",
+   "classType": null,
+   "file": "solar-fragment-mercy.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Resolve",
+   "classType": null,
+   "file": "solar-fragment-resolve.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Searing",
+   "classType": null,
+   "file": "solar-fragment-searing.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Singeing",
+   "classType": null,
+   "file": "solar-fragment-singeing.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Solace",
+   "classType": null,
+   "file": "solar-fragment-solace.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Tempering",
+   "classType": null,
+   "file": "solar-fragment-tempering.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Torches",
+   "classType": null,
+   "file": "solar-fragment-torches.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "fragment",
+   "name": "Wonder",
+   "classType": null,
+   "file": "solar-fragment-wonder.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "grenade",
+   "name": "Firebolt Grenade",
+   "classType": null,
+   "file": "solar-grenade-firebolt-grenade.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspectVariant",
+   "name": "Touch of Flame",
+   "classType": null,
+   "file": "solar-aspectVariant-touch-of-flame.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "grenade",
+   "name": "Fusion Grenade",
+   "classType": null,
+   "file": "solar-grenade-fusion-grenade.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspectVariant",
+   "name": "Touch of Flame",
+   "classType": null,
+   "file": "solar-aspectVariant-touch-of-flame.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "grenade",
+   "name": "Healing Grenade",
+   "classType": null,
+   "file": "solar-grenade-healing-grenade.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspectVariant",
+   "name": "Touch of Flame",
+   "classType": null,
+   "file": "solar-aspectVariant-touch-of-flame.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "grenade",
+   "name": "Incendiary Grenade",
+   "classType": null,
+   "file": "solar-grenade-incendiary-grenade.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "grenade",
+   "name": "Solar Grenade",
+   "classType": null,
+   "file": "solar-grenade-solar-grenade.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspectVariant",
+   "name": "Touch of Flame",
+   "classType": null,
+   "file": "solar-aspectVariant-touch-of-flame.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "grenade",
+   "name": "Swarm Grenade",
+   "classType": null,
+   "file": "solar-grenade-swarm-grenade.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "grenade",
+   "name": "Thermite Grenade",
+   "classType": null,
+   "file": "solar-grenade-thermite-grenade.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "grenade",
+   "name": "Tripmine Grenade",
+   "classType": null,
+   "file": "solar-grenade-tripmine-grenade.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "subclass",
+   "name": "Solar hunter",
+   "classType": "hunter",
+   "file": "solar-subclass-solar-hunter.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "classAbility",
+   "name": "Acrobat's Dodge",
+   "classType": "hunter",
+   "file": "solar-classAbility-acrobats-dodge.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "melee",
+   "name": "Knife Trick",
+   "classType": "hunter",
+   "file": "solar-melee-knife-trick.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "melee",
+   "name": "Lightweight Knife",
+   "classType": "hunter",
+   "file": "solar-melee-lightweight-knife.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "melee",
+   "name": "Proximity Explosive Knife",
+   "classType": "hunter",
+   "file": "solar-melee-proximity-explosive-knife.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "melee",
+   "name": "Weighted Throwing Knife",
+   "classType": "hunter",
+   "file": "solar-melee-weighted-throwing-knife.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "super",
+   "name": "Blade Barrage",
+   "classType": "hunter",
+   "file": "solar-super-blade-barrage.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "super",
+   "name": "Golden Gun: Deadshot",
+   "classType": "hunter",
+   "file": "solar-super-golden-gun-deadshot.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "super",
+   "name": "Golden Gun: Marksman",
+   "classType": "hunter",
+   "file": "solar-super-golden-gun-marksman.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Crackshot",
+   "classType": "hunter",
+   "file": "solar-aspect-crackshot.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Gunpowder Gamble",
+   "classType": "hunter",
+   "file": "solar-aspect-gunpowder-gamble.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Knock 'Em Down",
+   "classType": "hunter",
+   "file": "solar-aspect-knock-em-down.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "On Your Mark",
+   "classType": "hunter",
+   "file": "solar-aspect-on-your-mark.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "subclass",
+   "name": "Solar titan",
+   "classType": "titan",
+   "file": "solar-subclass-solar-titan.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "melee",
+   "name": "Hammer Strike",
+   "classType": "titan",
+   "file": "solar-melee-hammer-strike.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "melee",
+   "name": "Throwing Hammer",
+   "classType": "titan",
+   "file": "solar-melee-throwing-hammer.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "super",
+   "name": "Burning Maul",
+   "classType": "titan",
+   "file": "solar-super-burning-maul.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "super",
+   "name": "Hammer of Sol",
+   "classType": "titan",
+   "file": "solar-super-hammer-of-sol.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "super",
+   "name": "Hammer of Sol (Sol Invictus Aspect)",
+   "classType": "titan",
+   "file": "solar-super-hammer-of-sol-sol-invictus-aspect.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Consecration",
+   "classType": "titan",
+   "file": "solar-aspect-consecration.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Roaring Flames",
+   "classType": "titan",
+   "file": "solar-aspect-roaring-flames.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Shieldburst",
+   "classType": "titan",
+   "file": "solar-aspect-shieldburst.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Sol Invictus",
+   "classType": "titan",
+   "file": "solar-super-hammer-of-sol-sol-invictus-aspect.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "subclass",
+   "name": "Solar warlock",
+   "classType": "warlock",
+   "file": "solar-subclass-solar-warlock.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "classAbility",
+   "name": "Phoenix Dive",
+   "classType": "warlock",
+   "file": "solar-classAbility-phoenix-dive.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "melee",
+   "name": "Celestial Fire",
+   "classType": "warlock",
+   "file": "solar-melee-celestial-fire.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "melee",
+   "name": "Incinerator Snap",
+   "classType": "warlock",
+   "file": "solar-melee-incinerator-snap.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "super",
+   "name": "Song of Flame",
+   "classType": "warlock",
+   "file": "solar-super-song-of-flame.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "super",
+   "name": "Daybreak",
+   "classType": "warlock",
+   "file": "solar-super-daybreak.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "super",
+   "name": "Well of Radiance",
+   "classType": "warlock",
+   "file": "solar-super-well-of-radiance.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Heat Rises",
+   "classType": "warlock",
+   "file": "solar-aspect-heat-rises.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Hellion",
+   "classType": "warlock",
+   "file": "solar-aspect-hellion.jpg"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Icarus Dash",
+   "classType": "warlock",
+   "file": "solar-aspect-icarus-dash.png"
+  },
+  {
+   "element": "Solar",
+   "kind": "aspect",
+   "name": "Touch of Flame",
+   "classType": "warlock",
+   "file": "solar-aspect-touch-of-flame.png"
+  },
+  {
+   "element": "Void",
+   "kind": "keyword",
+   "name": "Devour",
+   "classType": null,
+   "file": "void-keyword-devour.png"
+  },
+  {
+   "element": "Void",
+   "kind": "keyword",
+   "name": "Invisibility",
+   "classType": null,
+   "file": "void-keyword-invisibility.png"
+  },
+  {
+   "element": "Void",
+   "kind": "keyword",
+   "name": "Overshield",
+   "classType": null,
+   "file": "void-keyword-overshield.png"
+  },
+  {
+   "element": "Void",
+   "kind": "keyword",
+   "name": "Void Breach",
+   "classType": null,
+   "file": "void-keyword-void-breach.png"
+  },
+  {
+   "element": "Void",
+   "kind": "keyword",
+   "name": "Suppression",
+   "classType": null,
+   "file": "void-keyword-suppression.png"
+  },
+  {
+   "element": "Void",
+   "kind": "keyword",
+   "name": "Volatile",
+   "classType": null,
+   "file": "void-keyword-volatile.png"
+  },
+  {
+   "element": "Void",
+   "kind": "keyword",
+   "name": "Volatile Rounds",
+   "classType": null,
+   "file": "void-keyword-volatile-rounds.png"
+  },
+  {
+   "element": "Void",
+   "kind": "keyword",
+   "name": "Weaken",
+   "classType": null,
+   "file": "void-keyword-weaken.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Cessation",
+   "classType": null,
+   "file": "void-fragment-cessation.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Dilation",
+   "classType": null,
+   "file": "void-fragment-dilation.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Domineering",
+   "classType": null,
+   "file": "void-fragment-domineering.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Exchange",
+   "classType": null,
+   "file": "void-fragment-exchange.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Expulsion",
+   "classType": null,
+   "file": "void-fragment-expulsion.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Harvest",
+   "classType": null,
+   "file": "void-fragment-harvest.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Instability",
+   "classType": null,
+   "file": "void-keyword-volatile-rounds.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Leeching",
+   "classType": null,
+   "file": "void-fragment-leeching.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Obscurity",
+   "classType": null,
+   "file": "void-fragment-obscurity.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Persistence",
+   "classType": null,
+   "file": "void-fragment-persistence.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Provision",
+   "classType": null,
+   "file": "void-fragment-provision.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Remnants",
+   "classType": null,
+   "file": "void-fragment-remnants.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Reprisal",
+   "classType": null,
+   "file": "void-fragment-reprisal.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Starvation",
+   "classType": null,
+   "file": "void-fragment-starvation.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Undermining",
+   "classType": null,
+   "file": "void-fragment-undermining.png"
+  },
+  {
+   "element": "Void",
+   "kind": "fragment",
+   "name": "Vigilance",
+   "classType": null,
+   "file": "void-fragment-vigilance.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "grenade",
+   "name": "Axion Bolt",
+   "classType": null,
+   "file": "void-grenade-axion-bolt.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "aspectVariant",
+   "name": "Chaos Accelerant (Charged)",
+   "classType": null,
+   "file": "void-aspectVariant-chaos-accelerant-charged.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspectVariant",
+   "name": "Handheld Supernova Chaos Accelerant",
+   "classType": null,
+   "file": "void-aspectVariant-handheld-supernova-chaos-accelerant.png"
+  },
+  {
+   "element": "Void",
+   "kind": "grenade",
+   "name": "Magnetic Grenade",
+   "classType": null,
+   "file": "void-grenade-magnetic-grenade.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "grenade",
+   "name": "Scatter Grenade",
+   "classType": null,
+   "file": "void-grenade-scatter-grenade.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "aspectVariant",
+   "name": "Chaos Accelerant (Charged)",
+   "classType": null,
+   "file": "void-aspectVariant-chaos-accelerant-charged.png"
+  },
+  {
+   "element": "Void",
+   "kind": "grenade",
+   "name": "Suppressor Grenade",
+   "classType": null,
+   "file": "void-grenade-suppressor-grenade.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "grenade",
+   "name": "Void Spike",
+   "classType": null,
+   "file": "void-grenade-void-spike.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "grenade",
+   "name": "Void Wall",
+   "classType": null,
+   "file": "void-grenade-void-wall.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "grenade",
+   "name": "Vortex Grenade",
+   "classType": null,
+   "file": "void-grenade-vortex-grenade.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "aspectVariant",
+   "name": "Chaos Accelerant (Charged)",
+   "classType": null,
+   "file": "void-aspectVariant-handheld-supernova-chaos-accelerant.png"
+  },
+  {
+   "element": "Void",
+   "kind": "subclass",
+   "name": "Void hunter",
+   "classType": "hunter",
+   "file": "void-subclass-void-hunter.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "melee",
+   "name": "Phantom Surge",
+   "classType": "hunter",
+   "file": "void-melee-phantom-surge.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "melee",
+   "name": "Snare Bomb",
+   "classType": "hunter",
+   "file": "void-melee-snare-bomb.png"
+  },
+  {
+   "element": "Void",
+   "kind": "super",
+   "name": "Spectral Blades",
+   "classType": "hunter",
+   "file": "void-super-spectral-blades.png"
+  },
+  {
+   "element": "Void",
+   "kind": "super",
+   "name": "Shadowshot: Deadfall",
+   "classType": "hunter",
+   "file": "void-super-shadowshot-deadfall.png"
+  },
+  {
+   "element": "Void",
+   "kind": "super",
+   "name": "Shadowshot: Moebius Quiver",
+   "classType": "hunter",
+   "file": "void-super-shadowshot-moebius-quiver.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "On The Prowl",
+   "classType": "hunter",
+   "file": "void-aspect-on-the-prowl.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Stylish Executioner",
+   "classType": "hunter",
+   "file": "void-aspect-stylish-executioner.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Trapper's Ambush",
+   "classType": "hunter",
+   "file": "void-aspect-trappers-ambush.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Vanishing Step",
+   "classType": "hunter",
+   "file": "void-aspect-vanishing-step.png"
+  },
+  {
+   "element": "Void",
+   "kind": "subclass",
+   "name": "Void titan",
+   "classType": "titan",
+   "file": "void-subclass-void-titan.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "melee",
+   "name": "Shield Bash",
+   "classType": "titan",
+   "file": "void-melee-shield-bash.png"
+  },
+  {
+   "element": "Void",
+   "kind": "melee",
+   "name": "Shield Throw",
+   "classType": "titan",
+   "file": "void-melee-shield-throw.png"
+  },
+  {
+   "element": "Void",
+   "kind": "super",
+   "name": "Sentinel Shield",
+   "classType": "titan",
+   "file": "void-super-sentinel-shield.png"
+  },
+  {
+   "element": "Void",
+   "kind": "super",
+   "name": "Twilight Arsenal",
+   "classType": "titan",
+   "file": "void-super-twilight-arsenal.png"
+  },
+  {
+   "element": "Void",
+   "kind": "super",
+   "name": "Ward of Dawn Bubble",
+   "classType": "titan",
+   "file": "void-super-ward-of-dawn-bubble.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Bastion",
+   "classType": "titan",
+   "file": "void-aspect-bastion.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Controlled Demolition",
+   "classType": "titan",
+   "file": "void-aspect-controlled-demolition.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Offensive Bulwark",
+   "classType": "titan",
+   "file": "void-aspect-offensive-bulwark.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Unbreakable",
+   "classType": "titan",
+   "file": "void-aspect-unbreakable.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "subclass",
+   "name": "Void warlock",
+   "classType": "warlock",
+   "file": "void-subclass-void-warlock.jpg"
+  },
+  {
+   "element": "Void",
+   "kind": "melee",
+   "name": "Pocket Singularity",
+   "classType": "warlock",
+   "file": "void-melee-pocket-singularity.png"
+  },
+  {
+   "element": "Void",
+   "kind": "super",
+   "name": "Nova Bomb: Cataclysm",
+   "classType": "warlock",
+   "file": "void-super-nova-bomb-cataclysm.png"
+  },
+  {
+   "element": "Void",
+   "kind": "super",
+   "name": "Nova Bomb: Vortex",
+   "classType": "warlock",
+   "file": "void-super-nova-bomb-vortex.png"
+  },
+  {
+   "element": "Void",
+   "kind": "super",
+   "name": "Nova Warp",
+   "classType": "warlock",
+   "file": "void-super-nova-warp.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Chaos Accelerant",
+   "classType": "warlock",
+   "file": "void-aspectVariant-handheld-supernova-chaos-accelerant.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Child of the Old Gods",
+   "classType": "warlock",
+   "file": "void-aspect-child-of-the-old-gods.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Feed the Void",
+   "classType": "warlock",
+   "file": "void-aspect-feed-the-void.png"
+  },
+  {
+   "element": "Void",
+   "kind": "aspect",
+   "name": "Soul Siphon",
+   "classType": "warlock",
+   "file": "void-aspect-soul-siphon.jpg"
+  },
+  {
+   "element": "Stasis",
+   "kind": "keyword",
+   "name": "Stasis Shard",
+   "classType": null,
+   "file": "stasis-keyword-stasis-shard.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "keyword",
+   "name": "Stasis Crystal",
+   "classType": null,
+   "file": "stasis-keyword-stasis-crystal.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "keyword",
+   "name": "Frost Armor",
+   "classType": null,
+   "file": "stasis-keyword-frost-armor.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "keyword",
+   "name": "Slow",
+   "classType": null,
+   "file": "stasis-keyword-slow.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "keyword",
+   "name": "Freeze",
+   "classType": null,
+   "file": "stasis-keyword-freeze.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "keyword",
+   "name": "Shatter",
+   "classType": null,
+   "file": "stasis-keyword-shatter.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Bonds",
+   "classType": null,
+   "file": "stasis-fragment-bonds.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Chains",
+   "classType": null,
+   "file": "stasis-fragment-chains.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Chill",
+   "classType": null,
+   "file": "stasis-fragment-chill.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Conduction",
+   "classType": null,
+   "file": "stasis-fragment-conduction.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Durance",
+   "classType": null,
+   "file": "stasis-fragment-durance.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Fissures",
+   "classType": null,
+   "file": "stasis-fragment-fissures.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Fractures",
+   "classType": null,
+   "file": "stasis-fragment-fractures.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Hedrons",
+   "classType": null,
+   "file": "stasis-fragment-hedrons.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Hunger",
+   "classType": null,
+   "file": "stasis-fragment-hunger.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Impetus",
+   "classType": null,
+   "file": "stasis-fragment-impetus.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Refraction",
+   "classType": null,
+   "file": "stasis-fragment-refraction.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Rending",
+   "classType": null,
+   "file": "stasis-fragment-rending.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Reversal",
+   "classType": null,
+   "file": "stasis-fragment-reversal.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Rime",
+   "classType": null,
+   "file": "stasis-fragment-rime.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Shards",
+   "classType": null,
+   "file": "stasis-fragment-shards.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "fragment",
+   "name": "Torment",
+   "classType": null,
+   "file": "stasis-fragment-torment.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "grenade",
+   "name": "Coldsnap Grenade",
+   "classType": null,
+   "file": "stasis-grenade-coldsnap-grenade.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspectVariant",
+   "name": "Touch of Winter",
+   "classType": null,
+   "file": "stasis-aspectVariant-touch-of-winter.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "grenade",
+   "name": "Duskfield Grenade",
+   "classType": null,
+   "file": "stasis-grenade-duskfield-grenade.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspectVariant",
+   "name": "Touch of Winter",
+   "classType": null,
+   "file": "stasis-aspectVariant-touch-of-winter.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "grenade",
+   "name": "Glacier Grenade",
+   "classType": null,
+   "file": "stasis-grenade-glacier-grenade.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspectVariant",
+   "name": "Touch of Winter",
+   "classType": null,
+   "file": "stasis-aspectVariant-touch-of-winter.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "grenade",
+   "name": "Shatter Grenade",
+   "classType": null,
+   "file": "stasis-grenade-shatter-grenade.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspectVariant",
+   "name": "Touch of Winter",
+   "classType": null,
+   "file": "stasis-aspectVariant-touch-of-winter.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "subclass",
+   "name": "Stasis hunter",
+   "classType": "hunter",
+   "file": "stasis-subclass-stasis-hunter.jpg"
+  },
+  {
+   "element": "Stasis",
+   "kind": "melee",
+   "name": "Withering Blade",
+   "classType": "hunter",
+   "file": "stasis-melee-withering-blade.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "super",
+   "name": "Silence & Squall",
+   "classType": "hunter",
+   "file": "stasis-super-silence-squall.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Grim Harvest",
+   "classType": "hunter",
+   "file": "stasis-aspect-grim-harvest.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Shatterdive",
+   "classType": "hunter",
+   "file": "stasis-aspect-shatterdive.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Touch of Winter",
+   "classType": "hunter",
+   "file": "stasis-aspectVariant-touch-of-winter.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Winter's Shroud",
+   "classType": "hunter",
+   "file": "stasis-aspect-winters-shroud.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "subclass",
+   "name": "Stasis titan",
+   "classType": "titan",
+   "file": "stasis-subclass-stasis-titan.jpg"
+  },
+  {
+   "element": "Stasis",
+   "kind": "melee",
+   "name": "Shiver Strike",
+   "classType": "titan",
+   "file": "stasis-melee-shiver-strike.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "super",
+   "name": "Glacial Quake",
+   "classType": "titan",
+   "file": "stasis-super-glacial-quake.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Cryoclasm",
+   "classType": "titan",
+   "file": "stasis-aspect-cryoclasm.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Diamond Lance",
+   "classType": "titan",
+   "file": "stasis-aspect-diamond-lance.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Howl of the Storm",
+   "classType": "titan",
+   "file": "stasis-aspect-howl-of-the-storm.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Tectonic Harvest",
+   "classType": "titan",
+   "file": "stasis-aspect-tectonic-harvest.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "subclass",
+   "name": "Stasis warlock",
+   "classType": "warlock",
+   "file": "stasis-subclass-stasis-warlock.jpg"
+  },
+  {
+   "element": "Stasis",
+   "kind": "melee",
+   "name": "Penumbral Blast",
+   "classType": "warlock",
+   "file": "stasis-melee-penumbral-blast.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "super",
+   "name": "Winter's Wrath",
+   "classType": "warlock",
+   "file": "stasis-super-winters-wrath.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Bleak Watcher",
+   "classType": "warlock",
+   "file": "stasis-aspect-bleak-watcher.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Frostpulse",
+   "classType": "warlock",
+   "file": "stasis-aspect-frostpulse.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Glacial Harvest",
+   "classType": "warlock",
+   "file": "stasis-aspect-glacial-harvest.png"
+  },
+  {
+   "element": "Stasis",
+   "kind": "aspect",
+   "name": "Iceflare Bolts",
+   "classType": "warlock",
+   "file": "stasis-aspect-iceflare-bolts.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "keyword",
+   "name": "Tangle",
+   "classType": null,
+   "file": "strand-keyword-tangle.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "keyword",
+   "name": "Grapple Tangle",
+   "classType": null,
+   "file": "strand-keyword-grapple-tangle.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "keyword",
+   "name": "Threadling",
+   "classType": null,
+   "file": "strand-keyword-threadling.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "keyword",
+   "name": "Woven Mail",
+   "classType": null,
+   "file": "strand-keyword-woven-mail.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "keyword",
+   "name": "Sever",
+   "classType": null,
+   "file": "strand-keyword-sever.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "keyword",
+   "name": "Suspend",
+   "classType": null,
+   "file": "strand-keyword-suspend.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "keyword",
+   "name": "Unravel",
+   "classType": null,
+   "file": "strand-keyword-unravel.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "keyword",
+   "name": "Unraveling Rounds",
+   "classType": null,
+   "file": "strand-keyword-unraveling-rounds.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Ascent",
+   "classType": null,
+   "file": "strand-fragment-ascent.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Binding",
+   "classType": null,
+   "file": "strand-fragment-binding.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Continuity",
+   "classType": null,
+   "file": "strand-fragment-continuity.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Evolution",
+   "classType": null,
+   "file": "strand-fragment-evolution.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Finality",
+   "classType": null,
+   "file": "strand-fragment-finality.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Fury",
+   "classType": null,
+   "file": "strand-fragment-fury.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Generation",
+   "classType": null,
+   "file": "strand-fragment-generation.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Isolation",
+   "classType": null,
+   "file": "strand-fragment-isolation.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Mind",
+   "classType": null,
+   "file": "strand-fragment-mind.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Propagation",
+   "classType": null,
+   "file": "strand-keyword-unraveling-rounds.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Rebirth",
+   "classType": null,
+   "file": "strand-fragment-rebirth.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Transmutation",
+   "classType": null,
+   "file": "strand-fragment-transmutation.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Warding",
+   "classType": null,
+   "file": "strand-fragment-warding.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "fragment",
+   "name": "Wisdom",
+   "classType": null,
+   "file": "strand-fragment-wisdom.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "grenade",
+   "name": "Grapple",
+   "classType": null,
+   "file": "strand-grenade-grapple.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspectVariant",
+   "name": "Mindspun Invocation",
+   "classType": null,
+   "file": "strand-aspectVariant-mindspun-invocation.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "grenade",
+   "name": "Shackle Grenade",
+   "classType": null,
+   "file": "strand-grenade-shackle-grenade.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspectVariant",
+   "name": "Mindspun Invocation",
+   "classType": null,
+   "file": "strand-aspectVariant-mindspun-invocation.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "grenade",
+   "name": "Slicewire",
+   "classType": null,
+   "file": "strand-grenade-slicewire.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspectVariant",
+   "name": "Mindspun Invocation",
+   "classType": null,
+   "file": "strand-aspectVariant-mindspun-invocation.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "grenade",
+   "name": "Threadling Grenade",
+   "classType": null,
+   "file": "strand-grenade-threadling-grenade.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspectVariant",
+   "name": "Mindspun Invocation",
+   "classType": null,
+   "file": "strand-aspectVariant-mindspun-invocation.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "subclass",
+   "name": "Strand hunter",
+   "classType": "hunter",
+   "file": "strand-subclass-strand-hunter.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "melee",
+   "name": "Threaded Spike",
+   "classType": "hunter",
+   "file": "strand-melee-threaded-spike.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "super",
+   "name": "Silkstrike",
+   "classType": "hunter",
+   "file": "strand-super-silkstrike.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Ensnaring Slam",
+   "classType": "hunter",
+   "file": "strand-aspect-ensnaring-slam.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Threaded Specter",
+   "classType": "hunter",
+   "file": "strand-aspect-threaded-specter.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Whirling Maelstrom",
+   "classType": "hunter",
+   "file": "strand-aspect-whirling-maelstrom.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Widow's Silk",
+   "classType": "hunter",
+   "file": "strand-keyword-grapple-tangle.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "subclass",
+   "name": "Strand titan",
+   "classType": "titan",
+   "file": "strand-subclass-strand-titan.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "melee",
+   "name": "Frenzied Blade",
+   "classType": "titan",
+   "file": "strand-melee-frenzied-blade.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "super",
+   "name": "Bladefury",
+   "classType": "titan",
+   "file": "strand-super-bladefury.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Banner of War",
+   "classType": "titan",
+   "file": "strand-aspect-banner-of-war.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Drengr's Lash",
+   "classType": "titan",
+   "file": "strand-aspect-drengrs-lash.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Flechette Storm",
+   "classType": "titan",
+   "file": "strand-aspect-flechette-storm.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Into The Fray",
+   "classType": "titan",
+   "file": "strand-aspect-into-the-fray.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "subclass",
+   "name": "Strand warlock",
+   "classType": "warlock",
+   "file": "strand-subclass-strand-warlock.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "melee",
+   "name": "Arcane Needle",
+   "classType": "warlock",
+   "file": "strand-melee-arcane-needle.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "super",
+   "name": "Needlestorm",
+   "classType": "warlock",
+   "file": "strand-super-needlestorm.png"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Mindspun Invocation",
+   "classType": "warlock",
+   "file": "strand-aspectVariant-mindspun-invocation.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "The Wanderer",
+   "classType": "warlock",
+   "file": "strand-aspect-the-wanderer.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Weaver's Call",
+   "classType": "warlock",
+   "file": "strand-aspect-weavers-call.jpg"
+  },
+  {
+   "element": "Strand",
+   "kind": "aspect",
+   "name": "Weavewalk",
+   "classType": "warlock",
+   "file": "strand-aspect-weavewalk.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "keyword",
+   "name": "Transcendence",
+   "classType": null,
+   "file": "prismatic-keyword-transcendence.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Awakening",
+   "classType": null,
+   "file": "prismatic-fragment-awakening.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Balance",
+   "classType": null,
+   "file": "prismatic-fragment-balance.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Blessing",
+   "classType": null,
+   "file": "prismatic-fragment-blessing.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Bravery",
+   "classType": null,
+   "file": "prismatic-fragment-bravery.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Command",
+   "classType": null,
+   "file": "prismatic-fragment-command.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Courage",
+   "classType": null,
+   "file": "prismatic-fragment-courage.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Dawn",
+   "classType": null,
+   "file": "prismatic-fragment-dawn.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Defiance",
+   "classType": null,
+   "file": "prismatic-fragment-defiance.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Devotion",
+   "classType": null,
+   "file": "prismatic-fragment-devotion.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Dominance",
+   "classType": null,
+   "file": "prismatic-fragment-dominance.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Generosity",
+   "classType": null,
+   "file": "prismatic-fragment-generosity.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Grace",
+   "classType": null,
+   "file": "prismatic-fragment-grace.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Honor",
+   "classType": null,
+   "file": "prismatic-fragment-honor.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Hope",
+   "classType": null,
+   "file": "prismatic-fragment-hope.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Justice",
+   "classType": null,
+   "file": "prismatic-fragment-justice.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Mending",
+   "classType": null,
+   "file": "prismatic-fragment-mending.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Protection",
+   "classType": null,
+   "file": "prismatic-fragment-protection.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Purpose",
+   "classType": null,
+   "file": "prismatic-fragment-purpose.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Ruin",
+   "classType": null,
+   "file": "prismatic-fragment-ruin.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Sacrifice",
+   "classType": null,
+   "file": "prismatic-fragment-sacrifice.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "fragment",
+   "name": "Solitude",
+   "classType": null,
+   "file": "prismatic-fragment-solitude.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "subclass",
+   "name": "Prismatic hunter",
+   "classType": "hunter",
+   "file": "prismatic-subclass-prismatic-hunter.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Hailfire Spike",
+   "classType": "hunter",
+   "file": "prismatic-other-hailfire-spike.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Shared Abilities Class Abilities and Movement Abilities are all shared with the original Subclass.",
+   "classType": "hunter",
+   "file": "arc-super-storms-edge.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Arcbolt Grenade",
+   "classType": "hunter",
+   "file": "prismatic-other-arcbolt-grenade.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Combination Blow",
+   "classType": "hunter",
+   "file": "arc-melee-combination-blow.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Ascension",
+   "classType": "hunter",
+   "file": "arc-aspect-ascension.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Gunpowder Gamble",
+   "classType": "hunter",
+   "file": "solar-aspect-gunpowder-gamble.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Stylish Executioner",
+   "classType": "hunter",
+   "file": "void-aspect-stylish-executioner.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Winter's Shroud",
+   "classType": "hunter",
+   "file": "stasis-aspect-winters-shroud.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Threaded Specter",
+   "classType": "hunter",
+   "file": "strand-aspect-threaded-specter.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "subclass",
+   "name": "Prismatic titan",
+   "classType": "titan",
+   "file": "prismatic-subclass-prismatic-titan.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Electrified Snare",
+   "classType": "titan",
+   "file": "prismatic-other-electrified-snare.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Shared Abilities Class Abilities and Movement Abilities are all shared with the original Subclass.",
+   "classType": "titan",
+   "file": "arc-super-thundercrash.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Pulse Grenade",
+   "classType": "titan",
+   "file": "prismatic-other-pulse-grenade.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Thunderclap",
+   "classType": "titan",
+   "file": "arc-melee-thunderclap.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Knockout",
+   "classType": "titan",
+   "file": "arc-aspect-knockout.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Consecration",
+   "classType": "titan",
+   "file": "solar-aspect-consecration.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Unbreakable",
+   "classType": "titan",
+   "file": "void-aspect-unbreakable.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Diamond Lance",
+   "classType": "titan",
+   "file": "stasis-aspect-diamond-lance.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Drengr's Lash",
+   "classType": "titan",
+   "file": "prismatic-aspect-drengrs-lash.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "subclass",
+   "name": "Prismatic warlock",
+   "classType": "warlock",
+   "file": "prismatic-subclass-prismatic-warlock.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Freezing Singularity",
+   "classType": "warlock",
+   "file": "prismatic-other-freezing-singularity.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Shared Abilities Class Abilities and Movement Abilities are all shared with the original Subclass.",
+   "classType": "warlock",
+   "file": "arc-super-stormtrance.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Storm Grenade",
+   "classType": "warlock",
+   "file": "prismatic-other-storm-grenade.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "other",
+   "name": "Chain Lightning",
+   "classType": "warlock",
+   "file": "arc-melee-chain-lightning.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Lightning Surge",
+   "classType": "warlock",
+   "file": "arc-aspect-lightning-surge.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Hellion",
+   "classType": "warlock",
+   "file": "solar-aspect-hellion.jpg"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Feed the Void",
+   "classType": "warlock",
+   "file": "void-aspect-feed-the-void.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Bleak Watcher",
+   "classType": "warlock",
+   "file": "stasis-aspect-bleak-watcher.png"
+  },
+  {
+   "element": "Prismatic",
+   "kind": "aspect",
+   "name": "Weaver's Call",
+   "classType": "warlock",
+   "file": "strand-aspect-weavers-call.jpg"
+  },
+  {
+   "element": "Class Abilities",
+   "kind": "classAbility",
+   "name": "Acrobat's Dodge",
+   "classType": null,
+   "file": "solar-classAbility-acrobats-dodge.jpg"
+  },
+  {
+   "element": "Class Abilities",
+   "kind": "classAbility",
+   "name": "Gambler's Dodge",
+   "classType": null,
+   "file": "class-abilities-classAbility-gamblers-dodge.png"
+  },
+  {
+   "element": "Class Abilities",
+   "kind": "classAbility",
+   "name": "Marksman's Dodge",
+   "classType": null,
+   "file": "class-abilities-classAbility-marksmans-dodge.png"
+  },
+  {
+   "element": "Class Abilities",
+   "kind": "classAbility",
+   "name": "Rally Barricade",
+   "classType": null,
+   "file": "class-abilities-classAbility-rally-barricade.png"
+  },
+  {
+   "element": "Class Abilities",
+   "kind": "classAbility",
+   "name": "Thruster",
+   "classType": null,
+   "file": "arc-classAbility-thruster.jpg"
+  },
+  {
+   "element": "Class Abilities",
+   "kind": "classAbility",
+   "name": "Towering Barricade",
+   "classType": null,
+   "file": "class-abilities-classAbility-towering-barricade.png"
+  },
+  {
+   "element": "Class Abilities",
+   "kind": "classAbility",
+   "name": "Empowering Rift",
+   "classType": null,
+   "file": "class-abilities-classAbility-empowering-rift.png"
+  },
+  {
+   "element": "Class Abilities",
+   "kind": "classAbility",
+   "name": "Healing Rift",
+   "classType": null,
+   "file": "class-abilities-classAbility-healing-rift.png"
+  },
+  {
+   "element": "Class Abilities",
+   "kind": "classAbility",
+   "name": "Phoenix Dive",
+   "classType": null,
+   "file": "solar-classAbility-phoenix-dive.jpg"
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { archetypeById, classLabel, DISPLAY_IDX, displayRank, exoticByHash, fragmentByHash, setByHash, slotLabel, STAT_DISPLAY, statLabel } from '../engine/gameData';
+import { abilityIcon, archetypeById, classLabel, DISPLAY_IDX, displayRank, exoticByHash, fragmentByHash, setByHash, slotLabel, STAT_DISPLAY, statLabel } from '../engine/gameData';
 import { newItem } from '../engine/factory';
 import { MODE_LABELS } from '../engine/optimize';
 import { tier5Base } from '../engine/stats';
 import { Build, FarmTarget, OptimizeResult, OptimizerMode, Solution, SolutionPiece, STAT_IDS } from '../engine/types';
 import { useStore } from '../store/store';
-import { archLabel, BarLegend, priorityLabel, StatBars, tuningText, useToast } from './common';
+import { AbilityIcon, archLabel, BarLegend, priorityLabel, StatBars, tuningText, useToast } from './common';
 import { BuildPicker, useActiveBuild } from './Planner';
 import { WithRail } from './SearchRail';
 import { useRun } from './runContext';
@@ -136,7 +136,7 @@ export function SolutionView({ sol, res, build }: { sol: Solution; res: Pick<Opt
             <thead><tr><th>Slot</th><th>Piece</th><th>Roll</th><th>Changes to make</th>{STAT_DISPLAY.map((s) => <th key={s} className="n">{statLabel(s).slice(0, 3)}</th>)}</tr></thead>
             <tbody>{sol.pieces.map((p) => <PieceRows key={p.slot} p={p} breakdown={showBreakdown} />)}
               {sol.fragments.length > 0 && (
-                <tr><td>Fragments</td><td colSpan={3} className="small">{sol.fragments.map((h) => fragmentByHash.get(h)?.name).join(', ')}</td>{DISPLAY_IDX.map((k) => <td key={k} className="n">{sol.fragmentStats[k] || ''}</td>)}</tr>
+                <tr><td>Fragments</td><td colSpan={3} className="small"><span className="row" style={{ gap: 10 }}>{sol.fragments.map((h) => { const f = fragmentByHash.get(h); return f ? <span key={h} className="row" style={{ gap: 4 }}><AbilityIcon size={28} src={abilityIcon('fragment', f.element, f.name)} />{f.name}</span> : null; })}</span></td>{DISPLAY_IDX.map((k) => <td key={k} className="n">{sol.fragmentStats[k] || ''}</td>)}</tr>
               )}
               <tr className="total"><td colSpan={4}><b>Total</b></td>{DISPLAY_IDX.map((k) => <td key={k} className="n"><b>{sol.totals[k]}</b></td>)}</tr>
             </tbody>

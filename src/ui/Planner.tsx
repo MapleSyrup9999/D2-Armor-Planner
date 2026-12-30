@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import {
-  ARMOR_SETS, ASPECTS, classLabel, EXOTICS, exoticByHash, FRAGMENTS, fragmentSlotCount, fragmentVec, setByHash, slotLabel, STAT_DISPLAY, statLabel, TAG_CATEGORIES,
+  abilityIcon, ARMOR_SETS, ASPECTS, classLabel, EXOTICS, exoticByHash, FRAGMENTS, fragmentSlotCount, fragmentVec, setByHash, slotLabel, STAT_DISPLAY, statLabel, subclassIcon, TAG_CATEGORIES,
 } from '../engine/gameData';
 import { newBuild, uid } from '../engine/factory';
 import { MODE_LABELS } from '../engine/optimize';
 import { Build, Element, ELEMENTS, OptimizerMode, SetRequirement, SLOT_IDS, StatGoal, StatId, STAT_IDS } from '../engine/types';
 import { useStore } from '../store/store';
-import { priorityLabel, Seg } from './common';
+import { AbilityIcon, priorityLabel, Seg } from './common';
 import { useRun } from './runContext';
 import { BuildCheckPanel, modeStatus, StatBudgetPanel, useBuildReport } from './BuildCheck';
 import { WithRail } from './SearchRail';
@@ -308,18 +308,18 @@ function SubclassPanel({ build: b, set }: { build: Build; set: (p: Partial<Build
       </div>
       <span className="small muted">Super element — filters aspects and fragments to that subclass</span>
       <Seg value={(sc.element ?? '') as Element} label="Super element" onChange={(el) => upd({ element: el, aspects: [], fragments: [], fragmentPool: [] })}
-        options={ELEMENTS.map((e) => ({ v: e, label: ELEMENT_LABEL[e] }))} />
+        options={ELEMENTS.map((e) => ({ v: e, label: ELEMENT_LABEL[e], icon: subclassIcon(e, cls) }))} />
       {sc.element && (
         <>
           <div className="stack" style={{ gap: 4 }}>
             <span className="small muted">Aspects (choose two)</span>
             <div className="row">{aspects.map((a) => (
-              <button key={a.hash} className="chip" aria-pressed={sc.aspects.includes(a.hash)} onClick={() => {
+              <button key={a.hash} className="chip ab-chip" aria-pressed={sc.aspects.includes(a.hash)} onClick={() => {
                 const has = sc.aspects.includes(a.hash);
                 const next = has ? sc.aspects.filter((x) => x !== a.hash) : [...sc.aspects, a.hash].slice(-2);
                 const cap = fragmentSlotCount(next);
                 upd({ aspects: next, fragments: sc.fragments.slice(0, next.length ? cap : sc.fragments.length) });
-              }}>{a.name} <span className="faint">· {a.fragmentSlots}</span></button>
+              }}><AbilityIcon size={48} src={abilityIcon('aspect', a.element, a.name)} /><span className="ab-text"><span>{a.name}</span><span className="faint">{a.fragmentSlots} fragment slots</span></span></button>
             ))}</div>
           </div>
           <div className="stack" style={{ gap: 4 }}>
@@ -327,9 +327,9 @@ function SubclassPanel({ build: b, set }: { build: Build; set: (p: Partial<Build
             <div className="row">{frags.map((f) => {
               const on = sc.fragments.includes(f.hash);
               const full = sc.aspects.length > 0 && !on && sc.fragments.length >= slots;
-              return <button key={f.hash} className="chip" disabled={full} aria-pressed={on} title={fragLabel(f.hash) || 'No stat effect'}
+              return <button key={f.hash} className="chip ab-chip" disabled={full} aria-pressed={on} title={fragLabel(f.hash) || 'No stat effect'}
                 onClick={() => upd({ fragments: on ? sc.fragments.filter((x) => x !== f.hash) : [...sc.fragments, f.hash] })}>
-                {f.name}{fragLabel(f.hash) ? <span className="faint"> · {fragLabel(f.hash)}</span> : null}
+                <AbilityIcon size={48} src={abilityIcon('fragment', f.element, f.name)} /><span className="ab-text"><span>{f.name}</span>{fragLabel(f.hash) ? <span className="faint">{fragLabel(f.hash)}</span> : null}</span>
               </button>;
             })}</div>
           </div>

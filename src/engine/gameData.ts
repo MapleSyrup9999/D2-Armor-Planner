@@ -3,6 +3,7 @@ import rulesJson from '../data/game-rules.json';
 import setsJson from '../data/generated/armor-sets.json';
 import exoticsJson from '../data/generated/exotics.json';
 import subclassJson from '../data/generated/subclasses.json';
+import iconsJson from '../data/generated/icons.json';
 import { ClassId, Element, SlotId, StatId, STAT_IDS } from './types';
 
 export const rules = rulesJson;
@@ -88,3 +89,33 @@ export function fragmentSlotCount(aspects: number[]): number {
 }
 
 export const DATA_VERSIONS = { rules: rules.version, manifest: rules.manifestVersion };
+
+// ---------- icons (Destiny Data Compendium; downloaded by `npm run icons` into public/icons) ----------
+export type IconKind = 'fragment' | 'aspect' | 'super' | 'melee' | 'grenade' | 'classAbility' | 'subclass' | 'keyword' | 'aspectVariant' | 'other';
+export interface IconEntry { element: string; kind: IconKind; name: string; classType: ClassId | null; file: string }
+const SHEET_OF: Record<Element, string> = { solar: 'Solar', arc: 'Arc', void: 'Void', stasis: 'Stasis', strand: 'Strand', prismatic: 'Prismatic' };
+const FRAGMENT_PREFIX = /^(ember|spark|echo|whisper|thread|facet) of (the )?/i;
+const iconKey = (s: string) => s.toLowerCase().replace(FRAGMENT_PREFIX, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** Build a lookup over icon entries (exported for tests). */
+export function makeIconIndex(entries: IconEntry[]) {
+  const map = new Map<string, string>();
+  const put = (k: string, file: string) => { if (!map.has(k)) map.set(k, file); };
+  for (const e of entries) {
+    put(`${e.kind}|${e.element}|${iconKey(e.name)}`, e.file);
+    put(`${e.kind}|*|${iconKey(e.name)}`, e.file);
+    if (e.kind === 'subclass' && e.classType) put(`subclass|${e.element}|${e.classType}`, e.file);
+  }
+  return (kind: IconKind, element: Element | null, name: string): string | null => {
+    const k = iconKey(name);
+    const file = (element && map.get(`${kind}|${SHEET_OF[element]}|${k}`)) ?? map.get(`${kind}|*|${k}`) ?? null;
+    return file ? `icons/${file}` : null;
+  };
+}
+const iconLookup = makeIconIndex((iconsJson.icons ?? []) as IconEntry[]);
+const subclassIcons = new Map(((iconsJson.icons ?? []) as IconEntry[]).filter((e) => e.kind === 'subclass' && e.classType).map((e) => [`${e.element}|${e.classType}`, e.file]));
+/** Relative URL of an ability's icon, or null if the icon set doesn't have it. */
+export const abilityIcon = (kind: IconKind, element: Element | null, name: string) => iconLookup(kind, element, name);
+/** Icon of a class's subclass for an element (no Prismatic icon in the Compendium). */
+export const subclassIcon = (element: Element, cls: ClassId) => { const f = subclassIcons.get(`${SHEET_OF[element]}|${cls}`); return f ? `icons/${f}` : null; };
+export const ICONS_FETCHED_AT = (iconsJson as { fetchedAt: string | null }).fetchedAt;
