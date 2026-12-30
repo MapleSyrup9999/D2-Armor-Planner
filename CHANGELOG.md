@@ -1,3 +1,8 @@
+# D2 Armor Planner v1.0.15
+
+- New drops stand out in the Armor table: a glowing "NEW DROP" badge next to the set, a shallow curved blue arc across the slot cell (its tips reach the next column at the top and bottom of the row, the curved edge is softly feathered, and the blue fades to the right and out completely toward the middle of the arc) and a faint blue tint across the row.
+- Slot names (Helmet, Gauntlets…) are centered in their column.
+
 # D2 Armor Planner v1.0.14
 
 - Easier-to-read Armor table on Optimization Results:

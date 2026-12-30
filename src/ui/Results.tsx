@@ -138,7 +138,7 @@ export function SolutionView({ sol, res, build }: { sol: Solution; res: Pick<Opt
               {sol.fragments.length > 0 && (
                 <tr><td>Fragments</td><td colSpan={3} className="small">{sol.fragments.map((h) => fragmentByHash.get(h)?.name).join(', ')}</td>{DISPLAY_IDX.map((k) => <td key={k} className="n">{sol.fragmentStats[k] || ''}</td>)}</tr>
               )}
-              <tr><td colSpan={4}><b>Total</b></td>{DISPLAY_IDX.map((k) => <td key={k} className="n"><b>{sol.totals[k]}</b></td>)}</tr>
+              <tr className="total"><td colSpan={4}><b>Total</b></td>{DISPLAY_IDX.map((k) => <td key={k} className="n"><b>{sol.totals[k]}</b></td>)}</tr>
             </tbody>
           </table>
         </div>
@@ -214,7 +214,9 @@ function PieceRows({ p, breakdown }: { p: SolutionPiece; breakdown: boolean }) {
         <td>
           <div className="stack" style={{ gap: 2 }}>
             <span>{p.name.replace(/ \(new drop\)$/, '')}</span>
-            <span className={`small ${p.kind === 'newDrop' ? 'accent-text' : 'muted'}`}>{status} · {where}</span>
+            {p.kind === 'newDrop'
+              ? <span className="row small" style={{ gap: 6 }}><span className="new-badge">New drop</span><span className="accent-text">{where}</span></span>
+              : <span className="small muted">{status} · {where}</span>}
             {(p.exoticPerks ?? []).length > 0 && <span className="small" style={{ color: 'var(--exotic)' }}>{p.exoticPerks!.join(' + ')}</span>}
           </div>
         </td>
@@ -240,7 +242,7 @@ function PieceRows({ p, breakdown }: { p: SolutionPiece; breakdown: boolean }) {
         {DISPLAY_IDX.map((k) => <td key={k} className="n"><b>{p.breakdown.total[k]}</b></td>)}
       </tr>
       {breakdown && (
-        <tr className="sub"><td /><td colSpan={3}>Roll <span className="faint">+ masterwork</span> <span className="gain">+ tuner</span> <span className="accent-text">+ mod</span></td>{DISPLAY_IDX.map((k) => (
+        <tr className={`sub${p.kind === 'newDrop' ? ' new-drop' : ''}`}><td /><td colSpan={3}>Roll <span className="faint">+ masterwork</span> <span className="gain">+ tuner</span> <span className="accent-text">+ mod</span></td>{DISPLAY_IDX.map((k) => (
           <td key={k} className="n">
             {p.breakdown.base[k]}
             {p.breakdown.masterwork[k] ? <span className="faint"> {sign(p.breakdown.masterwork[k])}</span> : null}
