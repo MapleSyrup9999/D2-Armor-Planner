@@ -1,6 +1,6 @@
 {
   "name": "d2-armor-planner",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Destiny 2 Armor 3.0 inventory, build optimizer and farming planner",
   "scripts": {
     "dev": "vite",

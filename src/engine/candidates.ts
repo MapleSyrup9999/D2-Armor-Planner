@@ -22,6 +22,8 @@ export interface Candidate {
   setHash: number | null;
   setKey: number; // required-set hash this piece counts toward, else 0
   isNew: 0 | 1;
+  /** New drop from the build's easier set (sets.focus): cheaper to farm. */
+  easy: 0 | 1;
   preferred: 0 | 1;
   kind: 'owned' | 'inventoryHypothetical' | 'newDrop' | 'fragments';
   item?: ArmorItem;
@@ -122,7 +124,7 @@ export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMod
           modClass: build.allowStatMods ? modClassOf(free) : 0, free: free - (lockedMod ? modCost(lockedMod) : 0),
           setHash: it.rarity === 'exotic' ? null : it.setHash,
           setKey: it.setHash != null && required.has(it.setHash) ? it.setHash : 0,
-          isNew: isHypo ? 1 : 0,
+          isNew: isHypo ? 1 : 0, easy: isHypo && it.setHash != null && it.setHash === build.sets.focus ? 1 : 0,
           preferred: it.setHash != null && preferred.has(it.setHash) ? 1 : 0,
           kind: isHypo ? 'inventoryHypothetical' : 'owned', item: it, rarity: it.rarity, exoticHash: it.exoticHash,
           archetype: it.archetype, tertiary: it.tertiary, tuning: t, lockedMod, base: it.baseStats,
@@ -139,7 +141,8 @@ export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMod
       {
         const rarity: Rarity = isExoticSlot ? 'exotic' : 'legendary';
         const setOptions: (number | null)[] = isExoticSlot ? [null] : [null];
-        if (!isExoticSlot) for (const h of new Set([...required, ...preferred])) if (!excluded.has(h) && setAvailable(h, cls, slot)) setOptions.push(h);
+        const focus = build.sets.focus ?? null;
+        if (!isExoticSlot) for (const h of new Set([...required, ...preferred, ...(focus != null ? [focus] : [])])) if (!excluded.has(h) && setAvailable(h, cls, slot)) setOptions.push(h);
         const energy = 11;
         const free = energy - reserve;
         const mwPlanned = build.assumeMasterwork ? MW_MAX : 0;
@@ -157,7 +160,7 @@ export function buildStages(build: Build, items: ArmorItem[], mode: OptimizerMod
               out.push({
                 stage: slot, stats: b.total, statsCurrentMw: cur.total,
                 modClass: build.allowStatMods ? modClassOf(free) : 0, free,
-                setHash: sh, setKey: sh != null && required.has(sh) ? sh : 0, isNew: 1,
+                setHash: sh, setKey: sh != null && required.has(sh) ? sh : 0, isNew: 1, easy: sh != null && sh === build.sets.focus ? 1 : 0,
                 preferred: sh != null && preferred.has(sh) ? 1 : 0,
                 kind: 'newDrop', rarity, exoticHash: isExoticSlot ? exotic!.exoticHash : null,
                 archetype: a.id, tertiary: tert, tuning: t, lockedMod: null, base,
@@ -185,7 +188,7 @@ function fragmentStage(build: Build, ctx: ObjCtx, messages: string[], noPrune = 
   const fixed = build.subclass.fragments;
   const baseVec = fixed.reduce((v, h) => add(v, fragmentVec(h, cls)), zero());
   const mk = (frags: number[], v: StatVec): Candidate => ({
-    stage: 'fragments', stats: v, statsCurrentMw: v, modClass: 0, free: 0, setHash: null, setKey: 0, isNew: 0, preferred: 0,
+    stage: 'fragments', stats: v, statsCurrentMw: v, modClass: 0, free: 0, setHash: null, setKey: 0, isNew: 0, easy: 0, preferred: 0,
     kind: 'fragments', rarity: 'legendary', exoticHash: null, archetype: null, tertiary: null, tuning: { kind: 'none' },
     lockedMod: null, base: zero(), mwPlanned: 0, mwCurrent: 0, tier: 0, fragments: frags, equivalents: [], heuristic: 0,
   });
@@ -228,8 +231,8 @@ export function prune(list: Candidate[], ctx: ObjCtx): Candidate[] {
 
 function relation(a: Candidate, b: Candidate, ctx: ObjCtx): 'dominates' | 'equal' | 'none' {
   if (a.setKey !== b.setKey) return 'none';
-  if (a.modClass < b.modClass || a.isNew > b.isNew || a.preferred < b.preferred) return 'none';
-  let strictly = a.modClass > b.modClass || a.isNew < b.isNew || a.preferred > b.preferred;
+  if (a.modClass < b.modClass || a.isNew > b.isNew || a.preferred < b.preferred || (a.isNew && a.easy < b.easy)) return 'none';
+  let strictly = a.modClass > b.modClass || a.isNew < b.isNew || a.preferred > b.preferred || (a.isNew === 1 && a.easy > b.easy);
   for (let k = 0; k < 6; k++) {
     if (!ctx.relevant[k]) continue;
     if (ctx.hasMax[k]) { if (a.stats[k] !== b.stats[k]) return 'none'; continue; }

@@ -44,6 +44,7 @@ tests/dim-import.test.ts  8 DIM import tests (CSV generated with DIM's own PapaP
 tests/set-values.test.ts  3 tests: every set bonus has Compendium values and an Aegis tier
 tests/feasibility.test.ts 9 tests (incl. the stat points counter): build check limits, conflicts, and agreement with the optimizer
 tests/armor-export.test.ts 3 tests: spreadsheet grid (archetype × tertiary, Exotics ignored), list order (set → primary → secondary → tertiary), class tabs and the armor sets tab
+tests/easier-set.test.ts  4 tests: "Easier set to farm" puts new drops in that set (2 + 2 and flexible builds)
 tests/exotic-first.test.ts 5 tests: Exotic first (fewest Legendary drops; Exotic + 1 Legendary beats 2 Legendaries; 1 Legendary beats Exotic + 1)
 ```
 

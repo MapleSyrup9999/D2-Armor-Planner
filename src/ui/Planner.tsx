@@ -244,6 +244,14 @@ function SetsPanel({ build: b, set }: { build: Build; set: (p: Partial<Build>) =
         <SetMulti label="Preferred sets (tie-breaker)" id="pref" values={b.sets.preferred} options={avail} onChange={(v) => set({ sets: { ...b.sets, preferred: v } })} />
         <SetMulti label="Excluded sets" id="excl" values={b.sets.excluded} options={avail} onChange={(v) => set({ sets: { ...b.sets, excluded: v } })} />
       </div>
+      <label className="field" title="Some sets are much easier to farm (for example a world drop or one you can focus). When new drops are needed, Minimum Farming and Priority-First plan them from this set first and keep hard-to-farm drops to a minimum.">Easier set to farm (prioritize its drops)
+        <select id="bp-focus" value={b.sets.focus ?? ''} onChange={(e) => set({ sets: { ...b.sets, focus: e.target.value ? Number(e.target.value) : null } })}>
+          <option value="">None: every drop counts the same</option>
+          {req.length > 0 && <optgroup label="Your required sets">{req.map((r) => <option key={r.setHash} value={r.setHash}>{setByHash.get(r.setHash)?.name}</option>)}</optgroup>}
+          <optgroup label="All sets">{avail.filter((s) => !req.some((r) => r.setHash === s.hash) && !b.sets.excluded.includes(s.hash)).map((s) => <option key={s.hash} value={s.hash}>{s.name}</option>)}</optgroup>
+        </select>
+      </label>
+      {b.sets.focus != null && <span className="small faint">New {setByHash.get(b.sets.focus)?.name} drops count as easy: the farming searches use the fewest drops from other sets first, then fill in from {setByHash.get(b.sets.focus)?.name}{b.sets.mode === 'twoPlusTwo' ? '. In a 2 + 2 build this decides which set your new drops come from and which set you keep owned pieces for' : ''}.</span>}
       <details>
         <summary>Recommend sets by effect</summary>
         <div className="stack" style={{ marginTop: 8 }}>

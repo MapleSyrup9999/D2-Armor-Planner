@@ -105,6 +105,8 @@ export interface SetConfig {
   requirements: SetRequirement[];
   preferred: number[];
   excluded: number[];
+  /** Easier set to farm: when new drops are needed, plan them from this set first (farming modes). */
+  focus?: number | null;
 }
 
 export interface SubclassConfig {

@@ -18,15 +18,21 @@ export interface RawSolution {
 }
 
 /**
- * Farming cost of one candidate. Normally every new piece costs 1. With Exotic-first, a new
- * Legendary costs 2 and a new Exotic roll 1 (Exotics can be focused). With a single Exotic slot
- * this ranks plans by fewest new Legendaries first, then by whether a new Exotic is needed:
- * Exotic alone < 1 Legendary < Exotic + 1 Legendary < 2 Legendaries < ...
+ * Farming cost of one candidate. Normally every new piece costs 1. Two options make some drops
+ * count as easier, so plans use the fewest hard drops first:
+ *  - Exotic first: a new Exotic roll costs 1 and a new Legendary 2 (Exotics can be focused).
+ *    Exotic alone < 1 Legendary < Exotic + 1 Legendary < 2 Legendaries < ...
+ *  - Easier set (sets.focus): a new piece from that set costs 2 and any other new Legendary 12
+ *    (more than five easy drops plus an Exotic), so one hard drop always outweighs any number
+ *    of easy ones. Without Exotic first, a new Exotic counts as hard.
  */
-export function farmCostOf(c: Pick<Candidate, 'isNew' | 'rarity'>, build: Build): number {
+export function farmCostOf(c: Pick<Candidate, 'isNew' | 'rarity' | 'setHash'>, build: Build): number {
   if (!c.isNew) return 0;
   const exFirst = build.exotic.kind === 'exotic' && !!build.exotic.exoticFirst;
-  return exFirst ? (c.rarity === 'exotic' ? 1 : 2) : 1;
+  const focus = build.sets.focus != null && !build.sets.excluded.includes(build.sets.focus) ? build.sets.focus : null;
+  if (focus == null) return exFirst ? (c.rarity === 'exotic' ? 1 : 2) : 1;
+  if (c.rarity === 'exotic') return exFirst ? 1 : 12;
+  return c.setHash === focus ? 2 : 12;
 }
 
 export interface SearchOptions {
@@ -90,7 +96,7 @@ export function search(plan: StagePlan, build: Build, ctx: ObjCtx, mode: Optimiz
   const worst = () => (best.length >= opts.topK ? best[best.length - 1].objective : null);
   // Interchangeable stages (identical candidate lists, e.g. new-drop-only slots in the
   // Perfect-Roll planner) only need one ordering: force non-decreasing candidate indices.
-  const stageSig = stages.map((s) => s.candidates.map((c) => `${c.stats.join(',')}|${c.modClass}|${c.setKey}|${c.isNew}|${c.preferred}|${c.kind}|${c.item?.id ?? ''}`).join(';'));
+  const stageSig = stages.map((s) => s.candidates.map((c) => `${c.stats.join(',')}|${c.modClass}|${c.setKey}|${c.isNew}|${c.easy}|${c.preferred}|${c.kind}|${c.item?.id ?? ''}`).join(';'));
   const sameAsPrev = stages.map((_, i) => i > 1 && stageSig[i] === stageSig[i - 1]);
   const chosenIdx: number[] = new Array(n).fill(0);
 

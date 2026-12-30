@@ -97,6 +97,16 @@ export function optimize(build: Build, items: ArmorItem[], mode: OptimizerMode, 
       messages.unshift(exoticStep.note!);
     }
   }
+  // Easier set: say how the drops split, and list that set's targets first.
+  const focus = build.sets.focus != null && !build.sets.excluded.includes(build.sets.focus) ? setByHash.get(build.sets.focus) : undefined;
+  if (focus && best && mode !== 'owned' && mode !== 'perfect') {
+    const fresh = best.pieces.filter((p) => p.rarity === 'legendary' && p.kind !== 'owned');
+    const easy = fresh.filter((p) => p.setHash === focus.hash).length;
+    const hard = fresh.length - easy;
+    ft.sort((a, b) => Number(b.rarity === 'exotic' && !!ex) - Number(a.rarity === 'exotic' && !!ex)
+      || Number(Array.isArray(b.setOptions) && b.setOptions.includes(focus.hash)) - Number(Array.isArray(a.setOptions) && a.setOptions.includes(focus.hash)));
+    if (fresh.length) messages.push(`Easier set: ${easy ? `${easy} of the ${fresh.length} Legendary drop${fresh.length === 1 ? '' : 's'} come${easy === 1 ? 's' : ''} from ${focus.name}` : `no drop can come from ${focus.name} here`}${hard ? `; ${hard} from other sets ${easy ? "can't be avoided" : 'are needed'}` : ''}. The plan keeps the hard-to-farm drops to a minimum and gets the rest from ${focus.name}.`);
+  }
   return {
     mode, buildId: build.id, solutions: main.sols, farmTargets: ft, baseline, messages, infeasibleReasons, exoticStep,
     stats: {

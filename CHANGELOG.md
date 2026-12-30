@@ -1,3 +1,7 @@
+# D2 Armor Planner v1.0.12
+
+- New "Easier set to farm" option in the Build Planner's Armor set bonuses panel. Pick the set that's easiest for you to get (for example one of the two sets in a 2 + 2 build): when new drops are needed, Minimum Farming and Priority-First use the fewest drops from other sets first and plan the rest from the easier set. In a 2 + 2 build this decides which set your new drops come from and which set you keep owned pieces for. It also works for flexible builds and with "Farm a new Exotic roll first" (the Exotic still comes first). Results say how the drops split, and Farming Targets lists the easier set's drops first.
+
 # D2 Armor Planner v1.0.11
 
 - Export a spreadsheet of your Legendary armor (Exotics are left out): "Export spreadsheet" on Armor Inventory (also in Settings) saves an Excel workbook with a tab for every class.
