@@ -1,3 +1,7 @@
+# D2 Armor Planner v1.0.18
+
+- Armor Set Database: a set's details open right under the set you click instead of at the top of the page, and the page scrolls just enough to show them. Click the set again (or Close) to close them.
+
 # D2 Armor Planner v1.0.17
 
 - New drops in the Armor table use a soft, flat blue fade across the slot column instead of the curved arc.
